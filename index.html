@@ -311,6 +311,10 @@ table.t tr.sel td{background:var(--redsoft)}
 .hero{background:#A50044;color:#fff;grid-column:span 2}
 .hero .v{font-size:44px}
 .heroneg{background:#C8102E}
+.lotfigs{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:10px}.lotfigs .lotot{grid-column:auto}
+.golink{color:#A50044!important;font-weight:700}.golink span{font-size:18px;margin-left:2px}
+tr.clk{cursor:pointer}tr.clk:hover td{background:#FBF1F5}
+@media (max-width:820px){.lotfigs{grid-template-columns:1fr 1fr}}
 .ana{display:flex;flex-direction:column;gap:16px}
 .akpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .acard{background:#fff;border-radius:var(--r);padding:16px 18px}
@@ -767,7 +771,11 @@ function lotDetail(){
   var parts = NEG.map(function(n){ var x = all.filter(function(c){ return negOf(c) === n.id; }); return { n: n, k: x.length, v: x.reduce(function(s, c){ return s + cost(c); }, 0) }; }).filter(function(p){ return p.k; });
   var h = '<div><button class="linkbtn" data-a="lot" data-id="">\u2190 Todos los lotes</button><div class="h1row" style="border-bottom:none;padding-bottom:0"><div><h1 style="font-size:46px">' + esc(l.name) + '</h1><div class="sub">' + pl(a.n, 'carta', 'cartas') + ', comprado ' + (fd(l.buyDate) || 'sin fecha') + '</div></div>' +
     '<div class="tools"><button class="btn" data-a="lotextra">Env\u00edo y aduanas</button><button class="btn" data-a="splitcost">Repartir el coste</button><button class="btn ink" data-a="newinlot">A\u00f1adir carta al lote</button></div></div></div>';
-  h += '<div class="figs">' + fig('Te ha costado', eu(tt), '', ex ? 'cartas ' + eu(a.inv) + (num(l.shipping) ? ' + env\u00edo ' + eu(l.shipping) : '') + (num(l.customs) ? ' + aduanas ' + eu(l.customs) : '') : 'sin env\u00edo ni aduanas apuntados') + fig('Has recuperado', eu(a.rec), '', Math.round(tt ? a.rec / tt * 100 : 0) + ' % del lote') + fig('En cartera', eu(a.hold), '', pl(a.left, 'carta sin vender', 'cartas sin vender')) + fig('Ganancia de lo vendido', a.sold ? sg(a.real) : '\u2014', cls(a.real), pl(a.sold, 'vendida', 'vendidas') + (ex && a.sold ? ', sin contar env\u00edo y aduanas' : '')) + '</div>';
+  h += '<div class="lotfigs"><div class="bf c-brn"><div class="sub">Cartas</div><div class="v num">' + eu(a.inv) + '</div><small>' + pl(a.n, 'carta', 'cartas') + '</small></div>' +
+    '<button class="bf c-ora bfbtn" data-a="lotextra"><div class="sub">Env\u00edo</div><div class="v num">' + (num(l.shipping) ? eu(l.shipping) : '\u2014') + '</div><small>' + (num(l.shipping) ? 'toca para cambiarlo' : 'toca para a\u00f1adirlo') + '</small></button>' +
+    '<button class="bf c-ros bfbtn" data-a="lotextra"><div class="sub">Aduanas</div><div class="v num">' + (num(l.customs) ? eu(l.customs) : '\u2014') + '</div><small>' + (num(l.customs) ? 'toca para cambiarlo' : 'toca para a\u00f1adirlo') + '</small></button>' +
+    '<div class="bf hero lotot"><div class="sub">Te ha costado en total</div><div class="v num">' + eu(tt) + '</div><small>cartas + env\u00edo + aduanas</small></div></div>';
+  h += '<div class="bfs">' + bigfig('Has recuperado', eu(a.rec), Math.round(tt ? a.rec / tt * 100 : 0) + ' % de lo que te cost\u00f3', 'c-grn') + bigfig('Te falta por recuperar', eu(Math.max(0, tt - a.rec)), tt - a.rec <= 0 ? 'ya has recuperado el lote' : '', 'c-pur') + bigfig('En cartera', eu(a.hold), pl(a.left, 'carta sin vender', 'cartas sin vender'), 'c-teal') + bigfig('Ganancia de lo vendido', a.sold ? sg(a.real) : '\u2014', pl(a.sold, 'vendida', 'vendidas'), a.real < 0 ? 'c-red' : 'c-grn') + '</div>';
   h += '<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="dist" role="img" aria-label="Reparto del lote por negocio">' + parts.map(function(p){ return '<i style="display:block;width:' + (p.v / tot * 100) + '%;background:' + p.n.c + '"></i>'; }).join('') + '</div>';
   h += '<div class="chips" role="group" aria-label="Filtrar por negocio"><button data-a="lotneg" data-v="" class="' + (!S.lotNeg ? 'on' : '') + '">Todas ' + all.length + '</button>' + parts.map(function(p){ return '<button data-a="lotneg" data-v="' + p.n.id + '" class="' + (S.lotNeg === p.n.id ? 'on' : '') + '">' + negKey(p.n.id) + esc(p.n.n) + ' ' + p.k + ' \u00b7 ' + eu(p.v) + '</button>'; }).join('') + '</div></div>';
   if (!all.length) return h + '<p class="empty">Este lote no tiene cartas todav\u00eda.</p>';
@@ -958,8 +966,8 @@ function anaView(){
 
   // lotes
   var lr = S.lots.map(function(l){ return { l: l, a: agg(lotCards(l.id)) }; }).filter(function(r){ return r.a.n; }).sort(function(a, b){ return b.a.real - a.a.real; }).slice(0, 12);
-  if (lr.length) h += '<section class="acard"><h2 class="sec">Tus lotes</h2><div class="tbox"><table class="t"><caption class="sr">Lotes</caption><thead><tr><th class="l">Lote</th><th>Cartas</th><th class="hidem">Coste total</th><th>% recuperado</th><th>Ganancia vendidas</th></tr></thead><tbody>' +
-    lr.map(function(r){ var tt = lotTot(r.l, r.a); return '<tr><td class="l"><button class="rowbtn" data-a="golot" data-id="' + esc(r.l.id) + '">' + esc(r.l.name) + '</button></td><td class="num">' + r.a.n + '</td><td class="num hidem">' + eu(tt) + '</td><td class="num">' + Math.round(tt ? r.a.rec / tt * 100 : 0) + ' %</td><td class="num ' + cls(r.a.real) + '" style="font-weight:600">' + (r.a.sold ? sg(r.a.real) : '\u2014') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  if (lr.length) h += '<section class="acard"><h2 class="sec">Tus lotes</h2><p class="sub" style="margin:0 0 6px">Toca un lote para abrirlo.</p><div class="tbox"><table class="t"><caption class="sr">Lotes</caption><thead><tr><th class="l">Lote</th><th>Cartas</th><th class="hidem">Coste total</th><th>% recuperado</th><th>Ganancia vendidas</th></tr></thead><tbody>' +
+    lr.map(function(r){ var tt = lotTot(r.l, r.a); return '<tr class="clk" data-a="golot" data-id="' + esc(r.l.id) + '"><td class="l"><button class="rowbtn golink" data-a="golot" data-id="' + esc(r.l.id) + '">' + esc(r.l.name) + ' <span aria-hidden="true">\u203a</span></button></td><td class="num">' + r.a.n + '</td><td class="num hidem">' + eu(tt) + '</td><td class="num">' + Math.round(tt ? r.a.rec / tt * 100 : 0) + ' %</td><td class="num ' + cls(r.a.real) + '" style="font-weight:600">' + (r.a.sold ? sg(r.a.real) : '\u2014') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
   // dinero parado
   var oldL = old.slice().sort(function(a, b){ return cost(b) - cost(a); }).slice(0, 10);
   h += '<section class="acard"><h2 class="sec">Dinero parado: m\u00e1s de 6 meses sin vender</h2>' + (old.length ? '<p class="sub" style="margin:0 0 8px">' + eu(oldC) + ' en ' + pl(old.length, 'carta', 'cartas') + '. ' + (old.length > 10 ? 'Estas son las 10 que m\u00e1s te costaron.' : '') + '</p>' : '') + (oldL.length ? '<div class="tbox"><table class="t"><caption class="sr">Cartas paradas</caption><thead><tr><th class="l">Carta</th><th class="l hidem">Negocio</th><th>Lleva</th><th>Coste</th></tr></thead><tbody>' + oldL.map(function(c){ return '<tr><td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + '</b><small>' + esc(subt(c)) + '</small></span></button></td><td class="l hidem"><span style="display:inline-flex;align-items:center;gap:8px">' + negKey(negOf(c)) + esc(NEGM[negOf(c)].n) + '</span></td><td class="num">' + days(c.buyDate, today()) + ' d\u00edas</td><td class="num" style="font-weight:600">' + eu(cost(c)) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">No tienes cartas paradas m\u00e1s de 6 meses.</p>') + '</section>';
@@ -1348,7 +1356,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '4.4';
+var APP_VERSION = '4.5';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
