@@ -292,6 +292,49 @@ table.t tr.sel td{background:var(--redsoft)}
 }
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- v4.4: fichas de color (cajas, breaks, análisis) ---- */
+.bfs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bfs.b3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bf{border-radius:var(--r);padding:14px 16px;background:#fff;border:none;text-align:left;font:inherit;color:var(--ink);display:block;width:100%}
+.bf .sub{color:inherit;opacity:.78;font-size:12px;font-weight:600}
+.bf .v{font-family:var(--cond);font-weight:700;font-size:30px;line-height:1.1;margin-top:2px}
+.bf small{display:block;font-size:11.5px;opacity:.8;margin-top:2px}
+.bfbtn{cursor:pointer}.bfbtn:hover{filter:brightness(.97)}
+.c-ora{background:#FCE9D4;color:#8A4A12}
+.c-pur{background:#ECE3F7;color:#4F2D82}
+.c-grn{background:#DDF1E4;color:#175E36}
+.c-red{background:#FADDE1;color:#9E0F25}
+.c-teal{background:#D8F0EE;color:#1C625E}
+.c-ros{background:#FBE1EA;color:#9B2F58}
+.c-brn{background:#F1E7DA;color:#654A2B}
+.hero{background:#A50044;color:#fff;grid-column:span 2}
+.hero .v{font-size:44px}
+.heroneg{background:#C8102E}
+.ana{display:flex;flex-direction:column;gap:16px}
+.akpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.acard{background:#fff;border-radius:var(--r);padding:16px 18px}
+.ana .acard .sec{display:flex;align-items:center;gap:10px}
+.ana .acard .sec::before{content:"";width:6px;height:20px;border-radius:3px;background:#A50044;flex:none}
+.ana .two .acard:nth-child(2) .sec::before{background:#D9822B}
+.ana .acard .tbox{background:transparent}
+.ana .months i{background:#2E9A5E;border-radius:4px 4px 0 0}
+.ana .months i.g{background:#E0913A}
+.ana .months{border-bottom-color:var(--rule)}
+.ana .hbars .tr{border-radius:5px;overflow:hidden}.ana .hbars .tr i{border-radius:5px}
+.ibar{display:inline-block;width:70px;height:8px;background:var(--rule2);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.ibar i{display:block;height:8px;border-radius:4px}
+.stockrow{display:flex;flex-wrap:wrap;gap:6px}
+.pillc{background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px}.pillc b{color:#1C625E;margin-left:4px}
+.est{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--rule2)}
+.est-abierto{background:#FCE9D4;color:#8A4A12}.est-cerrado{background:#ECE3F7;color:#4F2D82}.est-cobrado{background:#DDF1E4;color:#175E36}.est-enviado{background:#D8F0EE;color:#1C625E}
+@media (max-width:820px){
+  .bfs,.akpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bfs.b3{grid-template-columns:1fr}
+  .bf .v{font-size:24px}.hero .v{font-size:34px}
+  .acard{padding:14px}
+  .ibar{display:none}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -331,7 +374,7 @@ var CANALES = ['Geek', 'Vinted', 'Wallapop', 'WhatsApp', 'Instagram', 'Card show
 var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 var S = { authChecked: false, user: null, authErr: '', ready: false, loadErr: '',
-  cards: [], lots: [], aps: [], brs: [], rbs: [], psa: [], psaTab: 'proc', psaQ: '', lotQ: '', lotNeg: '',
+  cards: [], lots: [], aps: [], brs: [], cajas: [], mbr: [], cajTab: 'guardar', brkTab: 'mis', rbs: [], psa: [], psaTab: 'proc', psaQ: '', lotQ: '', lotNeg: '',
   view: 'hoy', invTab: 'cartas', sel: null, drawer: false, cfg: {}, plazo: 'todo', neg: '', estado: 'cartera', cat: '', q: '', limit: 80,
   chk: {}, lotSel: null, perTab: 'ap', openRow: null,
   colTab: 'psa', colCat: '', colQ: '', colView: 'gal', anaYear: 'todo' };
@@ -419,7 +462,7 @@ function load(){
     var arr = []; r[0].forEach(function(d){ var x = d.data(); if (x && x.id && !x._deleted) arr.push(x); });
     var m = r[1].exists ? r[1].data() : {};
     if (!arr.length && Array.isArray(m.cards)) arr = m.cards.filter(function(x){ return x && x.id; });
-    S.cards = arr; S.lots = Array.isArray(m.lotsData) ? m.lotsData : []; S.aps = Array.isArray(m.aperturas) ? m.aperturas : []; S.brs = Array.isArray(m.breakPart) ? m.breakPart : []; S.rbs = Array.isArray(m.rainbows) ? m.rainbows : []; S.cfg = m.studio || {}; S.psa = Array.isArray(m.psaItems) ? m.psaItems : [];
+    S.cards = arr; S.lots = Array.isArray(m.lotsData) ? m.lotsData : []; S.aps = Array.isArray(m.aperturas) ? m.aperturas : []; S.brs = Array.isArray(m.breakPart) ? m.breakPart : []; S.rbs = Array.isArray(m.rainbows) ? m.rainbows : []; S.cfg = m.studio || {}; S.psa = Array.isArray(m.psaItems) ? m.psaItems : []; S.cajas = Array.isArray(m.cajas) ? m.cajas : []; S.mbr = Array.isArray(m.misBreaks) ? m.misBreaks : [];
     S.ready = true; render();
   }).catch(function(e){ S.loadErr = (e && e.message) || String(e); render(); });
 }
@@ -462,7 +505,7 @@ function thumb(c){ var p = photo(c); return p ? '<img class="thumb" src="' + esc
 function catOptions(cur, withAll){ var used = {}; S.cards.forEach(function(c){ if (c.category) used[c.category] = 1; }); var list = CATS.filter(function(x){ return used[x[0]] || x[0] === cur || !withAll; }); return list.map(function(x){ return '<option value="' + x[0] + '"' + sel(x[0], cur) + '>' + x[1] + '</option>'; }).join(''); }
 
 /* ========= Cabecera ========= */
-var VIEWS = [['hoy', 'Hoy'], ['inv', 'Inventario'], ['lot', 'Lotes'], ['psa', 'PSA'], ['col', 'Colecci\u00f3n'], ['ana', 'An\u00e1lisis'], ['per', 'Personales']];
+var VIEWS = [['hoy', 'Hoy'], ['inv', 'Inventario'], ['lot', 'Lotes'], ['psa', 'PSA'], ['col', 'Colecci\u00f3n'], ['caj', 'Cajas selladas'], ['brk', 'Breaks'], ['ana', 'An\u00e1lisis']];
 function topbar(){
   return '<header class="top"><div class="brand">The Card Girl <span>Studio</span></div>' +
     '<nav class="nav" aria-label="Secciones">' + VIEWS.map(function(v){ return '<button data-a="go" data-v="' + v[0] + '" class="' + (S.view === v[0] ? 'on' : '') + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + v[1] + '</button>'; }).join('') + '</nav>' +
@@ -473,7 +516,7 @@ function sidebar(){
   var invU = inv().filter(function(c){ return !isSold(c); });
   var h = '<nav class="side' + (S.drawer ? ' open' : '') + '" aria-label="Men\u00fa"><div class="brand">The Card Girl<span>Studio</span></div>';
   h += VIEWS.map(function(v){ var n = v[0] === 'hoy' ? hoyCount() : v[0] === 'psa' ? psaPending().length : 0; return '<button class="nv' + (S.view === v[0] && !(v[0] === 'inv' && (S.neg || S.plazo !== 'todo')) ? ' on' : '') + '" data-a="go" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '><span>' + v[1] + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>'; }).join('');
-  h += '<div class="lb">Negocios</div>' + NEG.map(function(n){ var k = invU.filter(function(c){ return negOf(c) === n.id; }).length; if (!k && n.id === 'none') return ''; return '<button class="sm' + (S.view === 'inv' && S.neg === n.id ? ' on' : '') + '" data-a="sneg" data-v="' + n.id + '"><span style="display:flex;align-items:center;gap:8px">' + negKey(n.id) + esc(n.n.replace(' en los que participo', '')) + '</span><span>' + k + '</span></button>'; }).join('');
+  h += '<div class="lb">Negocios</div>' + NEG.map(function(n){ var k = invU.filter(function(c){ return negOf(c) === n.id; }).length; if (!k && n.id === 'none') return ''; return '<button class="sm' + (S.view === 'inv' && S.neg === n.id ? ' on' : '') + '" data-a="sneg" data-v="' + n.id + '"><span style="display:flex;align-items:center;gap:8px">' + negKey(n.id) + esc(n.n.replace('Breaks en los que participo', 'Breaks (participo)')) + '</span><span>' + k + '</span></button>'; }).join('');
   h += '<div class="lb">Plazo</div>' + PLAZOS.map(function(p){ var k = invU.filter(function(c){ return c.plazo === p[0]; }).length; return '<button class="sm' + (S.view === 'inv' && S.plazo === p[0] ? ' on' : '') + '" data-a="spz" data-v="' + p[0] + '"><span>' + p[1] + '</span><span>' + k + '</span></button>'; }).join('');
   var np = invU.filter(function(c){ return !c.plazo; }).length; if (np) h += '<button class="sm" data-a="spz" data-v="__none"><span>Sin plazo</span><span>' + np + '</span></button>';
   h += '<button class="add" data-a="new">A\u00f1adir carta</button><button class="who" data-a="menu">' + esc(S.user && S.user.email || '') + ' \u00b7 M\u00e1s</button></nav>';
@@ -707,22 +750,24 @@ function saveBulk(){
 
 /* ========= Lotes ========= */
 function lotCards(id){ return S.cards.filter(function(c){ return c.lotId === id; }); }
+function lotExtra(l){ return num(l.shipping) + num(l.customs); }
+function lotTot(l, a){ return a.inv + lotExtra(l); }
 function lotList(){
   var h = '<div class="tools" style="justify-content:space-between"><p class="sub" style="margin:0;max-width:60ch">Reparte cada lote entre tus negocios: qu\u00e9 parte subastas, qu\u00e9 parte mandas a gradear y qu\u00e9 parte guardas.</p><button class="btn ink" data-a="newlot">Nuevo lote</button></div>';
   if (!S.lots.length) return h + '<p class="empty">A\u00fan no tienes lotes. Crea uno y a\u00f1\u00e1dele cartas.</p>';
   var rows = S.lots.map(function(l){ var cs = lotCards(l.id); return { l: l, a: agg(cs) }; }).sort(function(a, b){ return String(b.l.buyDate || '').localeCompare(String(a.l.buyDate || '')); });
-  h += '<div class="tbox box"><table class="t"><caption class="sr">Lotes</caption><thead><tr><th class="l">Lote</th><th>Cartas</th><th class="hidem">Invertido</th><th class="hidem">Recuperado</th><th>% recuperado</th><th>Ganancia vendidas</th></tr></thead><tbody>';
-  rows.forEach(function(r){ var pr = r.a.inv ? Math.min(999, r.a.rec / r.a.inv * 100) : 0;
-    h += '<tr><td class="l"><button class="rowbtn" data-a="lot" data-id="' + esc(r.l.id) + '">' + esc(r.l.name) + '<span class="sub" style="font-weight:400">' + esc(fd(r.l.buyDate)) + '</span></button></td><td class="num">' + r.a.n + '</td><td class="num hidem">' + eu(r.a.inv) + '</td><td class="num hidem">' + eu(r.a.rec) + '</td><td class="num">' + Math.round(pr) + ' %</td><td class="num ' + cls(r.a.real) + '" style="font-weight:600">' + (r.a.sold ? sg(r.a.real) : '\u2014') + '</td></tr>'; });
+  h += '<div class="tbox box"><table class="t"><caption class="sr">Lotes</caption><thead><tr><th class="l">Lote</th><th>Cartas</th><th class="hidem">Coste cartas</th><th class="hidem">Env\u00edo y aduanas</th><th>Coste total</th><th class="hidem">Recuperado</th><th>% recuperado</th><th>Ganancia vendidas</th></tr></thead><tbody>';
+  rows.forEach(function(r){ var tt = lotTot(r.l, r.a), pr = tt ? Math.min(999, r.a.rec / tt * 100) : 0;
+    h += '<tr><td class="l"><button class="rowbtn" data-a="lot" data-id="' + esc(r.l.id) + '">' + esc(r.l.name) + '<span class="sub" style="font-weight:400">' + esc(fd(r.l.buyDate)) + '</span></button></td><td class="num">' + r.a.n + '</td><td class="num hidem">' + eu(r.a.inv) + '</td><td class="num hidem">' + (lotExtra(r.l) ? eu(lotExtra(r.l)) : '<span class="mut">\u2014</span>') + '</td><td class="num" style="font-weight:600">' + eu(tt) + '</td><td class="num hidem">' + eu(r.a.rec) + '</td><td class="num">' + Math.round(pr) + ' %</td><td class="num ' + cls(r.a.real) + '" style="font-weight:600">' + (r.a.sold ? sg(r.a.real) : '\u2014') + '</td></tr>'; });
   return h + '</tbody></table></div>';
 }
 function lotDetail(){
   var l = S.lots.find(function(x){ return x.id === S.lotSel; }); if (!l) { S.lotSel = null; return '<div class="h1row"><h1>Lotes</h1></div>' + lotList(); }
-  var all = lotCards(l.id), a = agg(all), tot = a.inv || 1;
+  var all = lotCards(l.id), a = agg(all), tot = a.inv || 1, ex = lotExtra(l), tt = a.inv + ex;
   var parts = NEG.map(function(n){ var x = all.filter(function(c){ return negOf(c) === n.id; }); return { n: n, k: x.length, v: x.reduce(function(s, c){ return s + cost(c); }, 0) }; }).filter(function(p){ return p.k; });
   var h = '<div><button class="linkbtn" data-a="lot" data-id="">\u2190 Todos los lotes</button><div class="h1row" style="border-bottom:none;padding-bottom:0"><div><h1 style="font-size:46px">' + esc(l.name) + '</h1><div class="sub">' + pl(a.n, 'carta', 'cartas') + ', comprado ' + (fd(l.buyDate) || 'sin fecha') + '</div></div>' +
-    '<div class="tools"><button class="btn" data-a="splitcost">Repartir el coste</button><button class="btn ink" data-a="newinlot">A\u00f1adir carta al lote</button></div></div></div>';
-  h += '<div class="figs">' + fig('Te ha costado', eu(a.inv)) + fig('Has recuperado', eu(a.rec), '', Math.round(a.inv ? a.rec / a.inv * 100 : 0) + ' % del lote') + fig('En cartera', eu(a.hold), '', pl(a.left, 'carta sin vender', 'cartas sin vender')) + fig('Ganancia de lo vendido', a.sold ? sg(a.real) : '\u2014', cls(a.real), pl(a.sold, 'vendida', 'vendidas')) + '</div>';
+    '<div class="tools"><button class="btn" data-a="lotextra">Env\u00edo y aduanas</button><button class="btn" data-a="splitcost">Repartir el coste</button><button class="btn ink" data-a="newinlot">A\u00f1adir carta al lote</button></div></div></div>';
+  h += '<div class="figs">' + fig('Te ha costado', eu(tt), '', ex ? 'cartas ' + eu(a.inv) + (num(l.shipping) ? ' + env\u00edo ' + eu(l.shipping) : '') + (num(l.customs) ? ' + aduanas ' + eu(l.customs) : '') : 'sin env\u00edo ni aduanas apuntados') + fig('Has recuperado', eu(a.rec), '', Math.round(tt ? a.rec / tt * 100 : 0) + ' % del lote') + fig('En cartera', eu(a.hold), '', pl(a.left, 'carta sin vender', 'cartas sin vender')) + fig('Ganancia de lo vendido', a.sold ? sg(a.real) : '\u2014', cls(a.real), pl(a.sold, 'vendida', 'vendidas') + (ex && a.sold ? ', sin contar env\u00edo y aduanas' : '')) + '</div>';
   h += '<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="dist" role="img" aria-label="Reparto del lote por negocio">' + parts.map(function(p){ return '<i style="display:block;width:' + (p.v / tot * 100) + '%;background:' + p.n.c + '"></i>'; }).join('') + '</div>';
   h += '<div class="chips" role="group" aria-label="Filtrar por negocio"><button data-a="lotneg" data-v="" class="' + (!S.lotNeg ? 'on' : '') + '">Todas ' + all.length + '</button>' + parts.map(function(p){ return '<button data-a="lotneg" data-v="' + p.n.id + '" class="' + (S.lotNeg === p.n.id ? 'on' : '') + '">' + negKey(p.n.id) + esc(p.n.n) + ' ' + p.k + ' \u00b7 ' + eu(p.v) + '</button>'; }).join('') + '</div></div>';
   if (!all.length) return h + '<p class="empty">Este lote no tiene cartas todav\u00eda.</p>';
@@ -864,20 +909,20 @@ function anaView(){
   var fe = sold.reduce(function(s, c){ return s + fees(c); }, 0), dd = sold.map(function(c){ return days(c.buyDate, c.sellDate); }).filter(function(x){ return x != null; });
   var spent = bought.reduce(function(s, c){ return s + cost(c); }, 0), holdC = hold.reduce(function(s, c){ return s + cost(c); }, 0);
   var old = hold.filter(function(c){ var d = days(c.buyDate, today()); return d != null && d > 180; }), oldC = old.reduce(function(s, c){ return s + cost(c); }, 0);
-  h += '<div class="kpis">' + [
-    ['Ventas', String(sold.length), pl(sold.reduce(function(s, c){ return s + qty(c); }, 0), 'unidad', 'unidades')],
-    ['Has cobrado', eu(rec), 'despu\u00e9s de comisiones y env\u00edos'],
-    ['Ganancia de lo vendido', sg(real), cs ? 'margen ' + pct(real / cs * 100) : '', cls(real)],
-    ['Venta media', sold.length ? eu(rec / sold.length) : '\u2014', sold.length ? 'ganas ' + sg(real / sold.length) + ' por venta' : ''],
-    ['Tardas en vender', dd.length ? Math.round(dd.reduce(function(a, b){ return a + b; }, 0) / dd.length) + ' d\u00edas' : '\u2014', 'de media desde la compra'],
-    ['Comisiones y env\u00edos', eu(fe), rec ? pct(fe / (rec + fe) * 100).replace('+', '') + ' de lo vendido' : ''],
-    ['Has comprado', eu(spent), pl(bought.length, 'carta', 'cartas') + (S.anaYear === 'todo' ? '' : ' en ' + S.anaYear)],
-    ['Dinero parado', eu(oldC), pl(old.length, 'carta lleva', 'cartas llevan') + ' m\u00e1s de 6 meses sin venderse']
-  ].map(function(k){ return '<div><div class="sub">' + k[0] + '</div><div class="v num ' + (k[3] || '') + '">' + k[1] + '</div><small class="sub" style="font-size:11px">' + k[2] + '</small></div>'; }).join('') + '</div>';
-  h += '<p class="sub" style="margin:0">Ahora mismo tienes ' + eu(holdC) + ' invertidos en ' + pl(hold.length, 'carta', 'cartas') + ' sin vender.</p>';
+  h += '<div class="akpis">' + [
+    ['Ganancia de lo vendido', sg(real), cs ? 'margen ' + pct(real / cs * 100) + ' sobre lo que te costaron' : 'a\u00fan sin ventas', 'hero' + (real < 0 ? ' heroneg' : '')],
+    ['Has cobrado', eu(rec), 'despu\u00e9s de comisiones y env\u00edos', 'c-grn'],
+    ['Ventas', String(sold.length), pl(sold.reduce(function(s, c){ return s + qty(c); }, 0), 'unidad', 'unidades'), 'c-ora'],
+    ['Venta media', sold.length ? eu(rec / sold.length) : '\u2014', sold.length ? 'ganas ' + sg(real / sold.length) + ' por venta' : '', 'c-pur'],
+    ['Tardas en vender', dd.length ? Math.round(dd.reduce(function(a, b){ return a + b; }, 0) / dd.length) + ' d\u00edas' : '\u2014', 'de media desde la compra', 'c-teal'],
+    ['Comisiones y env\u00edos', eu(fe), rec ? pct(fe / (rec + fe) * 100).replace('+', '') + ' de lo vendido' : '', 'c-ros'],
+    ['Has comprado', eu(spent), pl(bought.length, 'carta', 'cartas') + (S.anaYear === 'todo' ? '' : ' en ' + S.anaYear), 'c-brn']
+  ].map(function(k){ return '<div class="bf ' + k[3] + '"><div class="sub">' + k[0] + '</div><div class="v num">' + k[1] + '</div><small>' + k[2] + '</small></div>'; }).join('') + '</div>';
+  h += '<p class="sub" style="margin:0">Ahora mismo tienes <b style="color:var(--ink)">' + eu(holdC) + '</b> invertidos en ' + pl(hold.length, 'carta', 'cartas') + ' sin vender.</p>';
 
   // por plazo
-  h += '<section><h2 class="sec">Por plazo</h2><div class="cols3">' + PLAZOS.map(function(p){ var l = all.filter(function(c){ return c.plazo === p[0]; }), a = agg(l.filter(function(c){ return !isSold(c) || inYear(c.sellDate); })); return '<div><div class="sub">' + p[1] + ' plazo</div><div class="num" style="font-family:var(--cond);font-size:28px;font-weight:600"><span class="' + cls(a.real) + '">' + (a.sold ? sg(a.real) : '\u2014') + '</span></div><div class="sub num" style="font-size:12px">' + (a.sold ? 'rentabilidad ' + pct(a.roi) + ', ' : '') + pl(a.left, 'en cartera', 'en cartera') + ' (' + eu(a.hold) + ')</div></div>'; }).join('') + '</div>';
+  var PZC = { corto: 'c-ora', medio: 'c-pur', largo: 'c-teal' };
+  h += '<section class="acard"><h2 class="sec">Por plazo</h2><div class="bfs b3">' + PLAZOS.map(function(p){ var l = all.filter(function(c){ return c.plazo === p[0]; }), a = agg(l.filter(function(c){ return !isSold(c) || inYear(c.sellDate); })); return '<div class="bf ' + PZC[p[0]] + '"><div class="sub">' + p[1] + ' plazo</div><div class="v num">' + (a.sold ? sg(a.real) : '\u2014') + '</div><small>' + (a.sold ? 'rentabilidad ' + pct(a.roi) + ', ' : '') + pl(a.left, 'en cartera', 'en cartera') + ' (' + eu(a.hold) + ')</small></div>'; }).join('') + '</div>';
   var noPz = all.filter(function(c){ return !c.plazo; }).length; if (noPz) h += '<p class="sub" style="margin:8px 0 0">' + (noPz === 1 ? '1 carta no tiene plazo.' : noPz + ' cartas no tienen plazo.') + ' Puedes pon\u00e9rselo a varias a la vez seleccion\u00e1ndolas en Inventario.</p>';
   h += '</section>';
 
@@ -885,8 +930,9 @@ function anaView(){
   var negRows = NEG.map(function(n){ var l = sold.filter(function(c){ return negOf(c) === n.id; }); if (!l.length) return null; var a = agg(l); return { key: negKey(n.id), n: n.n, v: a.roi, lbl: pct(a.roi), s: sg(a.real) + ', ' + a.ddTxt, c: n.c }; }).filter(Boolean).sort(function(a, b){ return b.v - a.v; });
   var ch = {}; sold.forEach(function(c){ var k = c.platform || 'Sin indicar'; (ch[k] = ch[k] || []).push(c); });
   var chRows = Object.keys(ch).map(function(k){ var l = ch[k], r0 = l.reduce(function(s, c){ return s + net(c); }, 0), g0 = l.reduce(function(s, c){ return s + realized(c); }, 0); return { n: k, v: g0, lbl: sg(g0), s: pl(l.length, 'venta', 'ventas') + ', ' + eu(r0) }; }).sort(function(a, b){ return b.v - a.v; });
-  h += '<div class="two"><section><h2 class="sec">Rentabilidad por negocio</h2>' + (negRows.length ? hbar(negRows, Math.max.apply(null, negRows.map(function(r){ return Math.abs(r.v); }))) : '<p class="empty">A\u00fan no hay ventas en este periodo.</p>') + '</section>' +
-    '<section><h2 class="sec">D\u00f3nde vendes mejor</h2>' + (chRows.length ? hbar(chRows, Math.max.apply(null, chRows.map(function(r){ return Math.abs(r.v); }))) : '<p class="empty">A\u00fan no hay ventas en este periodo.</p>') + '</section></div>';
+  var CHC = ['#D9822B', '#7A4FB5', '#2F8F8A', '#D4537E', '#2E7D4F', '#8C6A43', '#A50044', '#5E5A55']; chRows.forEach(function(r, i){ r.c = CHC[i % CHC.length]; r.key = '<span class="key" style="background:' + r.c + '"></span>'; });
+  h += '<div class="two"><section class="acard"><h2 class="sec">Rentabilidad por negocio</h2>' + (negRows.length ? hbar(negRows, Math.max.apply(null, negRows.map(function(r){ return Math.abs(r.v); }))) : '<p class="empty">A\u00fan no hay ventas en este periodo.</p>') + '</section>' +
+    '<section class="acard"><h2 class="sec">D\u00f3nde vendes mejor</h2>' + (chRows.length ? hbar(chRows, Math.max.apply(null, chRows.map(function(r){ return Math.abs(r.v); }))) : '<p class="empty">A\u00fan no hay ventas en este periodo.</p>') + '</section></div>';
 
   // meses
   var ms = [];
@@ -895,58 +941,145 @@ function anaView(){
   function slot(dt){ var x = pd(dt); return x ? ms.find(function(o){ return o.y === x.getFullYear() && o.m === x.getMonth(); }) : null; }
   S.cards.forEach(function(c){ if (isSold(c)) { var s1 = slot(c.sellDate); if (s1) { s1.v += net(c); s1.g += realized(c); } } var s2 = slot(c.buyDate); if (s2) s2.b += cost(c); });
   var mv = Math.max.apply(null, ms.map(function(o){ return Math.max(o.v, o.b); }).concat([1]));
-  h += '<section><h2 class="sec">Mes a mes' + (S.anaYear === 'todo' ? ': \u00faltimos 12 meses' : ': ' + S.anaYear) + '</h2><div class="legend" style="margin:8px 0"><span><span class="key" style="background:var(--ink)"></span>Cobrado por ventas</span><span><span class="key" style="background:var(--red)"></span>Gastado en compras</span></div>' +
+  h += '<section class="acard"><h2 class="sec">Mes a mes' + (S.anaYear === 'todo' ? ': \u00faltimos 12 meses' : ': ' + S.anaYear) + '</h2><div class="legend" style="margin:8px 0"><span><span class="key" style="background:#2E9A5E"></span>Cobrado por ventas</span><span><span class="key" style="background:#E0913A"></span>Gastado en compras</span></div>' +
     '<div class="months" role="img" aria-label="Ventas y compras por mes">' + ms.map(function(o){ return '<div title="' + MESES[o.m] + ': cobrado ' + eu(o.v) + ', comprado ' + eu(o.b) + ', ganancia ' + sg(o.g) + '"><span style="display:flex;gap:2px;align-items:flex-end;width:100%;height:100%"><i style="height:' + (o.v / mv * 100) + '%"></i><i class="g" style="height:' + (o.b / mv * 100) + '%"></i></span><small>' + MESES[o.m] + '</small></div>'; }).join('') + '</div></section>';
 
   // deporte
   var dp = {}; all.forEach(function(c){ var k = c.category || ''; (dp[k] = dp[k] || []).push(c); });
   var dpRows = Object.keys(dp).map(function(k){ var a = agg(dp[k].filter(function(c){ return !isSold(c) || inYear(c.sellDate); })); return { k: k, a: a }; }).sort(function(x, y){ return y.a.inv - x.a.inv; });
-  h += '<section><h2 class="sec">Por deporte</h2><div class="tbox"><table class="t"><caption class="sr">Por deporte</caption><thead><tr><th class="l">Deporte</th><th>Cartas</th><th>Invertido</th><th class="hidem">En cartera</th><th>Ganancia vendidas</th><th class="hidem">Rentabilidad</th></tr></thead><tbody>' +
-    dpRows.map(function(r){ return '<tr><td class="l" style="font-weight:600">' + esc(CATM[r.k] || r.k || 'Sin deporte') + '</td><td class="num">' + r.a.n + '</td><td class="num">' + eu(r.a.inv) + '</td><td class="num hidem">' + eu(r.a.hold) + '</td><td class="num ' + cls(r.a.real) + '" style="font-weight:600">' + (r.a.sold ? sg(r.a.real) : '\u2014') + '</td><td class="num hidem">' + (r.a.sold ? pct(r.a.roi) : '\u2014') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  var SPC = ['#A50044', '#D9822B', '#2F8F8A', '#7A4FB5', '#2E7D4F', '#D4537E', '#8C6A43', '#5E5A55'], dpMax = Math.max.apply(null, dpRows.map(function(r){ return r.a.inv; }).concat([1]));
+  h += '<section class="acard"><h2 class="sec">Por deporte</h2><div class="tbox"><table class="t"><caption class="sr">Por deporte</caption><thead><tr><th class="l">Deporte</th><th>Cartas</th><th>Invertido</th><th class="hidem">En cartera</th><th>Ganancia vendidas</th><th class="hidem">Rentabilidad</th></tr></thead><tbody>' +
+    dpRows.map(function(r, i){ return '<tr><td class="l" style="font-weight:600"><span style="display:flex;align-items:center;gap:8px"><span class="key" style="background:' + SPC[i % SPC.length] + '"></span>' + esc(CATM[r.k] || r.k || 'Sin deporte') + '</span></td><td class="num">' + r.a.n + '</td><td class="num"><span class="ibar"><i style="width:' + Math.max(3, r.a.inv / dpMax * 100) + '%;background:' + SPC[i % SPC.length] + '"></i></span>' + eu(r.a.inv) + '</td><td class="num hidem">' + eu(r.a.hold) + '</td><td class="num ' + cls(r.a.real) + '" style="font-weight:600">' + (r.a.sold ? sg(r.a.real) : '\u2014') + '</td><td class="num hidem">' + (r.a.sold ? pct(r.a.roi) : '\u2014') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
 
   // mejores y peores
   var best = sold.slice().sort(function(a, b){ return realized(b) - realized(a); });
-  function mini(l, ttl){ return '<section><h2 class="sec">' + ttl + '</h2>' + (l.length ? '<div class="tbox"><table class="t"><caption class="sr">' + ttl + '</caption><tbody>' + l.map(function(c){ return '<tr><td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + '</b><small>' + esc((c.platform || '') + (c.sellDate ? ' ' + fd(c.sellDate) : '')) + '</small></span></button></td><td class="num">' + eu(cost(c)) + ' \u2192 ' + eu(net(c)) + '</td><td class="num ' + cls(realized(c)) + '" style="font-weight:600">' + sg(realized(c)) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">A\u00fan no hay ventas.</p>') + '</section>'; }
+  function mini(l, ttl){ return '<section class="acard"><h2 class="sec">' + ttl + '</h2>' + (l.length ? '<div class="tbox"><table class="t"><caption class="sr">' + ttl + '</caption><tbody>' + l.map(function(c){ return '<tr><td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + '</b><small>' + esc((c.platform || '') + (c.sellDate ? ' ' + fd(c.sellDate) : '')) + '</small></span></button></td><td class="num">' + eu(cost(c)) + ' \u2192 ' + eu(net(c)) + '</td><td class="num ' + cls(realized(c)) + '" style="font-weight:600">' + sg(realized(c)) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">A\u00fan no hay ventas.</p>') + '</section>'; }
   h += '<div class="two">' + mini(best.slice(0, 8), 'Las ventas que m\u00e1s te han dejado') + mini(best.filter(function(c){ return realized(c) < 0; }).reverse().slice(0, 8), 'Las que has vendido perdiendo') + '</div>';
-
-  // dinero parado
-  var oldL = old.slice().sort(function(a, b){ return cost(b) - cost(a); }).slice(0, 10);
-  h += '<section><h2 class="sec">Dinero parado: m\u00e1s de 6 meses sin vender</h2>' + (oldL.length ? '<div class="tbox"><table class="t"><caption class="sr">Cartas paradas</caption><thead><tr><th class="l">Carta</th><th class="l hidem">Negocio</th><th>Lleva</th><th>Coste</th></tr></thead><tbody>' + oldL.map(function(c){ return '<tr><td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + '</b><small>' + esc(subt(c)) + '</small></span></button></td><td class="l hidem"><span style="display:inline-flex;align-items:center;gap:8px">' + negKey(negOf(c)) + esc(NEGM[negOf(c)].n) + '</span></td><td class="num">' + days(c.buyDate, today()) + ' d\u00edas</td><td class="num" style="font-weight:600">' + eu(cost(c)) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">No tienes cartas paradas m\u00e1s de 6 meses.</p>') + '</section>';
 
   // lotes
   var lr = S.lots.map(function(l){ return { l: l, a: agg(lotCards(l.id)) }; }).filter(function(r){ return r.a.n; }).sort(function(a, b){ return b.a.real - a.a.real; }).slice(0, 12);
-  if (lr.length) h += '<section><h2 class="sec">Tus lotes</h2><div class="tbox"><table class="t"><caption class="sr">Lotes</caption><thead><tr><th class="l">Lote</th><th>Cartas</th><th class="hidem">Invertido</th><th>% recuperado</th><th>Ganancia vendidas</th></tr></thead><tbody>' +
-    lr.map(function(r){ return '<tr><td class="l"><button class="rowbtn" data-a="golot" data-id="' + esc(r.l.id) + '">' + esc(r.l.name) + '</button></td><td class="num">' + r.a.n + '</td><td class="num hidem">' + eu(r.a.inv) + '</td><td class="num">' + Math.round(r.a.inv ? r.a.rec / r.a.inv * 100 : 0) + ' %</td><td class="num ' + cls(r.a.real) + '" style="font-weight:600">' + (r.a.sold ? sg(r.a.real) : '\u2014') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  if (lr.length) h += '<section class="acard"><h2 class="sec">Tus lotes</h2><div class="tbox"><table class="t"><caption class="sr">Lotes</caption><thead><tr><th class="l">Lote</th><th>Cartas</th><th class="hidem">Coste total</th><th>% recuperado</th><th>Ganancia vendidas</th></tr></thead><tbody>' +
+    lr.map(function(r){ var tt = lotTot(r.l, r.a); return '<tr><td class="l"><button class="rowbtn" data-a="golot" data-id="' + esc(r.l.id) + '">' + esc(r.l.name) + '</button></td><td class="num">' + r.a.n + '</td><td class="num hidem">' + eu(tt) + '</td><td class="num">' + Math.round(tt ? r.a.rec / tt * 100 : 0) + ' %</td><td class="num ' + cls(r.a.real) + '" style="font-weight:600">' + (r.a.sold ? sg(r.a.real) : '\u2014') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  // dinero parado
+  var oldL = old.slice().sort(function(a, b){ return cost(b) - cost(a); }).slice(0, 10);
+  h += '<section class="acard"><h2 class="sec">Dinero parado: m\u00e1s de 6 meses sin vender</h2>' + (old.length ? '<p class="sub" style="margin:0 0 8px">' + eu(oldC) + ' en ' + pl(old.length, 'carta', 'cartas') + '. ' + (old.length > 10 ? 'Estas son las 10 que m\u00e1s te costaron.' : '') + '</p>' : '') + (oldL.length ? '<div class="tbox"><table class="t"><caption class="sr">Cartas paradas</caption><thead><tr><th class="l">Carta</th><th class="l hidem">Negocio</th><th>Lleva</th><th>Coste</th></tr></thead><tbody>' + oldL.map(function(c){ return '<tr><td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + '</b><small>' + esc(subt(c)) + '</small></span></button></td><td class="l hidem"><span style="display:inline-flex;align-items:center;gap:8px">' + negKey(negOf(c)) + esc(NEGM[negOf(c)].n) + '</span></td><td class="num">' + days(c.buyDate, today()) + ' d\u00edas</td><td class="num" style="font-weight:600">' + eu(cost(c)) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">No tienes cartas paradas m\u00e1s de 6 meses.</p>') + '</section>';
+
   return h;
 }
 
 /* ========= Personales ========= */
 function lastStep(c, k){ var l = (c.camino || []).filter(function(e){ return e.k === k; }); return l.length ? l[l.length - 1] : null; }
-function perView(){
-  var tabs = [['ap', 'Aperturas'], ['br', 'Breaks en los que participo']];
-  var h = '<div class="h1row"><h1>Personales</h1></div><div class="tabs" role="tablist">' + tabs.map(function(t){ return '<button role="tab" data-a="pertab" data-v="' + t[0] + '" class="' + (S.perTab === t[0] ? 'on' : '') + '" aria-selected="' + (S.perTab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
-  if (S.perTab === 'psa_old') {
-    var wait = S.cards.filter(function(c){ var e = lastStep(c, 'psa'), n = lastStep(c, 'nota'); return !isSold(c) && (c.status === 'grading' || (e && (!n || String(n.f) < String(e.f)))); });
-    var dec = S.cards.filter(function(c){ return !isSold(c) && c.mode !== 'collection' && lastStep(c, 'nota') && wait.indexOf(c) < 0; });
-    h += '<section><h2 class="sec">Esperando la nota</h2>' + (wait.length ? '<div class="tbox"><table class="t"><caption class="sr">Cartas enviadas a gradear</caption><thead><tr><th class="l">Carta</th><th>Enviada</th><th>Esperando</th><th>Coste</th></tr></thead><tbody>' + wait.map(function(c){ var e = lastStep(c, 'psa'); return '<tr><td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span><b>' + esc(title(c)) + '</b><small>' + esc(e ? e.t : 'En gradeo') + '</small></span></button></td><td class="num">' + esc(e ? fd(e.f) : '\u2014') + '</td><td class="num">' + (e ? days(e.f, today()) + ' d\u00edas' : '\u2014') + '</td><td class="num">' + eu(cost(c)) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">No tienes cartas esperando nota. En la ficha de una carta, toca \u201cEnviar a gradear\u201d.</p>') + '</section>';
-    h += '<section><h2 class="sec">Con nota, por decidir</h2>' + (dec.length ? '<div class="tbox"><table class="t"><caption class="sr">Cartas con nota</caption><thead><tr><th class="l">Carta</th><th class="l">Nota</th><th>Coste</th><th>Valor</th><th>Ganar\u00edas</th></tr></thead><tbody>' + dec.map(function(c){ var g = grade(c); return '<tr><td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span><b>' + esc(title(c)) + '</b></span></button></td><td class="l"><span class="pill red">' + esc(g ? g.co + ' ' + g.g : c.condition || '') + '</span></td><td class="num">' + eu(cost(c)) + '</td><td class="num">' + (hasVal(c) ? eu(val(c)) : '\u2014') + '</td><td class="num ' + cls(potential(c)) + '" style="font-weight:600">' + (hasVal(c) ? sg(potential(c)) : '\u2014') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">Cuando apuntes la nota de una carta, aparecer\u00e1 aqu\u00ed hasta que decidas qu\u00e9 hacer.</p>') + '</section>';
-    return h;
+/* ========= Cajas selladas ========= */
+var CAJ_TABS = [['guardar', 'Guardadas'], ['break', 'Para breaks'], ['ab', 'Abiertas por m\u00ed']];
+function cajLinks(id){ return S.mbr.filter(function(b){ return b.cajaId && b.cajaId === id; }).length; }
+function cajLeft(x){ var n = Math.max(0, Math.round(num(x.cant)) || 0); return x.uso === 'break' ? Math.max(0, n - cajLinks(x.id)) : (x.vendida ? 0 : n); }
+function cajCost(x){ return num(x.costeud) * (Math.max(0, Math.round(num(x.cant))) || 0); }
+function cajVal(x){ return num(x.valor) * (Math.max(0, Math.round(num(x.cant))) || 0); }
+function breakStock(){ var l = S.cajas.filter(function(x){ return x.uso === 'break'; }); return { n: l.reduce(function(a, x){ return a + cajLeft(x); }, 0), v: l.reduce(function(a, x){ return a + cajLeft(x) * num(x.costeud); }, 0), list: l }; }
+function bigfig(label, value, note, tone){ return '<div class="bf ' + (tone || '') + '"><div class="sub">' + label + '</div><div class="v num">' + value + '</div>' + (note ? '<small>' + note + '</small>' : '') + '</div>'; }
+function cajView(){
+  var h = '<div class="h1row"><h1>Cajas selladas</h1><button class="btn ink" data-a="newcaja">A\u00f1adir caja</button></div><div class="tabs" role="tablist">' + CAJ_TABS.map(function(t){ var k = t[0] === 'ab' ? S.aps.length : S.cajas.filter(function(x){ return x.uso === t[0]; }).length; return '<button role="tab" data-a="cajtab" data-v="' + t[0] + '" class="' + (S.cajTab === t[0] ? 'on' : '') + '" aria-selected="' + (S.cajTab === t[0]) + '">' + t[1] + (k ? ' <span class="sub">' + k + '</span>' : '') + '</button>'; }).join('') + '</div>';
+  if (S.cajTab === 'ab') { S.perTab = 'ap'; return h + hitsView(true); }
+  var isB = S.cajTab === 'break', l = S.cajas.filter(function(x){ return x.uso === S.cajTab; });
+  if (isB) {
+    var st = breakStock(), used = l.reduce(function(a, x){ return a + Math.min(cajLinks(x.id), Math.round(num(x.cant)) || 0); }, 0);
+    h += '<p class="sub" style="margin:0;max-width:62ch">Las cajas que tienes para abrir en tus directos. Cuando haces un break con una de ellas, se descuenta sola.</p>';
+    h += '<div class="bfs">' + bigfig('Quedan para breaks', pl(st.n, 'caja', 'cajas'), 'te costaron ' + eu(st.v), 'c-pur') + bigfig('Ya abiertas en breaks', pl(used, 'caja', 'cajas'), '', 'c-ros') + bigfig('Invertido en cajas para breaks', eu(l.reduce(function(a, x){ return a + cajCost(x); }, 0)), pl(l.length, 'producto', 'productos'), 'c-ora') + '</div>';
+  } else {
+    var keep = l.filter(function(x){ return !x.vendida; }), sold = l.filter(function(x){ return x.vendida; });
+    var kc = keep.reduce(function(a, x){ return a + cajCost(x); }, 0), kv = keep.reduce(function(a, x){ return a + cajVal(x); }, 0), sg0 = sold.reduce(function(a, x){ return a + num(x.precioVenta) - cajCost(x); }, 0);
+    h += '<p class="sub" style="margin:0;max-width:62ch">Las cajas que guardas cerradas como inversi\u00f3n. Apunta cu\u00e1nto valen ahora para ver cu\u00e1nto ganar\u00edas vendi\u00e9ndolas.</p>';
+    h += '<div class="bfs">' + bigfig('Guardas', pl(keep.reduce(function(a, x){ return a + cajLeft(x); }, 0), 'caja', 'cajas'), 'te costaron ' + eu(kc), 'c-ora') + bigfig('Valen ahora', kv ? eu(kv) : '\u2014', kv ? '' : 'pon el valor actual en cada caja', 'c-pur') + bigfig('Ganar\u00edas vendi\u00e9ndolas', kv ? sg(kv - kc) : '\u2014', kv && kc ? pct((kv - kc) / kc * 100) + ' sobre lo que pagaste' : '', kv - kc >= 0 ? 'c-grn' : 'c-red') + bigfig('Ya vendidas', sold.length ? sg(sg0) : '\u2014', pl(sold.length, 'venta', 'ventas'), sg0 >= 0 ? 'c-teal' : 'c-red') + '</div>';
   }
-  var isAp = S.perTab === 'ap', arr = isAp ? S.aps : S.brs;
-  h += '<div class="tools" style="justify-content:space-between"><p class="sub" style="margin:0;max-width:60ch">' + (isAp ? 'Cajas y sobres que abres: lo que pagaste frente a lo que te sali\u00f3.' : 'Spots que compras en breaks de otros: lo que pagaste frente a lo que te toc\u00f3.') + '</p><button class="btn ink" data-a="' + (isAp ? 'newap' : 'newbr') + '">' + (isAp ? 'Nueva apertura' : 'Nueva participaci\u00f3n') + '</button></div>';
+  if (!l.length) return h + '<p class="empty">' + (isB ? 'No tienes cajas para breaks. A\u00f1ade una o tr\u00e1elas de CromoVault (men\u00fa \u203a Traer lo nuevo de CromoVault).' : 'No tienes cajas guardadas. Toca \u201cA\u00f1adir caja\u201d.') + '</p>';
+  h += '<div class="tbox box"><table class="t"><caption class="sr">Cajas</caption><thead><tr><th class="l">Caja</th><th class="hidem">Comprada</th><th>' + (isB ? 'Quedan' : 'Unidades') + '</th><th>Coste</th><th>' + (isB ? 'Usadas' : 'Valor ahora') + '</th><th>' + (isB ? 'Sacado en breaks' : 'Resultado') + '</th></tr></thead><tbody>';
+  l.slice().sort(function(a, b){ return String(b.fecha || '').localeCompare(String(a.fecha || '')); }).forEach(function(x){
+    var n = Math.round(num(x.cant)) || 0, res, extraTd;
+    if (isB) { var bl = S.mbr.filter(function(b){ return b.cajaId === x.id; }), ing = bl.reduce(function(a, b){ return a + bStats(b).total; }, 0); res = bl.length ? '<b class="good">' + eu(ing) + '</b><br><span class="sub">' + pl(bl.length, 'break', 'breaks') + '</span>' : '<span class="mut">\u2014</span>'; extraTd = cajLinks(x.id) + ' de ' + n; }
+    else if (x.vendida) { var r = num(x.precioVenta) - cajCost(x); res = '<b class="' + cls(r) + '">' + sg(r) + '</b><br><span class="sub">vendida ' + esc(fd(x.fechaVenta)) + '</span>'; extraTd = eu(x.precioVenta) + '<br><span class="sub">venta</span>'; }
+    else { var p = cajVal(x) - cajCost(x); res = num(x.valor) ? '<b class="' + cls(p) + '">' + sg(p) + '</b><br><span class="sub">si las vendes</span>' : '<span class="mut">\u2014</span>'; extraTd = num(x.valor) ? eu(cajVal(x)) : '<span class="mut">sin valor</span>'; }
+    h += '<tr><td class="l"><button class="rowbtn" data-a="editcaja" data-id="' + esc(x.id) + '">' + esc(x.prod || 'Caja') + '<span class="sub" style="font-weight:400">' + esc([x.prov, x.notas].filter(Boolean).join(', ')) + '</span></button></td><td class="num hidem">' + esc(fd(x.fecha) || '\u2014') + '</td><td class="num">' + (isB ? cajLeft(x) : (x.vendida ? '0' : n)) + '</td><td class="num">' + eu(cajCost(x)) + (n > 1 ? '<br><span class="sub">' + eu(x.costeud) + ' cada una</span>' : '') + '</td><td class="num">' + extraTd + '</td><td class="num">' + res + '</td></tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function cajaForm(id){
+  var x = id ? S.cajas.find(function(y){ return y.id === id; }) : { uso: S.cajTab === 'break' ? 'break' : 'guardar', cant: 1, fecha: today() }; if (!x) return;
+  modal('<h2>' + (id ? 'Editar caja' : 'A\u00f1adir caja') + '</h2><div class="grid2">' + fld('cj-p', 'Producto', x.prod || '') + sfld('cj-u', 'Para qu\u00e9 es', [['guardar', 'Guardarla cerrada'], ['break', 'Abrirla en mis breaks']].map(function(o){ return '<option value="' + o[0] + '"' + sel(o[0], x.uso) + '>' + o[1] + '</option>'; }).join('')) +
+    fld('cj-n', 'Unidades', x.cant || 1, 'text', ' inputmode="numeric"') + fld('cj-c', 'Coste por caja (\u20ac)', x.costeud || '', 'text', DEC) + fld('cj-f', 'Fecha de compra', x.fecha || '', 'date') + fld('cj-pr', 'D\u00f3nde la compraste', x.prov || '') +
+    fld('cj-v', 'Valor actual por caja (\u20ac)', x.valor || '', 'text', DEC) + fld('cj-no', 'Notas', x.notas || '') + '</div>' +
+    '<fieldset class="fset" id="cj-sold"><legend>Si la has vendido</legend><div class="grid2">' + fld('cj-sp', 'Vendida por (\u20ac, en total)', x.precioVenta || '', 'text', DEC) + fld('cj-sf', 'Fecha de venta', x.fechaVenta || '', 'date') + '</div></fieldset>' +
+    '<div class="foot">' + (id ? '<button class="btn danger" data-a="delcaja" data-id="' + esc(id) + '">Borrar caja</button>' : '') + '<button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="savecaja" data-id="' + esc(id || '') + '">' + (id ? 'Guardar' : 'A\u00f1adir') + '</button></div>');
+}
+function saveCaja(id){
+  var p = fv('cj-p'); if (!p) { toast('Ponle nombre a la caja.'); return; }
+  var old = id ? S.cajas.find(function(y){ return y.id === id; }) : null;
+  var x = Object.assign({}, old || { id: uid() }, { prod: p, uso: fv('cj-u'), cant: Math.max(1, Math.round(num(fv('cj-n'))) || 1), costeud: num(fv('cj-c')), fecha: fv('cj-f'), prov: fv('cj-pr'), valor: num(fv('cj-v')) || '', notas: fv('cj-no') });
+  var spv = num(fv('cj-sp')); if (spv) { x.vendida = true; x.precioVenta = spv; x.fechaVenta = fv('cj-sf') || today(); } else { delete x.vendida; delete x.precioVenta; delete x.fechaVenta; }
+  S.cajas = old ? S.cajas.map(function(y){ return y.id === id ? x : y; }) : [x].concat(S.cajas);
+  saveMain({ cajas: S.cajas }); S.cajTab = x.uso; closeModal(); render(); toast(old ? 'Caja guardada' : 'Caja a\u00f1adida');
+}
+
+/* ========= Breaks ========= */
+var BRK_EST = [['abierto', 'Abierto'], ['cerrado', 'Cerrado'], ['cobrado', 'Cobrado'], ['enviado', 'Enviado']];
+function bStats(b){
+  var sp = Array.isArray(b.spots) ? b.spots : [];
+  var spTot = sp.reduce(function(a, s){ return a + (s.comp ? num(s.precio) : 0); }, 0), spV = sp.filter(function(s){ return s.comp; }).length;
+  var total = (b.venta !== undefined && b.venta !== '') ? num(b.venta) : spTot;
+  var n = (b.nspots !== undefined && b.nspots !== '') ? num(b.nspots) : sp.length, v = (b.nvend !== undefined && b.nvend !== '') ? num(b.nvend) : spV;
+  var coste = num(b.coste), com = total * num(b.comision) / 100, benef = total - coste - com;
+  return { total: total, n: n, v: v, coste: coste, com: com, benef: benef, margen: total ? benef / total * 100 : 0, spTot: spTot, spV: spV, spN: sp.length };
+}
+function brkView(){
+  var tabs = [['mis', 'Mis breaks'], ['part', 'Breaks en los que participo']];
+  var h = '<div class="h1row"><h1>Breaks</h1>' + (S.brkTab === 'mis' ? '<button class="btn ink" data-a="newmbr">Nuevo break</button>' : '') + '</div><div class="tabs" role="tablist">' + tabs.map(function(t){ var k = t[0] === 'mis' ? S.mbr.length : S.brs.length; return '<button role="tab" data-a="brktab" data-v="' + t[0] + '" class="' + (S.brkTab === t[0] ? 'on' : '') + '" aria-selected="' + (S.brkTab === t[0]) + '">' + t[1] + (k ? ' <span class="sub">' + k + '</span>' : '') + '</button>'; }).join('') + '</div>';
+  if (S.brkTab === 'part') { S.perTab = 'br'; return h + hitsView(false); }
+  var st = breakStock(), T = S.mbr.reduce(function(a, b){ var s = bStats(b); a.c += s.coste; a.t += s.total; a.b += s.benef; a.com += s.com; a.v += s.v; return a; }, { c: 0, t: 0, b: 0, com: 0, v: 0 });
+  h += '<p class="sub" style="margin:0;max-width:62ch">Los breaks que haces t\u00fa en directo: lo que te cost\u00f3 la caja, lo que sacaste vendiendo spots y lo que te queda.</p>';
+  h += '<div class="bfs">' + bigfig('Coste de las cajas', eu(T.c), pl(S.mbr.length, 'break', 'breaks'), 'c-ora') + bigfig('Venta de spots', eu(T.t), pl(T.v, 'spot vendido', 'spots vendidos'), 'c-pur') + bigfig('Te queda', sg(T.b), T.t ? 'margen ' + Math.round(T.b / T.t * 100) + ' %' + (T.com ? ', tras ' + eu(T.com) + ' de comisiones' : '') : '', T.b >= 0 ? 'c-grn' : 'c-red') +
+    '<button class="bf c-teal bfbtn" data-a="go" data-v="caj" data-tab="break"><div class="sub">Stock para breaks</div><div class="v num">' + pl(st.n, 'caja', 'cajas') + '</div><small>' + (st.n ? 'te costaron ' + eu(st.v) + '. Ver cajas' : 'a\u00f1\u00e1delas en Cajas selladas') + '</small></button></div>';
+  if (st.n) h += '<div class="stockrow">' + st.list.filter(function(x){ return cajLeft(x); }).map(function(x){ return '<span class="pillc">' + esc(x.prod) + ' <b>' + cajLeft(x) + '</b></span>'; }).join('') + '</div>';
+  if (!S.mbr.length) return h + '<p class="empty">Todav\u00eda no hay breaks. Crea uno o tr\u00e1elos de CromoVault (men\u00fa \u203a Traer lo nuevo de CromoVault).</p>';
+  h += '<div class="tbox box"><table class="t"><caption class="sr">Mis breaks</caption><thead><tr><th class="l">Break</th><th class="hidem">Fecha</th><th>Spots</th><th>Coste caja</th><th>Venta spots</th><th>Te queda</th><th class="l hidem">Estado</th></tr></thead><tbody>';
+  S.mbr.slice().sort(function(a, b){ return String(b.fecha || '').localeCompare(String(a.fecha || '')); }).forEach(function(b){ var s = bStats(b), cj = b.cajaId ? S.cajas.find(function(x){ return x.id === b.cajaId; }) : null;
+    h += '<tr><td class="l"><button class="rowbtn" data-a="editmbr" data-id="' + esc(b.id) + '">' + esc(b.nombre || 'Break') + '<span class="sub" style="font-weight:400">' + esc([b.plataforma, cj ? cj.prod : ''].filter(Boolean).join(', ')) + '</span></button></td><td class="num hidem">' + esc(fd(b.fecha) || '\u2014') + '</td><td class="num">' + (s.n ? s.v + ' de ' + s.n : s.v || '\u2014') + '</td><td class="num">' + eu(s.coste) + '</td><td class="num">' + eu(s.total) + '</td><td class="num ' + cls(s.benef) + '" style="font-weight:700">' + sg(s.benef) + (s.total ? '<br><span class="sub" style="font-weight:400">' + Math.round(s.margen) + ' %</span>' : '') + '</td><td class="l hidem"><span class="est est-' + esc(b.estado || 'abierto') + '">' + esc((BRK_EST.find(function(e){ return e[0] === (b.estado || 'abierto'); }) || BRK_EST[0])[1]) + '</span></td></tr>'; });
+  return h + '</tbody></table></div>';
+}
+function mbrForm(id){
+  var b = id ? S.mbr.find(function(x){ return x.id === id; }) : { fecha: today(), plataforma: 'Geek', estado: 'abierto', comision: '' }; if (!b) return;
+  var s = bStats(b);
+  var cjs = S.cajas.filter(function(x){ return x.uso === 'break' && (cajLeft(x) > 0 || x.id === b.cajaId); });
+  var cjOpts = '<option value="">Ninguna (la compr\u00e9 aparte)</option>' + cjs.map(function(x){ return '<option value="' + esc(x.id) + '" data-cu="' + num(x.costeud) + '"' + sel(x.id, b.cajaId || '') + '>' + esc(x.prod) + ' (quedan ' + cajLeft(x) + ', ' + eu(x.costeud) + ')</option>'; }).join('');
+  modal('<h2>' + (id ? 'Editar break' : 'Nuevo break') + '</h2><div class="grid2">' + fld('mb-n', 'Nombre', b.nombre || '') + fld('mb-f', 'Fecha', b.fecha || '', 'date') + fld('mb-pl', 'Plataforma', b.plataforma || '') + sfld('mb-es', 'Estado', BRK_EST.map(function(e){ return '<option value="' + e[0] + '"' + sel(e[0], b.estado || 'abierto') + '>' + e[1] + '</option>'; }).join('')) + '</div>' +
+    '<fieldset class="fset"><legend>La caja</legend><div class="grid2">' + sfld('mb-cj', 'Caja de tu stock', cjOpts) + fld('mb-c', 'Lo que te cost\u00f3 (\u20ac)', b.coste || '', 'text', DEC) + '</div><p class="sub" style="margin:6px 0 0;font-size:12px">Si eliges una caja de tu stock, se descuenta y se pone su coste.</p></fieldset>' +
+    '<fieldset class="fset"><legend>Venta de spots</legend><div class="grid2">' + fld('mb-ns', 'Spots en total', s.n || '', 'text', ' inputmode="numeric"') + fld('mb-nv', 'Spots vendidos', s.v || '', 'text', ' inputmode="numeric"') + fld('mb-t', 'Venta total de spots (\u20ac)', s.total || '', 'text', DEC) + fld('mb-co', 'Comisi\u00f3n de la plataforma (%)', b.comision || '', 'text', DEC) + '</div>' + (s.spN ? '<p class="sub" style="margin:6px 0 0;font-size:12px">Del gestor de CromoVault: ' + s.spV + ' de ' + s.spN + ' spots vendidos por ' + eu(s.spTot) + '.</p>' : '') + '</fieldset>' +
+    '<div class="foot">' + (id ? '<button class="btn danger" data-a="delmbr" data-id="' + esc(id) + '">Borrar break</button>' : '') + '<button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="savembr" data-id="' + esc(id || '') + '">' + (id ? 'Guardar' : 'Crear break') + '</button></div>');
+  var cs = document.getElementById('mb-cj'); if (cs) cs.addEventListener('change', function(){ var o = cs.options[cs.selectedIndex], c = document.getElementById('mb-c'); if (o && o.value && c) c.value = o.getAttribute('data-cu'); });
+}
+function saveMbr(id){
+  var old = id ? S.mbr.find(function(x){ return x.id === id; }) : null;
+  var b = Object.assign({}, old || { id: uid(), spots: [] }, { nombre: fv('mb-n') || 'Break', fecha: fv('mb-f') || today(), plataforma: fv('mb-pl'), estado: fv('mb-es'), cajaId: fv('mb-cj'), coste: num(fv('mb-c')), comision: num(fv('mb-co')) || 0 });
+  var s0 = bStats(Object.assign({}, b, { venta: undefined, nspots: undefined, nvend: undefined }));
+  [['mb-t', 'venta', s0.total], ['mb-ns', 'nspots', s0.n], ['mb-nv', 'nvend', s0.v]].forEach(function(f){ var raw = fv(f[0]), v = num(raw); if (raw === '' && !s0.spN) b[f[1]] = 0; else if (raw !== '' && (!s0.spN || Math.abs(v - f[2]) > 0.004)) b[f[1]] = v; else delete b[f[1]]; });
+  S.mbr = old ? S.mbr.map(function(x){ return x.id === id ? b : x; }) : [b].concat(S.mbr);
+  saveMain({ misBreaks: S.mbr }); closeModal(); render(); toast(old ? 'Break guardado' : 'Break creado');
+}
+
+/* ========= Aperturas y participaciones (tabla de resultados) ========= */
+function hitsView(isAp){
+  var arr = isAp ? S.aps : S.brs;
+  var h = '<div class="tools" style="justify-content:space-between"><p class="sub" style="margin:0;max-width:60ch">' + (isAp ? 'Cajas y sobres que abres t\u00fa: lo que pagaste frente a lo que te sali\u00f3.' : 'Spots que compras en breaks de otros: lo que pagaste frente a lo que te toc\u00f3.') + '</p><button class="btn ink" data-a="' + (isAp ? 'newap' : 'newbr') + '">' + (isAp ? 'Nueva apertura' : 'Nueva participaci\u00f3n') + '</button></div>';
   if (!arr.length) return h + '<p class="empty">Todav\u00eda no hay ninguna.</p>';
   var T = arr.reduce(function(s, x){ var v = (x.hits || []).reduce(function(a, b){ return a + num(b.v); }, 0); s.c += num(x.coste); s.v += v; return s; }, { c: 0, v: 0 });
-  h += '<div class="cols3"><div><div class="sub">Has pagado</div><div class="num" style="font-family:var(--cond);font-size:30px;font-weight:600">' + eu(T.c) + '</div></div><div><div class="sub">Valen tus cartas</div><div class="num" style="font-family:var(--cond);font-size:30px;font-weight:600">' + eu(T.v) + '</div></div><div><div class="sub">Resultado</div><div class="num ' + cls(T.v - T.c) + '" style="font-family:var(--cond);font-size:30px;font-weight:700">' + sg(T.v - T.c) + '</div></div></div>';
-  h += '<div class="tbox"><table class="t"><caption class="sr">' + (isAp ? 'Aperturas' : 'Participaciones') + '</caption><thead><tr><th class="l">' + (isAp ? 'Producto' : 'Break') + '</th><th class="hidem">Fecha</th><th>Pagado</th><th>Te sali\u00f3</th><th>Resultado</th></tr></thead><tbody>';
+  h += '<div class="bfs">' + bigfig('Has pagado', eu(T.c), pl(arr.length, isAp ? 'apertura' : 'break', isAp ? 'aperturas' : 'breaks'), 'c-ora') + bigfig('Valen tus cartas', eu(T.v), '', 'c-pur') + bigfig('Resultado', sg(T.v - T.c), T.c ? pct((T.v - T.c) / T.c * 100) : '', T.v - T.c >= 0 ? 'c-grn' : 'c-red') + '</div>';
+  h += '<div class="tbox box"><table class="t"><caption class="sr">' + (isAp ? 'Aperturas' : 'Participaciones') + '</caption><thead><tr><th class="l">' + (isAp ? 'Producto' : 'Break') + '</th><th class="hidem">Fecha</th><th>Pagado</th><th>Te sali\u00f3</th><th>Resultado</th></tr></thead><tbody>';
   arr.slice().sort(function(a, b){ return String(b.fecha || '').localeCompare(String(a.fecha || '')); }).forEach(function(x){
     var v = (x.hits || []).reduce(function(a, b){ return a + num(b.v); }, 0), r = v - num(x.coste), open = S.openRow === x.id;
-    h += '<tr class="' + (open ? 'sel' : '') + '"><td class="l"><button class="rowbtn" data-a="row" data-id="' + esc(x.id) + '" aria-expanded="' + open + '">' + esc(isAp ? x.prod : x.brk) + (x.breaker ? '<span class="sub" style="font-weight:400">' + esc(x.breaker) + '</span>' : '') + '</button></td><td class="num hidem">' + esc(fd(x.fecha)) + '</td><td class="num">' + eu(x.coste) + '</td><td class="num">' + eu(v) + '</td><td class="num ' + cls(r) + '" style="font-weight:600">' + sg(r) + '</td></tr>';
+    h += '<tr class="' + (open ? 'sel' : '') + '"><td class="l"><button class="rowbtn" data-a="row" data-id="' + esc(x.id) + '" aria-expanded="' + open + '">' + esc(isAp ? x.prod : x.brk) + ((x.breaker || x.equipo) ? '<span class="sub" style="font-weight:400">' + esc([x.breaker, x.equipo].filter(Boolean).join(', ')) + '</span>' : '') + '</button></td><td class="num hidem">' + esc(fd(x.fecha)) + '</td><td class="num">' + eu(x.coste) + '</td><td class="num">' + eu(v) + '</td><td class="num ' + cls(r) + '" style="font-weight:600">' + sg(r) + '</td></tr>';
     if (open) h += '<tr class="sel"><td colspan="5" class="l"><div style="display:flex;flex-direction:column;gap:6px">' + ((x.hits || []).length ? (x.hits || []).map(function(hh, k){ return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--rule2);padding:4px 0"><span>' + esc(hh.c) + '</span><span class="num">' + eu(hh.v) + ' <button class="linkbtn" data-a="delhit" data-id="' + esc(x.id) + '" data-ix="' + k + '">Quitar</button></span></div>'; }).join('') : '<span class="sub">Sin cartas apuntadas.</span>') +
       '<div class="tools"><label class="sr" for="hc">Carta</label><input id="hc" class="inp" placeholder="Carta que te sali\u00f3" style="flex:1 1 180px"><label class="sr" for="hv">Valor</label><input id="hv" class="inp" inputmode="decimal" placeholder="Valor \u20ac" style="width:110px"><button class="btn ink sm" data-a="addhit" data-id="' + esc(x.id) + '">A\u00f1adir</button><button class="btn sm" data-a="delrow" data-id="' + esc(x.id) + '">Borrar ' + (isAp ? 'apertura' : 'participaci\u00f3n') + '</button></div></div></td></tr>';
   });
   return h + '</tbody></table></div>';
 }
-
 
 /* ========= Hoy ========= */
 var REV = { corto: 30, medio: 180, largo: 730 };
@@ -982,7 +1115,7 @@ function hoyView(){
   var dias = ['domingo', 'lunes', 'martes', 'mi\u00e9rcoles', 'jueves', 'viernes', 's\u00e1bado'];
   var h = '<div class="h1row" style="border-bottom:none;padding-bottom:0"><h1>Hoy</h1><span class="sub">' + dias[now.getDay()] + ' ' + now.getDate() + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][now.getMonth()] + '</span></div>';
   if (!S.cards.length) return h + '<div class="card"><p style="margin:0 0 10px">Todav\u00eda no hay cartas. Trae las de CromoVault con su copia de seguridad o a\u00f1ade la primera.</p><div class="tools"><button class="btn ink" data-a="import">Importar copia de CromoVault</button><button class="btn" data-a="new">A\u00f1adir carta</button></div></div>';
-  h += '<div class="figs">' + fig('Ganado este mes', soldM.length ? sg(gM) : '0 \u20ac', cls(gM), pl(soldM.length, 'venta', 'ventas')) + fig('En cartera', eu(holdC), '', pl(hold.length, 'carta sin vender', 'cartas sin vender')) + fig('En gradeo', String(gr.length + psaPending().length), '', (gr.length + psaPending().length) ? 'la que m\u00e1s lleva: ' + Math.max.apply(null, gr.map(function(c){ var e = lastStep(c, 'psa'); return e ? days(e.f, t) || 0 : 0; }).concat(psaPending().map(function(i){ return days(i.sentDate, t) || 0; }))) + ' d\u00edas' : 'ninguna ahora') + fig('Dinero parado', eu(oldC), oldC ? 'neg' : '', pl(old.length, 'carta con', 'cartas con') + ' m\u00e1s de 6 meses') + '</div>';
+  h += '<div class="figs">' + fig('Ganado este mes', soldM.length ? sg(gM) : '0 \u20ac', cls(gM), pl(soldM.length, 'venta', 'ventas')) + fig('En cartera', eu(holdC), '', pl(hold.length, 'carta sin vender', 'cartas sin vender')) + fig('En gradeo', String(gr.length + psaPending().length), '', (gr.length + psaPending().length) ? 'la que m\u00e1s lleva: ' + Math.max.apply(null, gr.map(function(c){ var e = lastStep(c, 'psa'); return e ? days(e.f, t) || 0 : 0; }).concat(psaPending().map(function(i){ return days(i.sentDate, t) || 0; }))) + ' d\u00edas' : 'ninguna ahora') + (function(){ var pt = hold.filter(hasVal).reduce(function(a, c){ return a + potential(c); }, 0); return fig('Ganar\u00edas a tu objetivo', pt ? sg(pt) : '\u2014', cls(pt), pt ? 'si vendes a tu precio objetivo' : 'pon precio objetivo a tus cartas'); })() + '</div>';
   var dl = dueList(), gl = goalList();
   var none = inv().filter(function(c){ return active(c) && negOf(c) === 'none'; }).length, nopz = inv().filter(function(c){ return active(c) && !c.plazo; }).length;
   if (none || nopz) h += '<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>' + [none ? pl(none, 'carta sin negocio', 'cartas sin negocio') : '', nopz ? pl(nopz, 'carta sin plazo', 'cartas sin plazo') : ''].filter(Boolean).join(' y ') + '. Sin eso no te puedo avisar de cu\u00e1ndo revisarlas.</span><div class="tools">' + (none ? '<button class="mini" data-a="sneg" data-v="none">Asignar negocio</button>' : '') + (nopz ? '<button class="mini" data-a="spz" data-v="__none">Asignar plazo</button>' : '') + '</div></div>';
@@ -997,6 +1130,7 @@ function hoyView(){
   h += '<section class="hcard"><h2>Compras de ' + monthName + '</h2><div class="num" style="font-family:var(--cond);font-size:36px;font-weight:700;line-height:1.1">' + eu(spent) + (bud ? ' <span class="sub" style="font-family:var(--body);font-size:13px;font-weight:500">de ' + eu(bud) + '</span>' : '') + '</div>' +
     (bud ? '<div class="bar6"><i style="width:' + Math.min(100, spent / bud * 100) + '%;' + (spent > bud ? 'background:var(--neg)' : '') + '"></i></div><p class="sub" style="margin:6px 0 0">' + (spent > bud ? 'Te has pasado ' + eu(spent - bud) + ' del presupuesto.' : 'Te quedan ' + eu(bud - spent) + ' para comprar este mes.') + '</p>' : '<p class="sub" style="margin:4px 0 8px">Ponte un presupuesto mensual y te digo cu\u00e1nto te queda.</p>') +
     '<div><button class="mini" data-a="budget" style="margin-top:8px">' + (bud ? 'Cambiar presupuesto' : 'Poner presupuesto') + '</button></div></section></div>';
+  if (old.length) h += '<p class="sub" style="margin:4px 0 0">Dinero parado: ' + eu(oldC) + ' en ' + pl(old.length, 'carta', 'cartas') + ' que llevan m\u00e1s de 6 meses sin venderse. <button class="linkbtn" data-a="go" data-v="ana">Ver en An\u00e1lisis</button></p>';
   return h;
 }
 function budgetForm(){ modal('<h2>Presupuesto de compras</h2><p class="sub" style="margin:-6px 0 12px">Cu\u00e1nto quieres gastar como m\u00e1ximo en cartas cada mes.</p>' + fld('bg-v', 'Euros al mes', num(S.cfg.budget) || '', 'text', DEC) + '<div class="foot"><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="savebudget">Guardar</button></div>'); }
@@ -1017,7 +1151,7 @@ function sidePanel(){
 function render(){
   if (!S.user) { app.innerHTML = loginView(); return; }
   if (!S.ready) { app.innerHTML = loadingView(); return; }
-  var main = S.view === 'hoy' ? hoyView() : S.view === 'lot' ? (S.lotSel ? lotDetail() : '<div class="h1row" style="border-bottom:none;padding-bottom:0"><h1>Lotes</h1></div>' + lotList()) : S.view === 'psa' ? psaView() : S.view === 'col' ? colView() : S.view === 'ana' ? anaView() : S.view === 'per' ? perView() : invView();
+  var main = S.view === 'hoy' ? hoyView() : S.view === 'lot' ? (S.lotSel ? lotDetail() : '<div class="h1row" style="border-bottom:none;padding-bottom:0"><h1>Lotes</h1></div>' + lotList()) : S.view === 'psa' ? psaView() : S.view === 'col' ? colView() : S.view === 'ana' ? '<div class="ana">' + anaView() + '</div>' : (S.view === 'caj' || S.view === 'per') ? cajView() : S.view === 'brk' ? brkView() : invView();
   if (S.view === 'inv' && S.cards.length) main = '<div class="invgrid"><div class="mainc">' + main + '</div><aside class="pside" aria-label="Ficha de la carta">' + sidePanel() + '</aside></div>';
   else main = '<div class="mainc">' + main + '</div>';
   app.innerHTML = '<div class="shell">' + sidebar() + '<div class="content">' + mtop() + '<main class="wrap">' + main + '</main></div></div>' + bulkBar();
@@ -1025,8 +1159,11 @@ function render(){
 function renderList(){ var el = document.getElementById('list'); if (el) el.innerHTML = cardList(); else render(); var b = document.querySelector('.bulk'); if (b) b.remove(); var nb = bulkBar(); if (nb) document.body.querySelector('#app').insertAdjacentHTML('beforeend', nb); }
 
 /* ========= Otros formularios ========= */
-function lotForm(){ modal('<h2>Nuevo lote</h2><div class="grid2">' + fld('l-n', 'Nombre del lote', '') + fld('l-f', 'Fecha de compra', today(), 'date') + '</div><div class="foot"><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="savelot">Crear lote</button></div>'); }
-function saveLot(){ var n = fv('l-n'); if (!n) { toast('Ponle un nombre al lote.'); return; } var l = { id: uid(), name: n, buyDate: fv('l-f') }; S.lots.unshift(l); saveLots(); S.lotSel = l.id; closeModal(); render(); }
+function lotForm(){ modal('<h2>Nuevo lote</h2><div class="grid2">' + fld('l-n', 'Nombre del lote', '') + fld('l-f', 'Fecha de compra', today(), 'date') + fld('l-s', 'Env\u00edo (\u20ac)', '', 'text', DEC) + fld('l-c', 'Aduanas (\u20ac)', '', 'text', DEC) + '</div><div class="foot"><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="savelot">Crear lote</button></div>'); }
+function saveLot(){ var n = fv('l-n'); if (!n) { toast('Ponle un nombre al lote.'); return; } var l = { id: uid(), name: n, buyDate: fv('l-f'), shipping: num(fv('l-s')) || '', customs: num(fv('l-c')) || '' }; S.lots.unshift(l); saveLots(); S.lotSel = l.id; closeModal(); render(); }
+function lotExtraForm(){ var l = S.lots.find(function(x){ return x.id === S.lotSel; }); if (!l) return;
+  modal('<h2>Env\u00edo y aduanas del lote</h2><p class="sub" style="margin:-6px 0 12px">Lo que pagaste aparte de las cartas. Se suma al coste del lote.</p><div class="grid2">' + fld('lx-s', 'Env\u00edo (\u20ac)', l.shipping || '', 'text', DEC) + fld('lx-c', 'Aduanas (\u20ac)', l.customs || '', 'text', DEC) + '</div><div class="foot"><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="savelotextra">Guardar</button></div>'); }
+function saveLotExtra(){ var l = S.lots.find(function(x){ return x.id === S.lotSel; }); if (!l) return; l.shipping = num(fv('lx-s')) || ''; l.customs = num(fv('lx-c')) || ''; saveLots(); closeModal(); render(); toast('Guardado'); }
 function splitForm(){
   var cs = lotCards(S.lotSel); if (!cs.length) { toast('A\u00f1ade cartas al lote primero.'); return; }
   modal('<h2>Repartir el coste del lote</h2><p class="sub" style="margin:-6px 0 12px">El precio total se divide entre sus ' + cs.length + ' cartas. As\u00ed cada negocio carga con su parte justa.</p><div class="grid2">' + fld('sp-t', 'Pagaste en total (\u20ac)', Math.round(cs.reduce(function(s, c){ return s + num(c.buyPrice) * qty(c); }, 0) * 100) / 100, 'text', DEC) +
@@ -1067,29 +1204,32 @@ function doImport(onlyPsa){
         S.psa = S.psa.concat(nw); saveMain({ psaItems: S.psa }).then(function(){ toast(pl(nw.length, 'env\u00edo tra\u00eddo', 'env\u00edos tra\u00eddos')); }); S.view = 'psa'; S.psaTab = 'all'; render(); return; }
       if (!Array.isArray(cards)) { toast('Ese archivo no es la copia de seguridad completa de CromoVault.'); return; }
       var psa = parseMaybe(o.cv10p, null) || o.psaItems || [], lots = parseMaybe(o.cv10_lots, null) || o.lotsData || [], aps = parseMaybe(o.cv10_aperturas, null) || o.aperturas || [], brs = parseMaybe(o.cv10_break_part, null) || o.breakPart || [], rbs = parseMaybe(o.cv10_rainbows, null) || o.rainbows || [];
+      var gb = parseMaybe(o.tcg_breaks_v2, null) || o.gestorBreaks || {}; if (!gb || typeof gb !== 'object') gb = {};
+      var gbs = (Array.isArray(gb.stock) ? gb.stock : []).filter(function(x){ return x && x.id != null; }).map(function(x){ return { id: x.id, prod: x.prod || 'Caja', cant: Math.max(1, Math.round(num(x.cant)) || 1), costeud: num(x.costeud), prov: x.prov || '', fecha: x.fecha || '', notas: x.notas || '', uso: 'break' }; });
+      var gbb = (Array.isArray(gb.breaks) ? gb.breaks : []).filter(function(x){ return x && x.id != null; });
       var hv = {}; S.cards.forEach(function(c){ hv[c.id] = 1; }); var nc = cards.filter(function(c){ return c && c.id && !hv[c.id]; });
       function nId(cur, inc){ var m = {}; (cur || []).forEach(function(x){ if (x && x.id != null) m[x.id] = 1; }); return (inc || []).filter(function(x){ return x && x.id != null && !m[x.id]; }).length; }
-      var nps = nId(S.psa, psa), nlo = nId(S.lots, lots), nrb = nId(S.rbs, rbs), nap = nId(S.aps, aps), nbr = nId(S.brs, brs);
-      if (!nc.length && !nps && !nlo && !nrb && !nap && !nbr) { toast('No hay nada nuevo: ya tienes todo lo de esa copia.'); return; }
-      if (!confirm('Vas a traer solo lo nuevo:\n\n' + nc.length + ' cartas, ' + nps + ' env\u00edos a PSA, ' + nlo + ' lotes, ' + nrb + ' rainbows, ' + nap + ' aperturas y ' + nbr + ' participaciones.\n\nLo que ya est\u00e1 en Studio no se toca y no se duplica nada.\n\n\u00bfContinuar?')) return;
+      var nps = nId(S.psa, psa), nlo = nId(S.lots, lots), nrb = nId(S.rbs, rbs), nap = nId(S.aps, aps), nbr = nId(S.brs, brs), ncj = nId(S.cajas, gbs), nmb = nId(S.mbr, gbb);
+      if (!nc.length && !nps && !nlo && !nrb && !nap && !nbr && !ncj && !nmb) { toast('No hay nada nuevo: ya tienes todo lo de esa copia.'); return; }
+      if (!confirm('Vas a traer solo lo nuevo:\n\n' + nc.length + ' cartas, ' + nps + ' env\u00edos a PSA, ' + nlo + ' lotes, ' + nrb + ' rainbows, ' + nap + ' aperturas, ' + nbr + ' participaciones, ' + ncj + ' cajas para breaks y ' + nmb + ' breaks tuyos.\n\nLo que ya est\u00e1 en Studio no se toca y no se duplica nada.\n\n\u00bfContinuar?')) return;
       cards = nc;
-      importData(cards.filter(function(c){ return c && c.id; }), lots, aps, brs, rbs, psa);
+      importData(cards.filter(function(c){ return c && c.id; }), lots, aps, brs, rbs, psa, gbs, gbb);
     }; rd.readAsText(f); };
   inp.click();
 }
 function mergeId(cur, inc){ var m = {}, out = (cur || []).slice(); out.forEach(function(x){ if (x && x.id != null) m[x.id] = 1; }); (inc || []).forEach(function(x){ if (x && x.id != null && !m[x.id]) { m[x.id] = 1; out.push(x); } }); return out; }
-function importData(cards, lots, aps, brs, rbs, psa){
+function importData(cards, lots, aps, brs, rbs, psa, cjs, mbs){
   var keep = {}; S.cards.forEach(function(c){ keep[c.id] = 1; }); cards = cards.filter(function(c){ return !keep[c.id]; });
   var ov = document.createElement('div'); ov.className = 'modal'; ov.innerHTML = '<div class="dlg" role="status"><h2>Importando</h2><p id="imp-p" class="sub">Preparando\u2026</p></div>'; document.body.appendChild(ov);
   var pe = ov.querySelector('#imp-p'), done = 0, p = Promise.resolve();
   for (var i = 0; i < cards.length; i += 400) { (function(ch){ p = p.then(function(){ var b = db.batch(); ch.forEach(function(c){ b.set(col().doc(did(c.id)), clean(c)); }); return b.commit().then(function(){ done += ch.length; pe.textContent = done + ' de ' + cards.length + ' cartas'; }); }); })(cards.slice(i, i + 400)); }
-  p.then(function(){ return mainDoc().set(clean({ lotsData: mergeId(S.lots, lots), aperturas: mergeId(S.aps, aps), breakPart: mergeId(S.brs, brs), rainbows: mergeId(S.rbs, rbs), psaItems: mergeId(S.psa, psa), importedAt: Date.now() }), { merge: true }); })
-   .then(function(){ ov.remove(); toast(pl(cards.length, 'carta nueva tra\u00edda', 'cartas nuevas tra\u00eddas')); load(); })
+  p.then(function(){ return mainDoc().set(clean({ lotsData: mergeId(S.lots, lots), aperturas: mergeId(S.aps, aps), breakPart: mergeId(S.brs, brs), rainbows: mergeId(S.rbs, rbs), psaItems: mergeId(S.psa, psa), cajas: mergeId(S.cajas, cjs || []), misBreaks: mergeId(S.mbr, mbs || []), importedAt: Date.now() }), { merge: true }); })
+   .then(function(){ ov.remove(); toast('Tra\u00eddo: ' + [cards.length ? pl(cards.length, 'carta', 'cartas') : '', (cjs || []).filter(function(x){ return !S.cajas.some(function(y){ return y.id === x.id; }); }).length ? pl((cjs || []).filter(function(x){ return !S.cajas.some(function(y){ return y.id === x.id; }); }).length, 'caja', 'cajas') : '', (mbs || []).filter(function(x){ return !S.mbr.some(function(y){ return y.id === x.id; }); }).length ? pl((mbs || []).filter(function(x){ return !S.mbr.some(function(y){ return y.id === x.id; }); }).length, 'break', 'breaks') : ''].filter(Boolean).join(', ') || 'lo nuevo'); load(); })
    .catch(function(e){ ov.remove(); toast('La importaci\u00f3n se ha cortado: ' + (e && e.message ? e.message : e) + '. Puedes repetirla, no se duplica nada.'); load(); });
 }
 function doExport(){
   closeModal();
-  var data = { _app: 'CardGirlStudio', _fecha: new Date().toISOString(), cards: S.cards, lotsData: S.lots, aperturas: S.aps, breakPart: S.brs, rainbows: S.rbs, psaItems: S.psa };
+  var data = { _app: 'CardGirlStudio', _fecha: new Date().toISOString(), cards: S.cards, lotsData: S.lots, aperturas: S.aps, breakPart: S.brs, rainbows: S.rbs, psaItems: S.psa, cajas: S.cajas, misBreaks: S.mbr };
   var blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), name = 'cardgirl-studio-' + today() + '.json';
   var file = null; try { file = new File([blob], name, { type: 'application/json' }); } catch(e){}
   modal('<h2>Copia de seguridad lista</h2><p class="sub">' + esc(name) + '</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn ink" data-a="dl">Descargar archivo</button>' + (file && navigator.canShare && navigator.canShare({ files: [file] }) ? '<button class="btn" data-a="share">Guardar en Archivos (iPhone)</button><p class="sub" style="margin:0">En el men\u00fa que se abre, baja y toca \u201cGuardar en Archivos\u201d.</p>' : '') + '</div><div class="foot"><button class="btn" data-a="mclose">Cerrar</button></div>');
@@ -1104,7 +1244,7 @@ function act(a, d){
     case 'signin': signIn(); break;
     case 'signout': closeModal(); auth.signOut(); S.ready = false; S.cards = []; break;
     case 'reload': load(); break;
-    case 'go': S.view = d.v; S.chk = {}; S.drawer = false; if (d.v === 'inv') { S.neg = ''; S.plazo = 'todo'; } if (d.v === 'lot') S.lotSel = null; render(); window.scrollTo(0, 0); break;
+    case 'go': S.view = d.v; if (d.tab) S.cajTab = d.tab; S.chk = {}; S.drawer = false; if (d.v === 'inv') { S.neg = ''; S.plazo = 'todo'; } if (d.v === 'lot') S.lotSel = null; render(); window.scrollTo(0, 0); break;
     case 'plazo': S.plazo = d.v; S.limit = 80; render(); break;
     case 'invtab': S.invTab = d.v; render(); break;
     case 'neg': S.neg = S.neg === d.v ? '' : d.v; S.limit = 80; render(); break;
@@ -1147,6 +1287,18 @@ function act(a, d){
     case 'colcat': S.colCat = d.v; render(); break;
     case 'colview': S.colView = d.v; render(); break;
     case 'year': S.anaYear = d.v; render(); break;
+    case 'lotextra': lotExtraForm(); break;
+    case 'savelotextra': saveLotExtra(); break;
+    case 'cajtab': S.cajTab = d.v; S.openRow = null; render(); break;
+    case 'brktab': S.brkTab = d.v; S.openRow = null; render(); break;
+    case 'newcaja': cajaForm(''); break;
+    case 'editcaja': cajaForm(d.id); break;
+    case 'savecaja': saveCaja(d.id); break;
+    case 'delcaja': if (confirm('\u00bfBorrar esta caja? No se puede deshacer.')) { S.cajas = S.cajas.filter(function(x){ return x.id !== d.id; }); saveMain({ cajas: S.cajas }); closeModal(); render(); } break;
+    case 'newmbr': mbrForm(''); break;
+    case 'editmbr': mbrForm(d.id); break;
+    case 'savembr': saveMbr(d.id); break;
+    case 'delmbr': if (confirm('\u00bfBorrar este break? No se puede deshacer.')) { S.mbr = S.mbr.filter(function(x){ return x.id !== d.id; }); saveMain({ misBreaks: S.mbr }); closeModal(); render(); } break;
     case 'pertab': S.perTab = d.v; S.openRow = null; render(); break;
     case 'row': S.openRow = S.openRow === d.id ? null : d.id; render(); break;
     case 'newap': apForm(true); break;
@@ -1196,7 +1348,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '4.3';
+var APP_VERSION = '4.4';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
