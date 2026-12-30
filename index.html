@@ -764,7 +764,7 @@ function psaView(){
   var inv0 = it.reduce(function(a, i){ return a + ptc(i); }, 0), rois = it.map(pEst).filter(function(x){ return x != null; }), gr = it.filter(function(i){ return !isNaN(parseFloat(i.grade)); });
   var estP = done.filter(function(i){ return num(i.estSellPrice); }).reduce(function(a, i){ return a + num(i.estSellPrice) - ptc(i); }, 0), realS = sold.reduce(function(a, i){ return a + num(i.realSellPrice); }, 0), realP = sold.reduce(function(a, i){ return a + pReal(i); }, 0);
   var h = '<div class="h1row" style="border-bottom:none;padding-bottom:0"><div><h1>PSA</h1><div class="sub">' + pl(it.length, 'carta', 'cartas') + ': ' + pend.length + ' en proceso, ' + done.length + ' recibidas, ' + sold.length + ' vendidas</div></div><button class="btn red" data-a="psanew">A\u00f1adir env\u00edo</button></div>';
-  if (!it.length) return h + '<div class="card"><p style="margin:0 0 10px">Aqu\u00ed van tus env\u00edos a gradear con todo su historial. Si ya los ten\u00edas en CromoVault, vuelve a importar la copia de seguridad (en M\u00e1s) y aparecer\u00e1n.</p><div class="tools"><button class="btn ink" data-a="import">Importar copia de CromoVault</button><button class="btn" data-a="psanew">A\u00f1adir env\u00edo</button></div></div>';
+  if (!it.length) return h + '<div class="card"><p style="margin:0 0 10px">Aqu\u00ed van tus env\u00edos a gradear con todo su historial. Si ya los ten\u00edas en CromoVault, tr\u00e1elos con su copia de seguridad: solo se a\u00f1aden los env\u00edos, nada m\u00e1s se toca.</p><div class="tools"><button class="btn ink" data-a="importpsa">Traer las PSA de CromoVault</button><button class="btn" data-a="psanew">A\u00f1adir env\u00edo</button></div></div>';
   h += '<div class="figs">' + fig('En proceso', String(pend.length), '', pend.length ? 'la que m\u00e1s lleva: ' + Math.max.apply(null, pend.map(function(i){ return days(i.sentDate, today()) || 0; })) + ' d\u00edas' : '') + fig('Total invertido', eu(inv0), '', 'carta + env\u00edo + gradeo') + fig('Nota media', gr.length ? (gr.reduce(function(a, i){ return a + parseFloat(i.grade); }, 0) / gr.length).toFixed(1).replace('.', ',') : '\u2014', '', pl(gr.length, 'carta con nota', 'cartas con nota')) + fig('Rentabilidad estimada media', rois.length ? pct(rois.reduce(function(a, b){ return a + b; }, 0) / rois.length) : '\u2014', rois.length ? cls(rois.reduce(function(a, b){ return a + b; }, 0)) : '') + '</div>';
   h += '<div class="figs">' + fig('Recibidas: beneficio estimado', done.length ? sg(estP) : '\u2014', cls(estP), pl(done.length, 'recibida', 'recibidas') + ' sin vender') + fig('Vendidas: ingresos', eu(realS), '', pl(sold.length, 'vendida', 'vendidas')) + fig('Vendidas: beneficio real', sold.length ? sg(realP) : '\u2014', cls(realP), sold.length ? 'rentabilidad ' + pct(realP / (sold.reduce(function(a, i){ return a + ptc(i); }, 0) || 1) * 100) : '') + fig('Invertido en vendidas', eu(sold.reduce(function(a, i){ return a + ptc(i); }, 0))) + '</div>';
   var soon = pend.filter(function(i){ var l = pLeft(i); return l != null && l <= 5; });
@@ -1049,33 +1049,42 @@ function saveAp(isAp){
 }
 function menu(){
   modal('<h2>M\u00e1s opciones</h2><p class="sub" style="margin:-6px 0 14px">Has entrado como ' + esc(S.user && S.user.email) + '</p><div style="display:flex;flex-direction:column;gap:8px">' +
-    '<button class="btn ink" data-a="import">Importar copia de CromoVault</button><button class="btn" data-a="export">Descargar copia de seguridad de Studio</button><button class="btn" data-a="signout">Cerrar sesi\u00f3n</button></div><div class="foot"><button class="btn" data-a="mclose">Cerrar</button></div>');
+    '<button class="btn ink" data-a="importpsa">Traer solo las PSA de CromoVault</button><button class="btn" data-a="import">Traer lo nuevo de CromoVault</button><p class="sub" style="margin:0;font-size:12px">Las dos opciones solo a\u00f1aden lo que a\u00fan no est\u00e1 en Studio. Lo que ya tienes aqu\u00ed no se toca ni se duplica.</p><button class="btn" data-a="export">Descargar copia de seguridad de Studio</button><button class="btn" data-a="signout">Cerrar sesi\u00f3n</button></div><div class="foot"><button class="btn" data-a="mclose">Cerrar</button></div>');
 }
 
 /* ========= Importar y exportar ========= */
 function parseMaybe(v, d){ if (v == null) return d; if (typeof v !== 'string') return v; try { return JSON.parse(v); } catch(e){ return d; } }
-function doImport(){
+function doImport(onlyPsa){
   closeModal();
   var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
   inp.onchange = function(){ var f = inp.files && inp.files[0]; if (!f) return; var rd = new FileReader();
     rd.onload = function(){ var o; try { o = JSON.parse(rd.result); } catch(e) { toast('Ese archivo no es una copia v\u00e1lida.'); return; }
       var cards = parseMaybe(o.cv10, null) || o.cards || null;
+      if (onlyPsa) { var ps = parseMaybe(o.cv10p, null) || o.psaItems || null; if (!Array.isArray(ps)) { toast('Ese archivo no tiene env\u00edos a PSA.'); return; }
+        var have = {}; S.psa.forEach(function(x){ have[x.id] = 1; }); var nw = ps.filter(function(x){ return x && x.id != null && !have[x.id]; });
+        if (!nw.length) { toast('No hay env\u00edos nuevos: ya tienes todos los de esa copia.'); return; }
+        if (!confirm('Vas a traer ' + nw.length + ' env\u00edos a PSA nuevos (de ' + ps.length + ' en la copia).\n\nLos que ya est\u00e1n en Studio no se tocan y no se duplica nada. Tus cartas tampoco se tocan.\n\n\u00bfContinuar?')) return;
+        S.psa = S.psa.concat(nw); saveMain({ psaItems: S.psa }).then(function(){ toast(pl(nw.length, 'env\u00edo tra\u00eddo', 'env\u00edos tra\u00eddos')); }); S.view = 'psa'; S.psaTab = 'all'; render(); return; }
       if (!Array.isArray(cards)) { toast('Ese archivo no es la copia de seguridad completa de CromoVault.'); return; }
       var psa = parseMaybe(o.cv10p, null) || o.psaItems || [], lots = parseMaybe(o.cv10_lots, null) || o.lotsData || [], aps = parseMaybe(o.cv10_aperturas, null) || o.aperturas || [], brs = parseMaybe(o.cv10_break_part, null) || o.breakPart || [], rbs = parseMaybe(o.cv10_rainbows, null) || o.rainbows || [];
-      if (!confirm('Vas a traer ' + cards.length + ' cartas, ' + psa.length + ' env\u00edos a PSA, ' + lots.length + ' lotes, ' + rbs.length + ' rainbows, ' + aps.length + ' aperturas y ' + brs.length + ' participaciones.\n\nLas cartas que ya est\u00e9n en Studio se actualizan con las de la copia, sin perder el negocio, el plazo ni el camino que les hayas puesto aqu\u00ed. CromoVault no se toca.\n\n\u00bfContinuar?')) return;
+      var hv = {}; S.cards.forEach(function(c){ hv[c.id] = 1; }); var nc = cards.filter(function(c){ return c && c.id && !hv[c.id]; });
+      function nId(cur, inc){ var m = {}; (cur || []).forEach(function(x){ if (x && x.id != null) m[x.id] = 1; }); return (inc || []).filter(function(x){ return x && x.id != null && !m[x.id]; }).length; }
+      var nps = nId(S.psa, psa), nlo = nId(S.lots, lots), nrb = nId(S.rbs, rbs), nap = nId(S.aps, aps), nbr = nId(S.brs, brs);
+      if (!nc.length && !nps && !nlo && !nrb && !nap && !nbr) { toast('No hay nada nuevo: ya tienes todo lo de esa copia.'); return; }
+      if (!confirm('Vas a traer solo lo nuevo:\n\n' + nc.length + ' cartas, ' + nps + ' env\u00edos a PSA, ' + nlo + ' lotes, ' + nrb + ' rainbows, ' + nap + ' aperturas y ' + nbr + ' participaciones.\n\nLo que ya est\u00e1 en Studio no se toca y no se duplica nada.\n\n\u00bfContinuar?')) return;
+      cards = nc;
       importData(cards.filter(function(c){ return c && c.id; }), lots, aps, brs, rbs, psa);
     }; rd.readAsText(f); };
   inp.click();
 }
-function mergeId(cur, inc){ var m = {}, out = []; (cur || []).forEach(function(x){ if (x && x.id != null) m[x.id] = x; }); (inc || []).forEach(function(x){ if (x && x.id != null) m[x.id] = x; }); Object.keys(m).forEach(function(k){ out.push(m[k]); }); return out; }
+function mergeId(cur, inc){ var m = {}, out = (cur || []).slice(); out.forEach(function(x){ if (x && x.id != null) m[x.id] = 1; }); (inc || []).forEach(function(x){ if (x && x.id != null && !m[x.id]) { m[x.id] = 1; out.push(x); } }); return out; }
 function importData(cards, lots, aps, brs, rbs, psa){
-  var keep = {}; S.cards.forEach(function(c){ keep[c.id] = c; });
-  cards = cards.map(function(c){ var k = keep[c.id]; if (!k) return c; var x = Object.assign({}, c); ['negocio', 'camino', 'cert', 'notes'].forEach(function(f){ if (k[f] != null && k[f] !== '' && !(Array.isArray(k[f]) && !k[f].length)) x[f] = k[f]; }); if (k.plazo) x.plazo = k.plazo; return x; });
+  var keep = {}; S.cards.forEach(function(c){ keep[c.id] = 1; }); cards = cards.filter(function(c){ return !keep[c.id]; });
   var ov = document.createElement('div'); ov.className = 'modal'; ov.innerHTML = '<div class="dlg" role="status"><h2>Importando</h2><p id="imp-p" class="sub">Preparando\u2026</p></div>'; document.body.appendChild(ov);
   var pe = ov.querySelector('#imp-p'), done = 0, p = Promise.resolve();
   for (var i = 0; i < cards.length; i += 400) { (function(ch){ p = p.then(function(){ var b = db.batch(); ch.forEach(function(c){ b.set(col().doc(did(c.id)), clean(c)); }); return b.commit().then(function(){ done += ch.length; pe.textContent = done + ' de ' + cards.length + ' cartas'; }); }); })(cards.slice(i, i + 400)); }
   p.then(function(){ return mainDoc().set(clean({ lotsData: mergeId(S.lots, lots), aperturas: mergeId(S.aps, aps), breakPart: mergeId(S.brs, brs), rainbows: mergeId(S.rbs, rbs), psaItems: mergeId(S.psa, psa), importedAt: Date.now() }), { merge: true }); })
-   .then(function(){ ov.remove(); toast(cards.length + ' cartas importadas'); load(); })
+   .then(function(){ ov.remove(); toast(pl(cards.length, 'carta nueva tra\u00edda', 'cartas nuevas tra\u00eddas')); load(); })
    .catch(function(e){ ov.remove(); toast('La importaci\u00f3n se ha cortado: ' + (e && e.message ? e.message : e) + '. Puedes repetirla, no se duplica nada.'); load(); });
 }
 function doExport(){
@@ -1155,7 +1164,8 @@ function act(a, d){
     case 'psaedit': psaForm(S.psa.find(function(x){ return x.id === d.id; })); break;
     case 'psasave': psaSave(); break;
     case 'psadel': if (confirm('\u00bfBorrar este env\u00edo? No se puede deshacer.')) { var pid = MD.dataset.id; S.psa = S.psa.filter(function(x){ return x.id !== pid; }); saveMain({ psaItems: S.psa }); closeModal(); render(); } break;
-    case 'import': doImport(); break;
+    case 'import': doImport(false); break;
+    case 'importpsa': doImport(true); break;
     case 'export': doExport(); break;
     case 'dl': (function(){ var u = URL.createObjectURL(MD._blob), l = document.createElement('a'); l.href = u; l.download = MD._name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); }, 4000); closeModal(); toast('Mira en Archivos, Descargas'); })(); break;
     case 'share': navigator.share({ files: [MD._file], title: MD._name }).catch(function(){}); closeModal(); break;
@@ -1186,7 +1196,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '4.2';
+var APP_VERSION = '4.3';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
