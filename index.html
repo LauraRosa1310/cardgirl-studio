@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Studio">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Card Girl Studio</title>
 <link rel="icon" type="image/png" href="./icon-32.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
@@ -1092,6 +1095,16 @@ document.addEventListener('input', function(e){
 });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
+/* ========= Actualización automática (icono del iPhone) ========= */
+var APP_VERSION = '4.1';
+function checkUpdate(){
+  try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+    var m = t && t.match(/APP_VERSION = '([^']+)'/);
+    if (m && m[1] !== APP_VERSION && !MD) location.replace(location.pathname + '?v=' + m[1]);
+  }).catch(function(){}); } catch(e){}
+}
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') checkUpdate(); });
+setTimeout(checkUpdate, 1500);
 window._cgs = { S: S, render: render, act: act };
 render();
 initFirebase();
