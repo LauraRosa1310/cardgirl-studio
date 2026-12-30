@@ -13,13 +13,13 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="manifest" href="./manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#151515; --black:#0A0A0A; --red:#A50044; --redsoft:#F6E7ED; --blue:#004D98;
-  --paper:#F5F4F2; --white:#FFFFFF; --rule:#DCD9D4; --rule2:#EBE8E4; --sub:#6B6966; --slot:#E6E3DE;
-  --good:#1E6B45; --neg:#B4232F;
-  --cond:'Barlow Condensed', 'Arial Narrow', sans-serif; --body:Poppins, system-ui, sans-serif;
+  --ink:#0A0A0A; --black:#0A0A0A; --red:#A50044; --redsoft:#F7E8EE; --blue:#004D98;
+  --paper:#F2F2F4; --white:#FFFFFF; --rule:#E4E4E8; --rule2:#ECECF0; --sub:#77777C; --slot:#E4E4E8;
+  --good:#1F7A47; --neg:#C8102E; --r:10px;
+  --cond:'Barlow Condensed', 'Arial Narrow', sans-serif; --body:Inter, system-ui, sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:13px;-webkit-text-size-adjust:100%}
@@ -219,6 +219,75 @@ textarea.inp{height:auto;padding:8px 12px;min-height:64px;resize:vertical}
   .grid2,.grid3{grid-template-columns:1fr 1fr}
   .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
 }
+
+/* ===== v4: estilo 7+8 con menú lateral ===== */
+h1{text-transform:uppercase;font-size:56px;letter-spacing:.01em}
+h2{text-transform:uppercase;letter-spacing:.01em}
+.sec{border-bottom:none;padding-bottom:0;margin-bottom:6px}
+.btn{border-radius:8px}
+.seg{gap:6px}.seg button{border-radius:99px;border-color:var(--rule);background:#fff;height:32px}
+.seg button.on{background:var(--ink);border-color:var(--ink)}
+.inp{border-radius:8px;border-color:var(--rule)}
+.card{background:#fff;border-radius:var(--r);padding:14px 16px}
+.figs{border:none;gap:10px}
+.figs>div{background:#fff;border:none!important;border-radius:var(--r);padding:12px 16px!important}
+.kpis{border:none;gap:10px}.kpis>div{background:#fff;border:none;border-radius:var(--r);padding:12px 16px}
+.cols3{border:none;gap:10px}.cols3>div{background:#fff;border:none!important;border-radius:var(--r);padding:12px 16px!important}
+.tbox.box{background:#fff;border-radius:var(--r);padding:4px 16px}
+table.t th{border-bottom-color:var(--rule)}
+.tabs{border-bottom-color:var(--rule)}
+.dlg{border-radius:14px;border-top:none}
+.dlg.wide{border-top:none}
+.chips button{border-radius:99px}
+.shell{display:flex;min-height:100vh;min-height:100dvh}
+.side{width:214px;flex:none;background:var(--black);color:#fff;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;padding:20px 14px 16px;display:flex;flex-direction:column;gap:2px}
+.side .brand{font-family:var(--cond);font-weight:700;font-size:22px;line-height:1;text-transform:uppercase;margin:0 6px 16px}
+.side .brand span{display:block;color:#E0457E;font-weight:700}
+.side .nv{background:none;border:none;color:#B8B8BE;text-align:left;padding:9px 10px;border-radius:8px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.side .nv.on{background:#1E1E22;color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--red)}
+.side .nv:hover{color:#fff}
+.side .lb{color:#77777C;font-size:11px;margin:16px 10px 4px}
+.side .sm{background:none;border:none;color:#D8D8DC;text-align:left;padding:5px 10px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.side .sm span:last-child{color:#77777C}
+.side .sm.on{background:#1E1E22;color:#fff}
+.side .add{margin-top:auto;background:var(--red);color:#fff;border:none;border-radius:8px;height:40px;font-weight:700}
+.side .who{color:#77777C;font-size:11px;margin-top:10px;padding:0 6px;background:none;border:none;text-align:left}
+.content{flex:1;min-width:0}
+.mtop{display:none}
+.invgrid{display:flex;gap:18px;align-items:flex-start}
+.invgrid>.mainc{flex:1;min-width:0}
+.pside{width:310px;flex:none;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.pside .photo{max-height:240px}
+.pside .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pside .acts .btn{height:38px;padding:0 6px}
+table.t tr.sel td{background:var(--redsoft)}
+.hoy3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hoy2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.hcard{background:#fff;border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hcard .hh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.hcard h2{font-size:21px}
+.badge{background:var(--red);color:#fff;border-radius:99px;padding:1px 9px;font-weight:700;font-size:12px}
+.badge.z{background:var(--rule);color:var(--sub)}
+.hrow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule2);min-width:0}
+.hrow .rowbtn{flex:1;min-width:0}
+.hrow small{color:var(--sub);font-size:11px;white-space:nowrap}
+.mini{height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--rule);background:#fff;font-size:11px;font-weight:600;white-space:nowrap}
+.bar6{height:7px;background:var(--rule);border-radius:4px}.bar6 i{display:block;height:7px;background:var(--red);border-radius:4px}
+.drawerbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:44}
+@media (max-width:1180px){ .pside{display:none} }
+@media (max-width:900px){
+  .side{position:fixed;left:0;top:0;bottom:0;z-index:45;transform:translateX(-100%);transition:transform .2s;width:260px;padding-top:calc(env(safe-area-inset-top) + 18px)}
+  .side.open{transform:none}
+  .mtop{display:flex;align-items:center;gap:10px;background:var(--black);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;position:sticky;top:0;z-index:30}
+  .mtop .ham{width:44px;height:44px;border:none;background:none;color:#fff;font-size:24px;line-height:1}
+  .mtop b{font-family:var(--cond);font-size:19px;text-transform:uppercase;flex:1}
+  .mtop .plus{width:40px;height:40px;border-radius:9px;border:none;background:var(--red);color:#fff;font-size:22px}
+  .hoy3,.hoy2{grid-template-columns:1fr}
+  .wrap{padding:16px 14px 110px}
+  h1{font-size:40px}
+  .bulk{bottom:18px}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -260,7 +329,7 @@ var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct
 
 var S = { authChecked: false, user: null, authErr: '', ready: false, loadErr: '',
   cards: [], lots: [], aps: [], brs: [], rbs: [],
-  view: 'inv', invTab: 'cartas', plazo: 'todo', neg: '', estado: 'cartera', cat: '', q: '', limit: 80,
+  view: 'hoy', invTab: 'cartas', sel: null, drawer: false, cfg: {}, plazo: 'todo', neg: '', estado: 'cartera', cat: '', q: '', limit: 80,
   chk: {}, lotSel: null, perTab: 'psa', openRow: null,
   colTab: 'psa', colCat: '', colQ: '', colView: 'gal', anaYear: 'todo' };
 
@@ -306,7 +375,7 @@ function catName(c){ return CATM[c.category] || (c.category ? c.category : 'Sin 
 function estadoTxt(c){ return isSold(c) ? 'Vendida' : c.status === 'listed' ? 'En venta' : c.status === 'grading' ? 'En gradeo' : 'En cartera'; }
 function inv(){ return S.cards.filter(function(c){ return c.mode !== 'collection'; }); }
 function coll(){ return S.cards.filter(function(c){ return c.mode === 'collection'; }); }
-function byPlazo(list){ return S.plazo === 'todo' ? list : list.filter(function(c){ return c.plazo === S.plazo; }); }
+function byPlazo(list){ return S.plazo === 'todo' ? list : list.filter(function(c){ return S.plazo === '__none' ? !c.plazo : c.plazo === S.plazo; }); }
 function stamp(c){ return num(c.createdAt) || num(c.updatedAt) || (pd(c.buyDate) ? +pd(c.buyDate) : 0); }
 function agg(list){
   var r = { n: 0, k: 0, inv: 0, rec: 0, hold: 0, val: 0, real: 0, pot: 0, costSold: 0, d: [], sold: 0, left: 0, nVal: 0 };
@@ -347,7 +416,7 @@ function load(){
     var arr = []; r[0].forEach(function(d){ var x = d.data(); if (x && x.id && !x._deleted) arr.push(x); });
     var m = r[1].exists ? r[1].data() : {};
     if (!arr.length && Array.isArray(m.cards)) arr = m.cards.filter(function(x){ return x && x.id; });
-    S.cards = arr; S.lots = Array.isArray(m.lotsData) ? m.lotsData : []; S.aps = Array.isArray(m.aperturas) ? m.aperturas : []; S.brs = Array.isArray(m.breakPart) ? m.breakPart : []; S.rbs = Array.isArray(m.rainbows) ? m.rainbows : [];
+    S.cards = arr; S.lots = Array.isArray(m.lotsData) ? m.lotsData : []; S.aps = Array.isArray(m.aperturas) ? m.aperturas : []; S.brs = Array.isArray(m.breakPart) ? m.breakPart : []; S.rbs = Array.isArray(m.rainbows) ? m.rainbows : []; S.cfg = m.studio || {};
     S.ready = true; render();
   }).catch(function(e){ S.loadErr = (e && e.message) || String(e); render(); });
 }
@@ -390,12 +459,25 @@ function thumb(c){ var p = photo(c); return p ? '<img class="thumb" src="' + esc
 function catOptions(cur, withAll){ var used = {}; S.cards.forEach(function(c){ if (c.category) used[c.category] = 1; }); var list = CATS.filter(function(x){ return used[x[0]] || x[0] === cur || !withAll; }); return list.map(function(x){ return '<option value="' + x[0] + '"' + sel(x[0], cur) + '>' + x[1] + '</option>'; }).join(''); }
 
 /* ========= Cabecera ========= */
-var VIEWS = [['inv', 'Inventario'], ['col', 'Colecci\u00f3n'], ['ana', 'An\u00e1lisis'], ['per', 'Personales']];
+var VIEWS = [['hoy', 'Hoy'], ['inv', 'Inventario'], ['col', 'Colecci\u00f3n'], ['ana', 'An\u00e1lisis'], ['per', 'Personales']];
 function topbar(){
   return '<header class="top"><div class="brand">The Card Girl <span>Studio</span></div>' +
     '<nav class="nav" aria-label="Secciones">' + VIEWS.map(function(v){ return '<button data-a="go" data-v="' + v[0] + '" class="' + (S.view === v[0] ? 'on' : '') + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + v[1] + '</button>'; }).join('') + '</nav>' +
     '<div class="right"><button class="btn red sm" data-a="new">A\u00f1adir carta</button><button class="btn ghost sm" data-a="menu">M\u00e1s</button></div></header>';
 }
+
+function sidebar(){
+  var invU = inv().filter(function(c){ return !isSold(c); });
+  var h = '<nav class="side' + (S.drawer ? ' open' : '') + '" aria-label="Men\u00fa"><div class="brand">The Card Girl<span>Studio</span></div>';
+  h += VIEWS.map(function(v){ var n = v[0] === 'hoy' ? hoyCount() : 0; return '<button class="nv' + (S.view === v[0] && !(v[0] === 'inv' && (S.neg || S.plazo !== 'todo')) ? ' on' : '') + '" data-a="go" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '><span>' + v[1] + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>'; }).join('');
+  h += '<div class="lb">Negocios</div>' + NEG.map(function(n){ var k = invU.filter(function(c){ return negOf(c) === n.id; }).length; if (!k && n.id === 'none') return ''; return '<button class="sm' + (S.view === 'inv' && S.neg === n.id ? ' on' : '') + '" data-a="sneg" data-v="' + n.id + '"><span style="display:flex;align-items:center;gap:8px">' + negKey(n.id) + esc(n.n.replace(' en los que participo', '')) + '</span><span>' + k + '</span></button>'; }).join('');
+  h += '<div class="lb">Plazo</div>' + PLAZOS.map(function(p){ var k = invU.filter(function(c){ return c.plazo === p[0]; }).length; return '<button class="sm' + (S.view === 'inv' && S.plazo === p[0] ? ' on' : '') + '" data-a="spz" data-v="' + p[0] + '"><span>' + p[1] + '</span><span>' + k + '</span></button>'; }).join('');
+  var np = invU.filter(function(c){ return !c.plazo; }).length; if (np) h += '<button class="sm" data-a="spz" data-v="__none"><span>Sin plazo</span><span>' + np + '</span></button>';
+  h += '<button class="add" data-a="new">A\u00f1adir carta</button><button class="who" data-a="menu">' + esc(S.user && S.user.email || '') + ' \u00b7 M\u00e1s</button></nav>';
+  if (S.drawer) h += '<div class="drawerbg" data-a="drawer"></div>';
+  return h;
+}
+function mtop(){ return '<div class="mtop"><button class="ham" data-a="drawer" aria-label="Abrir men\u00fa">\u2261</button><b>' + esc((VIEWS.find(function(v){ return v[0] === S.view; }) || [, ''])[1]) + '</b><button class="plus" data-a="new" aria-label="A\u00f1adir carta">+</button></div>'; }
 function bottomnav(){ return '<nav class="bnav" aria-label="Secciones">' + VIEWS.map(function(v){ return '<button data-a="go" data-v="' + v[0] + '" class="' + (S.view === v[0] ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</nav>'; }
 
 /* ========= Portada ========= */
@@ -417,10 +499,10 @@ function loadingView(){
 function invView(){
   var base = byPlazo(inv()), a = agg(base);
   var h = '<div class="h1row"><h1>Inventario</h1>' + segPlazo() + '</div>' + figsInv(a);
-  h += '<div class="tabs" role="tablist"><button role="tab" data-a="invtab" data-v="cartas" class="' + (S.invTab === 'cartas' ? 'on' : '') + '" aria-selected="' + (S.invTab === 'cartas') + '">Por negocio</button><button role="tab" data-a="invtab" data-v="lotes" class="' + (S.invTab === 'lotes' ? 'on' : '') + '" aria-selected="' + (S.invTab === 'lotes') + '">Lotes</button></div>';
+  h += '<div class="tabs" role="tablist"><button role="tab" data-a="invtab" data-v="cartas" class="' + (S.invTab === 'cartas' ? 'on' : '') + '" aria-selected="' + (S.invTab === 'cartas') + '">Cartas</button><button role="tab" data-a="invtab" data-v="lotes" class="' + (S.invTab === 'lotes' ? 'on' : '') + '" aria-selected="' + (S.invTab === 'lotes') + '">Lotes</button></div>';
   if (S.invTab === 'lotes') return h + (S.lotSel ? lotDetail() : lotList());
   if (!S.cards.length) return h + '<div class="empty"><p>Todav\u00eda no hay cartas aqu\u00ed. Puedes traer todas las de CromoVault con su copia de seguridad, o a\u00f1adir la primera.</p><div class="tools"><button class="btn ink" data-a="import">Importar copia de CromoVault</button><button class="btn" data-a="new">A\u00f1adir carta</button></div></div>';
-  h += negTable(base);
+  if (S.neg || S.plazo !== 'todo') h += '<p class="sub" style="margin:0">Mostrando ' + [S.neg ? '<b style="color:var(--ink)">' + esc(NEGM[S.neg].n) + '</b>' : '', S.plazo !== 'todo' ? '<b style="color:var(--ink)">' + (S.plazo === '__none' ? 'sin plazo' : 'plazo ' + PLAZOS.find(function(p){ return p[0] === S.plazo; })[1].toLowerCase()) + '</b>' : ''].filter(Boolean).join(' y ') + '. <button class="linkbtn" data-a="clearf">Ver todo</button></p>';
   h += '<div id="list">' + cardList() + '</div>';
   return h;
 }
@@ -445,6 +527,7 @@ function filtered(){
     if (S.cat && (c.category || '') !== S.cat) return false;
     if (S.estado === 'cartera' && isSold(c)) return false;
     if (S.estado === 'venta' && c.status !== 'listed') return false;
+    if (S.estado === 'gradeo' && c.status !== 'grading') return false;
     if (S.estado === 'vendidas' && !isSold(c)) return false;
     if (q && (title(c) + ' ' + (c.player || '') + ' ' + (c.series || '') + ' ' + (c.team || '') + ' ' + ((lotOf(c) || {}).name || '') + ' ' + (c.condition || '')).toLowerCase().indexOf(q) < 0) return false;
     return true;
@@ -456,16 +539,16 @@ function nChk(){ return Object.keys(S.chk).filter(function(k){ return S.chk[k]; 
 function cardList(){
   var l = filtered(), sold = S.estado === 'vendidas';
   var allOn = l.length && l.every(function(c){ return S.chk[c.id]; });
-  var h = '<div class="tools" style="justify-content:space-between;margin-bottom:6px"><h2>Cartas</h2><div class="tools">' +
+  var h = '<div class="tools" style="justify-content:space-between;margin-bottom:8px"><div class="seg" role="group" aria-label="Estado">' + [['cartera', 'En cartera'], ['venta', 'En venta'], ['gradeo', 'En gradeo'], ['vendidas', 'Vendidas'], ['todas', 'Todas']].map(function(x){ return '<button data-a="estado" data-v="' + x[0] + '" class="' + (S.estado === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div><div class="tools">' +
     '<label class="sr" for="q">Buscar carta</label><input id="q" class="inp" type="search" placeholder="Buscar jugador, serie, lote o nota" value="' + esc(S.q) + '" style="width:240px">' +
-    '<label class="sr" for="est">Estado</label><select id="est" class="inp" data-c="estado"><option value="cartera"' + sel('cartera', S.estado) + '>En cartera</option><option value="venta"' + sel('venta', S.estado) + '>En venta</option><option value="vendidas"' + sel('vendidas', S.estado) + '>Vendidas</option><option value="todas"' + sel('todas', S.estado) + '>Todas</option></select>' +
+    
     '<label class="sr" for="cat">Deporte</label><select id="cat" class="inp" data-c="cat"><option value="">Todos los deportes</option>' + catOptions(S.cat, true) + '</select></div></div>';
   if (!l.length) return h + '<p class="empty">Ninguna carta coincide con estos filtros.</p>';
-  h += '<div class="tbox"><table class="t"><caption class="sr">Cartas</caption><thead><tr><th class="l cb"><input type="checkbox" data-c="chkall" aria-label="Seleccionar todas las cartas de la lista"' + (allOn ? ' checked' : '') + '></th><th class="l">Carta</th><th class="l hidem">Negocio</th><th class="l hidem">Plazo</th><th>Coste</th><th>' + (sold ? 'Vendida por' : 'Objetivo o valor') + '</th><th>' + (sold ? 'Ganancia' : 'Ganar\u00edas') + '</th></tr></thead><tbody>';
+  h += '<div class="tbox box"><table class="t"><caption class="sr">Cartas</caption><thead><tr><th class="l cb"><input type="checkbox" data-c="chkall" aria-label="Seleccionar todas las cartas de la lista"' + (allOn ? ' checked' : '') + '></th><th class="l">Carta</th><th class="l hidem">Negocio</th><th class="l hidem">Plazo</th><th>Coste</th><th>' + (sold ? 'Vendida por' : 'Objetivo o valor') + '</th><th>' + (sold ? 'Ganancia' : 'Ganar\u00edas') + '</th></tr></thead><tbody>';
   l.slice(0, S.limit).forEach(function(c){
     var pz = (PLAZOS.find(function(p){ return p[0] === c.plazo; }) || [, '\u2014'])[1], on = !!S.chk[c.id];
     var g = isSold(c) ? realized(c) : (hasVal(c) ? potential(c) : null);
-    h += '<tr class="' + (on ? 'chk' : '') + '"><td class="l cb"><input type="checkbox" data-c="chk" data-id="' + esc(c.id) + '" aria-label="Seleccionar ' + esc(title(c)) + '"' + (on ? ' checked' : '') + '></td>' +
+    h += '<tr class="' + (on ? 'chk' : S.sel === c.id ? 'sel' : '') + '"><td class="l cb"><input type="checkbox" data-c="chk" data-id="' + esc(c.id) + '" aria-label="Seleccionar ' + esc(title(c)) + '"' + (on ? ' checked' : '') + '></td>' +
       '<td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + (qty(c) > 1 ? ' \u00d7' + qty(c) : '') + '</b><small>' + esc([subt(c), isGraded(c) ? c.condition : '', c.status === 'listed' ? 'En venta' : '', isSold(c) ? 'Vendida ' + fd(c.sellDate) : ''].filter(Boolean).join(', ') || 'Sin datos') + '</small></span></button></td>' +
       '<td class="l hidem"><span style="display:inline-flex;align-items:center;gap:8px">' + negKey(negOf(c)) + esc(NEGM[negOf(c)].n) + '</span></td><td class="l hidem mut">' + pz + '</td>' +
       '<td class="num">' + eu(cost(c)) + '</td><td class="num">' + (isSold(c) ? eu(net(c)) : hasVal(c) ? eu(val(c)) : '<span class="mut">\u2014</span>') + '</td><td class="num ' + (g == null ? '' : cls(g)) + '" style="font-weight:600">' + (g == null ? '<span class="mut" style="font-weight:400">\u2014</span>' : sg(g)) + '</td></tr>';
@@ -587,7 +670,7 @@ function saveStep(){
   if (k === 'psa') { var co = fv('s-co'); c.camino.push({ k: 'psa', f: f, t: 'Enviada a ' + co, d: 'Gradeo y env\u00edo', coste: num(fv('s-c')) }); c.negocio = c.negocio || 'psa'; c.status = 'grading'; }
   if (k === 'nota') { var co2 = fv('s-co'), g = fv('s-g'); c.camino.push({ k: 'nota', f: f, t: 'Nota recibida: ' + co2 + ' ' + g, d: fv('s-v') ? 'Vale unos ' + eu(num(fv('s-v'))) : '', coste: 0 }); c.condition = co2 + ' ' + g; if (fv('s-v')) c.marketPrice = num(fv('s-v')); if (fv('s-cert')) c.cert = fv('s-cert'); if (c.status === 'grading') c.status = 'holding'; }
   if (k === 'gasto') c.camino.push({ k: 'gasto', f: f, t: fv('s-d') || 'Gasto', d: 'Gasto a\u00f1adido', coste: num(fv('s-c')) });
-  saveCard(c); ficha(c); toast('Guardado en su camino');
+  var ret = MD.dataset.ret; saveCard(c); if (ret === 'panel') { closeModal(); render(); } else ficha(c); toast('Guardado en su camino');
 }
 
 /* edición en bloque */
@@ -785,12 +868,78 @@ function perView(){
   return h + '</tbody></table></div>';
 }
 
+
+/* ========= Hoy ========= */
+var REV = { corto: 30, medio: 180, largo: 730 };
+function addDays(d, n){ var x = pd(d) || new Date(); x = new Date(x.getTime() + n * 86400000); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+function nextReview(c){ if (!c.plazo || !REV[c.plazo]) return null; var base = c.reviewedAt || c.buyDate; if (!base) return null; return addDays(base, REV[c.plazo]); }
+function active(c){ return !isSold(c) && c.mode !== 'collection'; }
+function dueList(){
+  var t = today(), out = [];
+  inv().forEach(function(c){ if (!active(c)) return; var nr = nextReview(c), age = days(c.buyDate, t);
+    if (c.plazo === 'corto' && age != null && age > 60 && (!c.reviewedAt || days(c.reviewedAt, t) > 30)) out.push({ c: c, why: age + ' d\u00edas sin vender: \u00bfliquidar?', hot: true });
+    else if (nr && nr <= t) out.push({ c: c, why: 'plazo ' + c.plazo + ': toca revisarla', hot: false }); });
+  return out.sort(function(a, b){ return (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || cost(b.c) - cost(a.c); });
+}
+function goalList(){ return inv().filter(function(c){ return active(c) && num(c.targetPrice) > 0 && num(c.marketPrice) >= num(c.targetPrice); }); }
+function gradingList(){ return S.cards.filter(function(c){ if (isSold(c)) return false; var e = lastStep(c, 'psa'), n = lastStep(c, 'nota'); return c.status === 'grading' || (e && (!n || String(n.f) < String(e.f))); }); }
+function hoyCount(){ return dueList().length + goalList().length; }
+function movements(){
+  var ev = [];
+  S.cards.forEach(function(c){
+    if (c.buyDate) ev.push({ f: c.buyDate, t: 'Comprada: ' + title(c), m: eu(cost(c) - extra(c)), c: '', id: c.id });
+    (c.camino || []).forEach(function(e){ if (e.k === 'rev') return; ev.push({ f: e.f, t: e.t + ': ' + title(c), m: num(e.coste) ? eu(e.coste) : '', c: '', id: c.id }); });
+    if (isSold(c) && c.sellDate) { var g = realized(c); ev.push({ f: c.sellDate, t: 'Vendida' + (c.platform ? ' en ' + c.platform : '') + ': ' + title(c), m: sg(g), c: cls(g), id: c.id }); }
+  });
+  return ev.filter(function(e){ return pd(e.f); }).sort(function(a, b){ return String(b.f).localeCompare(String(a.f)); }).slice(0, 9);
+}
+function hrow(c, why, btns){ return '<div class="hrow"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + '</b><small>' + esc(why) + '</small></span></button>' + (btns || '') + '</div>'; }
+function hoyView(){
+  var t = today(), now = new Date(), ym = t.slice(0, 7);
+  var soldM = S.cards.filter(function(c){ return isSold(c) && String(c.sellDate || '').slice(0, 7) === ym; }), gM = soldM.reduce(function(a, c){ return a + realized(c); }, 0);
+  var hold = inv().filter(function(c){ return !isSold(c); }), holdC = hold.reduce(function(a, c){ return a + cost(c); }, 0);
+  var gr = gradingList(), old = hold.filter(function(c){ var d = days(c.buyDate, t); return d != null && d > 180; }), oldC = old.reduce(function(a, c){ return a + cost(c); }, 0);
+  var dias = ['domingo', 'lunes', 'martes', 'mi\u00e9rcoles', 'jueves', 'viernes', 's\u00e1bado'];
+  var h = '<div class="h1row" style="border-bottom:none;padding-bottom:0"><h1>Hoy</h1><span class="sub">' + dias[now.getDay()] + ' ' + now.getDate() + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][now.getMonth()] + '</span></div>';
+  if (!S.cards.length) return h + '<div class="card"><p style="margin:0 0 10px">Todav\u00eda no hay cartas. Trae las de CromoVault con su copia de seguridad o a\u00f1ade la primera.</p><div class="tools"><button class="btn ink" data-a="import">Importar copia de CromoVault</button><button class="btn" data-a="new">A\u00f1adir carta</button></div></div>';
+  h += '<div class="figs">' + fig('Ganado este mes', soldM.length ? sg(gM) : '0 \u20ac', cls(gM), pl(soldM.length, 'venta', 'ventas')) + fig('En cartera', eu(holdC), '', pl(hold.length, 'carta sin vender', 'cartas sin vender')) + fig('En gradeo', String(gr.length), '', gr.length ? 'la que m\u00e1s lleva: ' + Math.max.apply(null, gr.map(function(c){ var e = lastStep(c, 'psa'); return e ? days(e.f, t) || 0 : 0; })) + ' d\u00edas' : 'ninguna ahora') + fig('Dinero parado', eu(oldC), oldC ? 'neg' : '', pl(old.length, 'carta con', 'cartas con') + ' m\u00e1s de 6 meses') + '</div>';
+  var dl = dueList(), gl = goalList();
+  var none = inv().filter(function(c){ return active(c) && negOf(c) === 'none'; }).length, nopz = inv().filter(function(c){ return active(c) && !c.plazo; }).length;
+  if (none || nopz) h += '<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>' + [none ? pl(none, 'carta sin negocio', 'cartas sin negocio') : '', nopz ? pl(nopz, 'carta sin plazo', 'cartas sin plazo') : ''].filter(Boolean).join(' y ') + '. Sin eso no te puedo avisar de cu\u00e1ndo revisarlas.</span><div class="tools">' + (none ? '<button class="mini" data-a="sneg" data-v="none">Asignar negocio</button>' : '') + (nopz ? '<button class="mini" data-a="spz" data-v="__none">Asignar plazo</button>' : '') + '</div></div>';
+  h += '<div class="hoy3">';
+  h += '<section class="hcard"><div class="hh"><h2>Para revisar</h2><span class="badge' + (dl.length ? '' : ' z') + '">' + dl.length + '</span></div>' + (dl.length ? dl.slice(0, 7).map(function(x){ return hrow(x.c, x.why, '<button class="mini" data-a="revisada" data-id="' + esc(x.c.id) + '">Revisada</button>'); }).join('') + (dl.length > 7 ? '<p class="sub" style="margin:6px 0 0">Y ' + (dl.length - 7) + ' m\u00e1s.</p>' : '') : '<p class="sub" style="margin:0">Nada pendiente. Corto plazo se revisa cada 30 d\u00edas, medio cada 6 meses y largo cada 2 a\u00f1os.</p>') + '</section>';
+  h += '<section class="hcard"><div class="hh"><h2>Objetivo alcanzado</h2><span class="badge' + (gl.length ? '' : ' z') + '">' + gl.length + '</span></div>' + (gl.length ? gl.slice(0, 7).map(function(c){ return hrow(c, 'vale ' + eu(num(c.marketPrice)) + ', tu objetivo ' + eu(num(c.targetPrice)), '<button class="mini" data-a="open" data-id="' + esc(c.id) + '" data-sell="1">Vender</button>'); }).join('') : '<p class="sub" style="margin:0">Cuando el valor de mercado de una carta llegue a tu precio objetivo, saldr\u00e1 aqu\u00ed.</p>') + '</section>';
+  h += '<section class="hcard"><div class="hh"><h2>En gradeo</h2><span class="badge' + (gr.length ? '' : ' z') + '">' + gr.length + '</span></div>' + (gr.length ? gr.slice(0, 7).map(function(c){ var e = lastStep(c, 'psa'); return hrow(c, e ? 'enviada ' + fd(e.f) + ', lleva ' + days(e.f, t) + ' d\u00edas' : 'en gradeo', '<button class="mini" data-a="quick" data-v="nota" data-id="' + esc(c.id) + '">Apuntar nota</button>'); }).join('') : '<p class="sub" style="margin:0">No tienes cartas en gradeo. En la ficha de una carta, toca \u201cEnviar a gradear\u201d.</p>') + '</section></div>';
+  var mv = movements(), bud = num(S.cfg.budget), spent = S.cards.filter(function(c){ return String(c.buyDate || '').slice(0, 7) === ym; }).reduce(function(a, c){ return a + cost(c) - extra(c); }, 0);
+  h += '<div class="hoy2"><section class="hcard"><h2>\u00daltimos movimientos</h2>' + (mv.length ? mv.map(function(e){ return '<div class="hrow" style="display:grid;grid-template-columns:62px 1fr auto;gap:10px"><span class="sub num">' + esc(fd(e.f)) + '</span><button class="rowbtn" data-a="open" data-id="' + esc(e.id) + '" style="font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block">' + esc(e.t) + '</button><span class="num ' + e.c + '" style="font-weight:700">' + esc(e.m) + '</span></div>'; }).join('') : '<p class="sub" style="margin:0">A\u00fan no hay movimientos.</p>') + '</section>';
+  var monthName = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][now.getMonth()];
+  h += '<section class="hcard"><h2>Compras de ' + monthName + '</h2><div class="num" style="font-family:var(--cond);font-size:36px;font-weight:700;line-height:1.1">' + eu(spent) + (bud ? ' <span class="sub" style="font-family:var(--body);font-size:13px;font-weight:500">de ' + eu(bud) + '</span>' : '') + '</div>' +
+    (bud ? '<div class="bar6"><i style="width:' + Math.min(100, spent / bud * 100) + '%;' + (spent > bud ? 'background:var(--neg)' : '') + '"></i></div><p class="sub" style="margin:6px 0 0">' + (spent > bud ? 'Te has pasado ' + eu(spent - bud) + ' del presupuesto.' : 'Te quedan ' + eu(bud - spent) + ' para comprar este mes.') + '</p>' : '<p class="sub" style="margin:4px 0 8px">Ponte un presupuesto mensual y te digo cu\u00e1nto te queda.</p>') +
+    '<div><button class="mini" data-a="budget" style="margin-top:8px">' + (bud ? 'Cambiar presupuesto' : 'Poner presupuesto') + '</button></div></section></div>';
+  return h;
+}
+function budgetForm(){ modal('<h2>Presupuesto de compras</h2><p class="sub" style="margin:-6px 0 12px">Cu\u00e1nto quieres gastar como m\u00e1ximo en cartas cada mes.</p>' + fld('bg-v', 'Euros al mes', num(S.cfg.budget) || '', 'text', DEC) + '<div class="foot"><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="savebudget">Guardar</button></div>'); }
+
+/* ========= Ficha lateral ========= */
+function sidePanel(){
+  var c = S.sel ? S.cards.find(function(x){ return x.id === S.sel; }) : null;
+  if (!c || c.mode === 'collection') return '<h2 style="font-size:22px">Ficha</h2><p class="sub" style="margin:0">Toca una carta de la lista para ver aqu\u00ed su nota, su camino y lo que te deja.</p>';
+  var p = photo(c), sold = isSold(c), g = sold ? realized(c) : (hasVal(c) ? potential(c) : null), nr = nextReview(c);
+  var h = slab(c) + '<div class="photo">' + (p ? '<img src="' + esc(p) + '" alt="' + esc(title(c)) + '">' : 'Sin foto') + '</div>';
+  h += '<div><div style="font-family:var(--cond);font-weight:700;font-size:22px;line-height:1.05;text-transform:uppercase">' + esc(title(c)) + '</div><div class="sub" style="font-size:12px;margin-top:2px">' + esc([NEGM[negOf(c)].n, c.plazo ? 'plazo ' + c.plazo : 'sin plazo', estadoTxt(c)].join(', ')) + '</div>' + (nr && active(c) ? '<div class="sub" style="font-size:12px">Pr\u00f3xima revisi\u00f3n: ' + fd(nr) + '</div>' : '') + '</div>';
+  h += '<div class="kv"><span class="sub">Te ha costado</span><b class="num">' + eu(cost(c)) + '</b>' + (sold ? '<span class="sub">Vendida por</span><b class="num">' + eu(net(c)) + '</b>' : hasVal(c) ? '<span class="sub">Objetivo o valor</span><b class="num">' + eu(val(c)) + '</b>' : '') + (g == null ? '' : '<span class="' + cls(g) + '" style="font-weight:600">' + (sold ? 'Has ganado' : 'Ganar\u00edas') + '</span><b class="num ' + cls(g) + '">' + sg(g) + '</b>') + '</div>';
+  h += '<div class="camino"><h2 style="font-size:19px;margin-bottom:2px">Su camino</h2>' + camino(c).map(function(st){ return '<div class="st"><div class="d num">' + esc(st.f === 'Hoy' ? 'Hoy' : fd(st.f)) + '</div><div><b style="color:' + (st.red ? 'var(--red)' : st.good ? 'var(--good)' : st.muted ? 'var(--sub)' : 'var(--ink)') + '">' + esc(st.t) + '</b><small>' + esc(st.d) + '</small></div><div class="num" style="font-weight:600;text-align:right">' + esc(st.m) + '</div></div>'; }).join('') + '</div>';
+  h += '<div class="acts">' + (sold ? '' : '<button class="btn red" data-a="quick" data-v="sell" data-id="' + esc(c.id) + '">Vender</button><button class="btn" data-a="quick" data-v="keep" data-id="' + esc(c.id) + '">Me la quedo</button><button class="btn sm" data-a="quick" data-v="psa" data-id="' + esc(c.id) + '">Enviar a gradear</button><button class="btn sm" data-a="quick" data-v="nota" data-id="' + esc(c.id) + '">Nota recibida</button>') + '<button class="btn ink" data-a="open" data-id="' + esc(c.id) + '" data-full="1" style="grid-column:1 / -1">Editar todo</button></div>';
+  return h;
+}
 /* ========= Render ========= */
 function render(){
   if (!S.user) { app.innerHTML = loginView(); return; }
   if (!S.ready) { app.innerHTML = loadingView(); return; }
-  var main = S.view === 'col' ? colView() : S.view === 'ana' ? anaView() : S.view === 'per' ? perView() : invView();
-  app.innerHTML = topbar() + '<main class="wrap"><div class="mainc">' + main + '</div></main>' + bulkBar() + bottomnav();
+  var main = S.view === 'hoy' ? hoyView() : S.view === 'col' ? colView() : S.view === 'ana' ? anaView() : S.view === 'per' ? perView() : invView();
+  if (S.view === 'inv' && S.invTab === 'cartas' && S.cards.length) main = '<div class="invgrid"><div class="mainc">' + main + '</div><aside class="pside" aria-label="Ficha de la carta">' + sidePanel() + '</aside></div>';
+  else main = '<div class="mainc">' + main + '</div>';
+  app.innerHTML = '<div class="shell">' + sidebar() + '<div class="content">' + mtop() + '<main class="wrap">' + main + '</main></div></div>' + bulkBar();
 }
 function renderList(){ var el = document.getElementById('list'); if (el) el.innerHTML = cardList(); else render(); var b = document.querySelector('.bulk'); if (b) b.remove(); var nb = bulkBar(); if (nb) document.body.querySelector('#app').insertAdjacentHTML('beforeend', nb); }
 
@@ -864,17 +1013,30 @@ function act(a, d){
     case 'signin': signIn(); break;
     case 'signout': closeModal(); auth.signOut(); S.ready = false; S.cards = []; break;
     case 'reload': load(); break;
-    case 'go': S.view = d.v; S.chk = {}; render(); window.scrollTo(0, 0); break;
+    case 'go': S.view = d.v; S.chk = {}; S.drawer = false; if (d.v === 'inv') { S.neg = ''; S.plazo = 'todo'; } render(); window.scrollTo(0, 0); break;
     case 'plazo': S.plazo = d.v; S.limit = 80; render(); break;
     case 'invtab': S.invTab = d.v; render(); break;
     case 'neg': S.neg = S.neg === d.v ? '' : d.v; S.limit = 80; render(); break;
     case 'more': S.limit += 80; renderList(); break;
-    case 'open': c = byId(d.id); if (c) ficha(c); break;
+    case 'open': c = byId(d.id); if (!c) break; if (d.sell) { ficha(c); var st = document.getElementById('f-st'); if (st) { st.value = 'sold'; document.getElementById('f-sale').hidden = false; var vp = document.getElementById('v-p'); if (vp && !vp.value) vp.value = num(c.marketPrice) || num(c.targetPrice) || ''; } break; }
+      if (!d.full && S.view === 'inv' && window.innerWidth > 1180 && c.mode !== 'collection') { S.sel = c.id; render(); break; } ficha(c); break;
+    case 'quick': c = byId(d.id); if (!c) break;
+      if (d.v === 'sell') { act('open', { id: c.id, sell: '1' }); break; }
+      if (d.v === 'keep') { saveCard(Object.assign({}, c, { mode: 'collection', camino: (c.camino || []).concat([{ k: 'col', f: today(), t: 'Te la quedas', d: 'Pasa a tu colecci\u00f3n', coste: 0 }]) })); S.sel = null; render(); toast('Guardada en tu colecci\u00f3n'); break; }
+      stepForm(c, d.v); MD.dataset.ret = 'panel'; break;
+    case 'revisada': c = byId(d.id); if (c) { saveCard(Object.assign({}, c, { reviewedAt: today() })); toast('Revisada. Te aviso en la pr\u00f3xima fecha.'); } break;
+    case 'budget': budgetForm(); break;
+    case 'savebudget': S.cfg = Object.assign({}, S.cfg, { budget: num(fv('bg-v')) }); saveMain({ studio: S.cfg }); closeModal(); render(); break;
+    case 'drawer': S.drawer = !S.drawer; render(); break;
+    case 'sneg': S.view = 'inv'; S.invTab = 'cartas'; S.neg = d.v; S.plazo = 'todo'; S.drawer = false; S.limit = 80; render(); window.scrollTo(0, 0); break;
+    case 'spz': S.view = 'inv'; S.invTab = 'cartas'; S.plazo = d.v; S.neg = ''; S.drawer = false; S.limit = 80; render(); window.scrollTo(0, 0); break;
+    case 'clearf': S.neg = ''; S.plazo = 'todo'; render(); break;
+    case 'estado': S.estado = d.v; S.limit = 80; render(); break;
     case 'new': S._preLot = ''; ficha(null); break;
     case 'newinlot': S._preLot = S.lotSel; ficha(null); S._preLot = ''; break;
     case 'saveficha': saveFicha(false); break;
     case 'fx': c = saveFicha(true); if (c) stepForm(c, d.v); break;
-    case 'backficha': c = byId(MD.dataset.id); if (c) ficha(c); else closeModal(); break;
+    case 'backficha': c = byId(MD.dataset.id); if (MD.dataset.ret === 'panel') closeModal(); else if (c) ficha(c); else closeModal(); break;
     case 'savestep': saveStep(); break;
     case 'delstep': c = Object.assign({}, byId(MD.dataset.id)); c.camino = (c.camino || []).filter(function(_, i){ return i !== +d.ix; }); saveCard(c); ficha(c); break;
     case 'delcard': if (confirm('\u00bfBorrar esta carta de Card Girl Studio? No se puede deshacer. CromoVault no se toca.')) { var id = MD.dataset.id; closeModal(); delCard(id); toast('Carta borrada'); } break;
