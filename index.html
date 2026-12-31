@@ -545,6 +545,11 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 .tagr .tg{padding:7px 13px;font-size:13px}
 .tagr .cff{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--rule)}
 @media (max-width:820px){.estmodes button b{font-size:14px}.estmodes button small{display:none}}
+.etbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.etbar .seg button{height:32px}
+.oldbox{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px 16px}
+.oldbox>div>b{display:block;font-size:13px}.oldbox span b{display:inline}.oldbox span{font-size:12.5px;color:var(--sub)}
+@media (max-width:820px){.oldbox{grid-template-columns:1fr}}
 .backb{align-self:flex-start;border:none;background:none;color:var(--blue);font-weight:700;font-size:14px;padding:4px 0;cursor:pointer}
 .anli{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;width:100%;text-align:left;border:none;border-bottom:1px solid var(--rule2);background:none;padding:10px 0;font:inherit;color:inherit;cursor:pointer}
 .anli span{font-size:12.5px;color:var(--sub);text-align:right}.anli i{font-style:normal;color:var(--blue);font-size:18px}
@@ -856,6 +861,7 @@ function filtered(){
     if (S.neg && negOf(c) !== S.neg) return false;
     if (S.cat && (c.category || '') !== S.cat) return false;
     if (S.lotF && c.lotId !== S.lotF) return false;
+    if (S.oldF && etStart() && !(String(c.buyDate || '').slice(0, 10) < etStart())) return false;
     if (S.favF && !c.isFavorite) return false;
     if (S.psaF && !isGraded(c)) return false;
     if (S.locF && c.location !== S.locF) return false;
@@ -919,6 +925,7 @@ function invView(){
   var sc = base.filter(function(c){ return !S.neg || negOf(c) === S.neg; });
   var invd = sc.reduce(function(a, c){ return a + cost(c); }, 0), lst = sc.filter(function(c){ return c.status === 'listed'; }).length, sld = sc.filter(isSold);
   h += '<div class="cvstats"><div><span>Total</span><b>' + sc.length + '</b></div><div><span>Invertido</span><b>' + eu(invd) + '</b></div><div><span>En venta</span><b class="amb">' + lst + '</b></div><div><span>Vendidas</span><b class="grn">' + sld.length + '</b></div></div>';
+  if (S.oldF) h += '<p class="sub" style="margin:0">Mostrando el <b style="color:var(--ink)">stock que traes de antes</b> del ' + fd(etStart()) + '. <button class="linkbtn" data-a="clearf">Ver todo</button></p>';
   if (S.notag) h += '<p class="sub" style="margin:0">Mostrando las cartas <b style="color:var(--ink)">sin etiquetas</b>. Toca Seleccionar, marca varias y usa Cambiar\u2026 para etiquetarlas. <button class="linkbtn" data-a="clearf">Ver todo</button></p>';
   h += '<div id="list">' + cardList() + '</div>';
   return h;
@@ -1313,7 +1320,8 @@ function anaView(){
   var years = {}; S.cards.forEach(function(c){ [c.buyDate, c.sellDate].forEach(function(d){ var x = pd(d); if (x) years[x.getFullYear()] = 1; }); });
   var yl = Object.keys(years).sort().reverse();
   var h = '<div class="h1row"><h1>An\u00e1lisis</h1><label class="ysel"><span class="sub">Ventas de</span><select class="inp" data-c="anayear" aria-label="A\u00f1o">' + [['todo', 'Siempre']].concat(yl.map(function(y){ return [y, y]; })).map(function(y){ return '<option value="' + y[0] + '"' + sel(y[0], S.anaYear) + '>' + y[1] + '</option>'; }).join('') + '</select></label></div>';
-  var all = inv(), inP = function(c){ return !isSold(c) || inYear(c.sellDate); }, base = all.filter(inP);
+  h += etBar() + oldBox();
+  var all = invE(), inP = function(c){ return !isSold(c) || inYear(c.sellDate); }, base = all.filter(inP);
   var sold = base.filter(isSold), tot = gstats(base), hold = all.filter(function(c){ return !isSold(c); });
   h += '<div class="akpis">' + '<div class="bf hero' + (tot.real < 0 ? ' heroneg' : '') + '"><div class="sub">Ganancia de lo vendido</div><div class="v num">' + sg(tot.real) + '</div><small>' + pl(tot.sold, 'venta', 'ventas') + (S.anaYear === 'todo' ? '' : ' en ' + S.anaYear) + '</small></div>' +
     bigfig('Has cobrado', eu(tot.rec), 'ya sin comisiones ni env\u00edos') + bigfig('Rentabilidad', tot.roi == null ? '\u2014' : pct(tot.roi), 'sobre lo que te costaron', tot.roi != null && tot.roi < 0 ? 'c-red' : 'c-grn') + bigfig('Tardas en vender', tot.dd == null ? '\u2014' : tot.dd + ' d\u00edas', 'de media') + '</div>';
@@ -1321,8 +1329,8 @@ function anaView(){
   // negocios
   var nr = NEG.map(function(n){ var l = base.filter(function(c){ return negOf(c) === n.id; }); return l.length ? { n: n.n, key: negKey(n.id), s: gstats(l), act: 'sneg', v: n.id } : null; }).filter(Boolean);
   h += '<section class="acard"><h2 class="sec">C\u00f3mo te va cada negocio</h2>' + (nr.length ? bizTable(nr, 'Negocio') : '<p class="empty">A\u00fan no hay cartas.</p>');
-  var bt = S.mbr.filter(function(b){ return S.anaYear === 'todo' || inYear(b.fecha); }).reduce(function(a, b){ var s = bStats(b); a.n++; a.c += s.coste; a.t += s.total; a.b += s.benef; return a; }, { n: 0, c: 0, t: 0, b: 0 });
-  var cv = S.cajas.filter(function(x){ return x.vendida && (S.anaYear === 'todo' || inYear(x.fechaVenta)); }), cg = cv.reduce(function(a, x){ return a + num(x.precioVenta) - cajCost(x); }, 0);
+  var bt = S.mbr.filter(function(b){ return (S.anaYear === 'todo' || inYear(b.fecha)) && etOk(b.fecha); }).reduce(function(a, b){ var s = bStats(b); a.n++; a.c += s.coste; a.t += s.total; a.b += s.benef; return a; }, { n: 0, c: 0, t: 0, b: 0 });
+  var cv = S.cajas.filter(function(x){ return x.vendida && (S.anaYear === 'todo' || inYear(x.fechaVenta)) && etOk(x.fecha); }), cg = cv.reduce(function(a, x){ return a + num(x.precioVenta) - cajCost(x); }, 0);
   if (bt.n || cv.length) h += '<p class="sub" style="margin:10px 0 0">' + [bt.n ? 'Tus breaks: ' + pl(bt.n, 'break', 'breaks') + ', ' + eu(bt.t) + ' en spots y te quedan <b class="' + cls(bt.b) + '">' + sg(bt.b) + '</b>' : '', cv.length ? 'Cajas selladas vendidas: ' + cv.length + ', <b class="' + cls(cg) + '">' + sg(cg) + '</b>' : ''].filter(Boolean).join('. ') + '. <button class="linkbtn" data-a="go" data-v="cyb" data-tab="mis">Ver en Cajas y breaks</button></p>';
   h += '</section>';
   // plazos
@@ -1332,7 +1340,7 @@ function anaView(){
   var ch = {}; sold.forEach(function(c){ var k = chanOf(c); ch[k] = ch[k] || { n: 0, r: 0, g: 0 }; ch[k].n++; ch[k].r += net(c); ch[k].g += realized(c); });
   var chR = Object.keys(ch).map(function(k){ return { n: k, o: ch[k] }; }).sort(function(a, b){ return b.o.r - a.o.r; }), chMx = Math.max.apply(null, chR.map(function(x){ return x.o.r; }).concat([1]));
   var mm = []; if (S.anaYear !== 'todo') for (var j = 0; j < 12; j++) mm.push({ y: +S.anaYear, m: j, r: 0, g: 0 }); else for (var i = 11; i >= 0; i--) { var d0 = new Date(now.getFullYear(), now.getMonth() - i, 1); mm.push({ y: d0.getFullYear(), m: d0.getMonth(), r: 0, g: 0 }); }
-  S.cards.forEach(function(c){ if (!isSold(c)) return; var x = pd(c.sellDate); if (!x) return; var o = mm.find(function(z){ return z.y === x.getFullYear() && z.m === x.getMonth(); }); if (o) { o.r += net(c); o.g += realized(c); } });
+  eCards().forEach(function(c){ if (!isSold(c) || c.mode === 'collection') return; var x = pd(c.sellDate); if (!x) return; var o = mm.find(function(z){ return z.y === x.getFullYear() && z.m === x.getMonth(); }); if (o) { o.r += net(c); o.g += realized(c); } });
   var gmx = Math.max.apply(null, mm.map(function(o){ return Math.abs(o.g); }).concat([1])), bm = mm.slice().sort(function(a, b){ return b.g - a.g; })[0];
   h += '<div class="two"><section class="acard"><h2 class="sec">D\u00f3nde vendes mejor</h2>' + (chR.length ? '<div class="hbars">' + chR.map(function(x){ return '<div class="r"><div style="font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.n) + '</div><div class="tr"><i style="width:' + Math.max(2, x.o.r / chMx * 100) + '%;background:var(--red)"></i></div><div class="num" style="text-align:right"><b class="' + cls(x.o.g) + '">' + sg(x.o.g) + '</b><br><span class="sub">' + pl(x.o.n, 'venta', 'ventas') + ', ' + eu(x.o.r) + '</span></div></div>'; }).join('') + '</div>' : '<p class="empty">A\u00fan no hay ventas.</p>') + '</section>' +
     '<section class="acard"><h2 class="sec">Beneficio mes a mes</h2><div class="pnl" role="img" aria-label="Beneficio por mes">' + mm.map(function(o){ var hp = Math.abs(o.g) / gmx * 100; return '<div title="' + MN[o.m] + ' ' + o.y + ': ' + sg(o.g) + '"><span class="up">' + (o.g > 0 ? '<i style="height:' + hp + '%"></i>' : '') + '</span><span class="dn">' + (o.g < 0 ? '<i style="height:' + hp + '%"></i>' : '') + '</span><small>' + MN[o.m].slice(0, 3) + '</small></div>'; }).join('') + '</div><p class="sub" style="margin:8px 0 0">' + (bm && bm.g > 0 ? 'Tu mejor mes: ' + MN[bm.m] + ', con ' + sg(bm.g) + '.' : 'A\u00fan sin beneficio en estos meses.') + '</p></section></div>';
@@ -1340,7 +1348,7 @@ function anaView(){
   var rcAll = all, R = [['Sin tocar', '#D6D3CE'], ['En gradeo', '#E7A3BD'], ['En venta', '#C8577E'], ['Vendidas', '#A50044']], k = [0, 0, 0, 0];
   rcAll.forEach(function(c){ if (isSold(c)) k[3]++; else if (c.status === 'listed') k[2]++; else if (c.status === 'grading' || (lastStep(c, 'psa') && !lastStep(c, 'nota'))) k[1]++; else k[0]++; });
   var rt = rcAll.length || 1, psaN = rcAll.filter(wentPSA).length;
-  var lr = S.lots.map(function(l){ var a = agg(lotCards(l.id)), tt = lotTot(l, a); return { l: l, a: a, tt: tt, p: tt ? a.rec / tt * 100 : 0 }; }).filter(function(r){ return r.a.n; }).sort(function(a, b){ return String(b.l.buyDate || '').localeCompare(String(a.l.buyDate || '')); }).slice(0, 8);
+  var lr = eLots().map(function(l){ var a = agg(lotCards(l.id)), tt = lotTot(l, a); return { l: l, a: a, tt: tt, p: tt ? a.rec / tt * 100 : 0 }; }).filter(function(r){ return r.a.n; }).sort(function(a, b){ return String(b.l.buyDate || '').localeCompare(String(a.l.buyDate || '')); }).slice(0, 8);
   h += '<div class="two"><section class="acard"><h2 class="sec">Recorrido de tus cartas</h2><div class="rcbar" role="img" aria-label="Recorrido">' + R.map(function(r, i){ return k[i] ? '<i style="flex:' + k[i] + ';background:' + r[1] + '"></i>' : ''; }).join('') + '</div><div class="rcsteps r4">' + R.map(function(r, i){ return '<div><span class="key" style="background:' + r[1] + '"></span><b class="num">' + k[i] + '</b><span>' + r[0] + '</span><small>' + Math.round(k[i] / rt * 100) + ' %</small></div>'; }).join('') + '</div><p class="sub" style="margin:10px 0 0">De cada 10 cartas que compras vendes ' + String(Math.round(k[3] / rt * 100) / 10).replace('.', ',') + '. ' + pl(psaN, 'ha pasado', 'han pasado') + ' por PSA.</p></section>' +
     '<section class="acard"><h2 class="sec">Recuperaci\u00f3n por lote</h2>' + (lr.length ? lr.map(function(r){ return '<button class="lotprog" data-a="golot" data-id="' + esc(r.l.id) + '"><span class="lp1"><b>' + esc(r.l.name) + '</b><span class="num">' + eu(r.a.rec) + ' de ' + eu(r.tt) + '</span></span><span class="lpbar"><i style="width:' + Math.min(100, r.p) + '%;background:' + (r.p >= 100 ? 'var(--good)' : 'var(--red)') + '"></i></span><span class="lp1 sub"><span>' + Math.round(r.p) + ' % recuperado' + (r.p >= 100 ? ', ya en beneficio' : '') + '</span><span class="golink">Abrir lote \u203a</span></span></button>'; }).join('') : '<p class="empty">A\u00fan no tienes lotes.</p>') + '</section></div>';
   // dinero parado
@@ -1638,7 +1646,7 @@ function gstats(l){
   r.ng = r.gr.length ? r.gr.reduce(function(a, b){ return a + b; }, 0) / r.gr.length : null;
   return r;
 }
-function estBase(){ return S.cards.filter(function(c){ if (!S.estCol && c.mode === 'collection') return false; var t = tagsOf(c); return S.estF.every(function(f){ return t.indexOf(f) >= 0; }); }); }
+function estBase(){ return eCards().filter(function(c){ if (!S.estCol && c.mode === 'collection') return false; var t = tagsOf(c); return S.estF.every(function(f){ return t.indexOf(f) >= 0; }); }); }
 function estGroups(base){
   var g = {}, dim = S.estDim, nm = (EST_DIM.find(function(x){ return x[0] === dim; }) || ['', ''])[1].toLowerCase();
   base.forEach(function(c){ var ks;
@@ -1648,6 +1656,33 @@ function estGroups(base){
     ks.forEach(function(k){ (g[k] = g[k] || []).push(c); }); });
   return Object.keys(g).map(function(k){ return { k: k, l: g[k], s: gstats(g[k]) }; });
 }
+/* ========= Etapas (empezar de cero) ========= */
+function etStart(){ return (S.cfg && S.cfg.etapaStart) || ''; }
+function etMode(){ return etStart() ? (S.etapa || 'nueva') : 'todo'; }
+function etOk(d){ var st = etStart(), m = etMode(); if (m === 'todo') return true; var x = String(d || '').slice(0, 10); if (!x) return m === 'antes'; return m === 'nueva' ? x >= st : x < st; }
+function eCards(){ return S.cards.filter(function(c){ return etOk(c.buyDate); }); }
+function invE(){ return inv().filter(function(c){ return etOk(c.buyDate); }); }
+function eLots(){ return S.lots.filter(function(l){ return etOk(l.buyDate); }); }
+function etBar(){
+  var st = etStart(); if (!st) return '';
+  var m = etMode();
+  return '<div class="etbar"><div class="seg" role="group" aria-label="Etapa">' + [['nueva', 'Etapa nueva \u00b7 desde ' + fd(st)], ['antes', 'Antes'], ['todo', 'Todo']].map(function(o){ return '<button data-a="etset" data-v="' + o[0] + '" class="' + (m === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div><button class="linkbtn" data-a="etform">Cambiar</button></div>';
+}
+function oldBox(){
+  var st = etStart(); if (!st || etMode() !== 'nueva') return '';
+  var old = inv().filter(function(c){ var b = String(c.buyDate || '').slice(0, 10); return !b || b < st; });
+  var left = old.filter(function(c){ return !isSold(c); }), soldA = old.filter(function(c){ return isSold(c) && String(c.sellDate || '') >= st; });
+  if (!left.length && !soldA.length) return '';
+  var g = soldA.reduce(function(a, c){ return a + realized(c); }, 0), r = soldA.reduce(function(a, c){ return a + net(c); }, 0);
+  return '<div class="oldbox"><div><b>Stock que traes de antes</b><span>' + pl(left.length, 'carta sin vender', 'cartas sin vender') + ' \u00b7 te costaron ' + eu(left.reduce(function(a, c){ return a + cost(c); }, 0)) + '</span></div><div><b>Vendidas de ese stock desde el ' + fd(st) + '</b><span>' + (soldA.length ? soldA.length + ' \u00b7 cobrado ' + eu(r) + ' \u00b7 ganancia <b class="' + cls(g) + '">' + sg(g) + '</b>' : 'todav\u00eda ninguna') + '</span></div><button class="btn sm" data-a="oldinv">Ver en Inventario</button></div>';
+}
+function etForm(){
+  var st = etStart();
+  modal('<h2>' + (st ? 'Etapa nueva' : 'Empezar etapa nueva') + '</h2><p class="sub" style="margin:-6px 0 12px">Desde esta fecha, el Dashboard, el An\u00e1lisis y el Estudio solo cuentan las cartas que compres a partir de entonces. Las cartas que ya tienes sin vender salen aparte, como stock que traes, y siguen en tu Inventario como siempre. No se borra nada: con el selector de arriba puedes ver lo de antes o todo junto.</p>' +
+    fld('et-d', 'Empieza el', st || today(), 'date') +
+    '<div class="foot">' + (st ? '<button class="btn danger sm" data-a="etdel">Quitar la etapa</button>' : '') + '<span style="flex:1"></span><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="etsave">' + (st ? 'Guardar' : 'Empezar') + '</button></div>');
+}
+
 /* ========= Etiquetar una a una ========= */
 function tagList(){ return S.cards.filter(function(c){ return c.mode !== 'collection' && !tagsOf(c).length; }).sort(function(a, b){ return (isSold(a) ? 1 : 0) - (isSold(b) ? 1 : 0) || stamp(b) - stamp(a); }); }
 function taggerOpen(){ S.tq = tagList().map(function(c){ return c.id; }); S.ti = 0; S.tdone = 0; if (!S.tq.length) { toast('Todas tus cartas ya tienen etiquetas'); return; } taggerShow(); }
@@ -1674,6 +1709,7 @@ function estView(){
   var h = '<div class="h1row"><h1>Estudio</h1><div class="tools"><div class="seg" role="group" aria-label="Qu\u00e9 cartas">' + [[false, 'Inventario'], [true, 'Con colecci\u00f3n']].map(function(o){ return '<button data-a="estcol" data-v="' + (o[0] ? '1' : '') + '" class="' + (!!S.estCol === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>';
   h += '<div class="estmodes" role="tablist">' + [['tabla', '\uD83D\uDCCB Tabla', 'Por etiqueta, jugador, equipo\u2026'], ['ana', '\uD83D\uDCCA An\u00e1lisis', 'Qu\u00e9 te funciona y si compensa PSA']].map(function(o){ var on = (S.estMode || 'tabla') === o[0]; return '<button role="tab" aria-selected="' + on + '" data-a="estmode" data-v="' + o[0] + '" class="' + (on ? 'on' : '') + '"><b>' + o[1] + '</b><small>' + o[2] + '</small></button>'; }).join('') + '</div>';
   if (unt) h += '<div class="tagwarn"><span><b>' + unt + '</b> ' + (unt === 1 ? 'carta sin etiquetas' : 'cartas sin etiquetas') + ': no cuentan en el Estudio.</span><span class="tools"><button class="btn ink sm" data-a="tgropen">Etiquetar una a una</button><button class="btn sm" data-a="notag">Marcar varias a la vez</button><button class="btn sm" data-a="fill">Autom\u00e1tico</button></span></div>';
+  h += etBar();
   if (S.estMode === 'ana') return h + estAna();
   var base = estBase(), rows = estGroups(base), dimName = (EST_DIM.find(function(x){ return x[0] === S.estDim; }) || ['', ''])[1];
   if (S.estSel) { var r0 = rows.find(function(r){ return r.k === S.estSel; }); if (r0) return h + estDetail(r0, dimName); S.estSel = null; }
@@ -1711,7 +1747,7 @@ function estDetail(r, dimName){
   return h;
 }
 function estAna(){
-  var all = S.cards.filter(function(c){ return S.estCol || c.mode !== 'collection'; }), tagged = all.filter(function(c){ return tagsOf(c).length; }).length;
+  var all = eCards().filter(function(c){ return S.estCol || c.mode !== 'collection'; }), tagged = all.filter(function(c){ return tagsOf(c).length; }).length;
   var tg = {}; all.forEach(function(c){ tagsOf(c).forEach(function(t){ (tg[t] = tg[t] || []).push(c); }); });
   var tr = Object.keys(tg).map(function(t){ return { k: t, l: tg[t], s: gstats(tg[t]) }; });
   var h = '';
@@ -1740,8 +1776,8 @@ function estAna(){
 
 /* ========= Dashboard ========= */
 function dPerOk(d){ var p = S.dPer; if (p === 'todo') return true; var s = String(d || ''); if (p.indexOf('y:') === 0) return s.slice(0, 4) === p.slice(2); if (p.indexOf('m:') === 0) return s.slice(0, 7) === p.slice(2); if (p.indexOf('q:') === 0) { var q = p.slice(2); return s.length >= 7 && s.slice(0, 4) === q.slice(0, 4) && 'T' + Math.ceil(+s.slice(5, 7) / 3) === q.slice(5); } return true; }
-function dScope(){ return inv().filter(function(c){ return (!S.dLot || c.lotId === S.dLot) && dPerOk(c.buyDate); }); }
-function dSold(){ return S.cards.filter(function(c){ return isSold(c) && (!S.dLot || c.lotId === S.dLot) && dPerOk(c.sellDate); }); }
+function dScope(){ return invE().filter(function(c){ return (!S.dLot || c.lotId === S.dLot) && dPerOk(c.buyDate); }); }
+function dSold(){ return eCards().filter(function(c){ return isSold(c) && (!S.dLot || c.lotId === S.dLot) && dPerOk(c.sellDate); }); }
 function dashView(){
   var now = new Date(), dias = ['domingo', 'lunes', 'martes', 'mi\u00e9rcoles', 'jueves', 'viernes', 's\u00e1bado'], MN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var ys = {}, ms = {}; S.cards.forEach(function(c){ [c.buyDate, c.sellDate].forEach(function(d){ var s = String(d || ''); if (/^\d{4}-\d{2}/.test(s)) { ys[s.slice(0, 4)] = 1; ms[s.slice(0, 7)] = 1; } }); });
@@ -1749,11 +1785,11 @@ function dashView(){
   var perOpts = '<option value="todo">Todas las fechas</option><optgroup label="A\u00f1o">' + yl.map(function(y){ return '<option value="y:' + y + '"' + sel('y:' + y, S.dPer) + '>' + y + '</option>'; }).join('') + '</optgroup><optgroup label="Trimestre">' + ql.map(function(q){ return '<option value="q:' + q + '"' + sel('q:' + q, S.dPer) + '>' + q.slice(5) + ' ' + q.slice(0, 4) + '</option>'; }).join('') + '</optgroup><optgroup label="Mes">' + mlist.map(function(m){ return '<option value="m:' + m + '"' + sel('m:' + m, S.dPer) + '>' + MN[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4) + '</option>'; }).join('') + '</optgroup>';
   var lotOpts = '<option value="">Todos los lotes</option>' + S.lots.map(function(l){ return '<option value="' + esc(l.id) + '"' + sel(l.id, S.dLot) + '>' + esc(l.name) + '</option>'; }).join('');
   var act = S.dPer !== 'todo' || S.dLot;
-  var h = '<div class="h1row" style="border-bottom:none;padding-bottom:0"><div><h1>Dashboard</h1><span class="sub">' + dias[now.getDay()] + ' ' + now.getDate() + ' de ' + MN[now.getMonth()] + '</span></div><div class="dfilt' + (act ? ' on' : '') + '"><label class="sr" for="d-per">Periodo</label><select id="d-per" class="inp" data-c="dper">' + perOpts + '</select><label class="sr" for="d-lot">Lote</label><select id="d-lot" class="inp" data-c="dlot">' + lotOpts + '</select>' + (act ? '<button class="linkbtn" data-a="dclear">Quitar filtro</button>' : '') + '</div></div>';
+  var h = '<div class="h1row" style="border-bottom:none;padding-bottom:0"><div><h1>Dashboard</h1><span class="sub">' + dias[now.getDay()] + ' ' + now.getDate() + ' de ' + MN[now.getMonth()] + '</span></div><div class="dfilt' + (act ? ' on' : '') + '"><label class="sr" for="d-per">Periodo</label><select id="d-per" class="inp" data-c="dper">' + perOpts + '</select><label class="sr" for="d-lot">Lote</label><select id="d-lot" class="inp" data-c="dlot">' + lotOpts + '</select>' + (act ? '<button class="linkbtn" data-a="dclear">Quitar filtro</button>' : '') + '</div></div>' + (etStart() ? etBar() : '<div class="etbar"><button class="btn sm" data-a="etform">\uD83D\uDD04 Empezar etapa nueva</button><span class="sub">Para empezar las cifras de cero (por ejemplo, al volver a Espa\u00f1a) sin borrar nada.</span></div>');
   if (!S.cards.length) return h + '<div class="card"><p style="margin:0 0 10px">Todav\u00eda no hay cartas. Tr\u00e1elas de CromoVault con su copia de seguridad o a\u00f1ade la primera.</p><div class="tools"><button class="btn ink" data-a="import">Traer lo nuevo de CromoVault</button><button class="btn" data-a="new">A\u00f1adir carta</button></div></div>';
   if (act) h += '<p class="sub" style="margin:-8px 0 0">Filtrando por ' + [S.dPer !== 'todo' ? '<b style="color:var(--ink)">' + esc((function(){ var MN2 = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], v = S.dPer.slice(2); return S.dPer.charAt(0) === 'm' ? MN2[+v.slice(5, 7) - 1] + ' ' + v.slice(0, 4) : S.dPer.charAt(0) === 'q' ? v.slice(5) + ' ' + v.slice(0, 4) : v; })()) + '</b>' : '', S.dLot ? '<b style="color:var(--ink)">' + esc((S.lots.find(function(l){ return l.id === S.dLot; }) || {}).name || '') + '</b>' : ''].filter(Boolean).join(' y ') + '. Las compras cuentan por fecha de compra y las ventas por fecha de venta.</p>';
   var sc = dScope(), so = sc.filter(isSold), hold = sc.filter(function(c){ return !isSold(c); });
-  var lotsIn = S.lots.filter(function(l){ return (!S.dLot || l.id === S.dLot) && dPerOk(l.buyDate); }), exL = lotsIn.reduce(function(a, l){ return a + lotExtra(l); }, 0);
+  var lotsIn = eLots().filter(function(l){ return (!S.dLot || l.id === S.dLot) && dPerOk(l.buyDate); }), exL = lotsIn.reduce(function(a, l){ return a + lotExtra(l); }, 0);
   var invd = sc.reduce(function(a, c){ return a + cost(c); }, 0) + exL, rec = so.reduce(function(a, c){ return a + net(c); }, 0), holdC = hold.reduce(function(a, c){ return a + cost(c); }, 0), bal = rec + holdC - invd;
   var real = so.reduce(function(a, c){ return a + realized(c); }, 0), cs = so.reduce(function(a, c){ return a + cost(c); }, 0), roi = cs ? real / cs * 100 : 0, listed = hold.filter(function(c){ return c.status === 'listed'; });
   h += '<section class="acard"><h2 class="sec">Balance de cartera</h2><div class="dbal">' +
@@ -1762,6 +1798,7 @@ function dashView(){
     bigfig('Beneficio real', sg(real), 'de lo que ya has vendido', real < 0 ? 'c-red' : 'c-pur') + bigfig('Rentabilidad', cs ? pct(roi) : '\u2014', 'sobre lo que te costaron las vendidas', 'c-ora') + bigfig('En venta', String(listed.length), listed.length ? 'anunciadas por ' + eu(listed.reduce(function(a, c){ return a + (unitVal(c) * qty(c) || 0); }, 0)) : 'ninguna anunciada', 'c-ros') + '</div>' +
     '<p class="howc"><span>\u00bfC\u00f3mo se calcula?</span> <b class="g1">' + eu(rec) + ' recuperado</b> + <b class="g2">' + eu(holdC) + ' en cartera</b> \u2212 <b class="g3">' + eu(invd) + ' invertido</b> = <b class="' + cls(bal) + '">' + sg(bal) + '</b></p></section>';
 
+  h += oldBox();
   h += hoyView(true);
   h += hoyView(false, true);
   return h;
@@ -1885,7 +1922,7 @@ function saveAp(isAp){
 }
 function menu(){
   modal('<h2>M\u00e1s opciones</h2><p class="sub" style="margin:-6px 0 14px">Has entrado como ' + esc(S.user && S.user.email) + '</p><div style="display:flex;flex-direction:column;gap:8px">' +
-    '<button class="btn ink" data-a="importpsa">Traer solo las PSA de CromoVault</button><button class="btn" data-a="import">Traer lo nuevo de CromoVault</button><p class="sub" style="margin:0;font-size:12px">Las dos opciones solo a\u00f1aden lo que a\u00fan no est\u00e1 en Studio. Lo que ya tienes aqu\u00ed no se toca ni se duplica.</p><button class="btn" data-a="export">Descargar copia de seguridad de Studio</button><button class="btn" data-a="signout">Cerrar sesi\u00f3n</button></div><div class="foot"><button class="btn" data-a="mclose">Cerrar</button></div>');
+    '<button class="btn" data-a="etform">\uD83D\uDD04 ' + (etStart() ? 'Etapa nueva (desde ' + fd(etStart()) + ')' : 'Empezar etapa nueva') + '</button><button class="btn ink" data-a="importpsa">Traer solo las PSA de CromoVault</button><button class="btn" data-a="import">Traer lo nuevo de CromoVault</button><p class="sub" style="margin:0;font-size:12px">Las dos opciones solo a\u00f1aden lo que a\u00fan no est\u00e1 en Studio. Lo que ya tienes aqu\u00ed no se toca ni se duplica.</p><button class="btn" data-a="export">Descargar copia de seguridad de Studio</button><button class="btn" data-a="signout">Cerrar sesi\u00f3n</button></div><div class="foot"><button class="btn" data-a="mclose">Cerrar</button></div>');
 }
 
 /* ========= Importar y exportar ========= */
@@ -1943,7 +1980,7 @@ function act(a, d){
     case 'signin': signIn(); break;
     case 'signout': closeModal(); auth.signOut(); S.ready = false; S.cards = []; break;
     case 'reload': load(); break;
-    case 'go': S.backEst = false; if (d.v === 'est') S.estSel = null; S.view = d.v === 'hoy' ? 'dash' : d.v; if (d.tab) S.cybTab = d.tab; S.chk = {}; S.drawer = false; if (d.v === 'inv') { S.neg = ''; S.plazo = 'todo'; S.notag = false; } if (d.v === 'lot') S.lotSel = null; render(); window.scrollTo(0, 0); break;
+    case 'go': S.backEst = false; S.oldF = false; if (d.v === 'est') S.estSel = null; S.view = d.v === 'hoy' ? 'dash' : d.v; if (d.tab) S.cybTab = d.tab; S.chk = {}; S.drawer = false; if (d.v === 'inv') { S.neg = ''; S.plazo = 'todo'; S.notag = false; } if (d.v === 'lot') S.lotSel = null; render(); window.scrollTo(0, 0); break;
     case 'plazo': S.plazo = d.v; S.limit = 80; render(); break;
     case 'invtab': S.invTab = d.v; render(); break;
     case 'neg': S.neg = S.neg === d.v ? '' : d.v; S.limit = 80; render(); break;
@@ -1961,7 +1998,7 @@ function act(a, d){
     case 'drawer': S.drawer = !S.drawer; render(); break;
     case 'sneg': S.view = 'inv'; S.invTab = 'cartas'; S.notag = false; S.neg = d.v; S.plazo = 'todo'; S.drawer = false; S.limit = 80; render(); window.scrollTo(0, 0); break;
     case 'spz': S.view = 'inv'; S.invTab = 'cartas'; S.notag = false; S.plazo = d.v; S.neg = ''; S.drawer = false; S.limit = 80; render(); window.scrollTo(0, 0); break;
-    case 'clearf': S.neg = ''; S.plazo = 'todo'; S.notag = false; S.lotF = ''; S.favF = false; S.psaF = false; S.locF = ''; S.yF = ''; S.mF = ''; render(); break;
+    case 'clearf': S.oldF = false; S.neg = ''; S.plazo = 'todo'; S.notag = false; S.lotF = ''; S.favF = false; S.psaF = false; S.locF = ''; S.yF = ''; S.mF = ''; render(); break;
     case 'estado': S.estado = d.v; S.limit = 80; render(); break;
     case 'new': S._preLot = ''; ficha(null); break;
     case 'newinlot': S._preLot = S.lotSel; ficha(null); S._preLot = ''; break;
@@ -2024,6 +2061,11 @@ function act(a, d){
     case 'estsel': S.estSel = d.v; S.estSelTab = 'left'; try { history.pushState({ est: 1 }, ''); } catch(e){} render(); window.scrollTo(0, 0); break;
     case 'estback': if (history.state && history.state.est) { history.back(); } else { S.estSel = null; render(); } break;
     case 'estseltab': S.estSelTab = d.v; render(); break;
+    case 'etform': closeModal(); etForm(); break;
+    case 'etsave': (function(){ var d0 = fv('et-d') || today(); S.cfg = Object.assign({}, S.cfg, { etapaStart: d0 }); S.etapa = 'nueva'; saveMain({ studio: S.cfg }); closeModal(); render(); toast('Etapa nueva desde el ' + fd(d0)); })(); break;
+    case 'etdel': if (confirm('\u00bfQuitar la etapa? Las cifras vuelven a contar todo. No se borra ninguna carta.')) { S.cfg = Object.assign({}, S.cfg); delete S.cfg.etapaStart; S.etapa = 'todo'; saveMain({ studio: S.cfg }); closeModal(); render(); } break;
+    case 'etset': S.etapa = d.v; render(); break;
+    case 'oldinv': S.view = 'inv'; S.oldF = true; S.neg = ''; S.plazo = 'todo'; S.estado = 'cartera'; S.chk = {}; render(); window.scrollTo(0, 0); break;
     case 'tgropen': closeModal(); taggerOpen(); break;
     case 'tgrsave': taggerSave(); break;
     case 'tgrskip': S.ti++; taggerShow(); break;
@@ -2109,7 +2151,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '5.3';
+var APP_VERSION = '5.4';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
