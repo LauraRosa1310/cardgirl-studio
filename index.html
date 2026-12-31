@@ -264,7 +264,7 @@ table.t th{border-bottom-color:var(--rule)}
 .pside .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pside .acts .btn{height:38px;padding:0 6px}
 table.t tr.sel td{background:var(--redsoft)}
-.hoy3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hoy3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hoy2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
 .hcard{background:#fff;border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .hcard .hh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
@@ -1907,7 +1907,7 @@ function dueList(){
 function goalList(){ return inv().filter(function(c){ return active(c) && num(c.targetPrice) > 0 && num(c.marketPrice) >= num(c.targetPrice); }); }
 function psaPending(){ return S.psa.filter(function(i){ return i.status === 'sent' || i.status === 'grading'; }); }
 function gradingList(){ return S.cards.filter(function(c){ if (isSold(c)) return false; var e = lastStep(c, 'psa'), n = lastStep(c, 'nota'); return c.status === 'grading' || (e && (!n || String(n.f) < String(e.f))); }); }
-function hoyCount(){ return dueList().length + goalList().length; }
+function hoyCount(){ return goalList().length; }
 function movements(){
   var ev = [];
   S.cards.forEach(function(c){
@@ -1930,9 +1930,8 @@ function hoyView(av, tail){
   if (av || tail) h = '';
   var dl = dueList(), gl = goalList();
   var none = inv().filter(function(c){ return active(c) && negOf(c) === 'none'; }).length, nopz = inv().filter(function(c){ return active(c) && negOf(c) !== 'none' && pzOk(negOf(c)) && !c.plazo; }).length;
-  if (none || nopz) h += '<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>' + [none ? pl(none, 'carta sin asignar', 'cartas sin asignar') : '', nopz ? pl(nopz, 'carta guardada sin plazo', 'cartas guardadas sin plazo') : ''].filter(Boolean).join(' y ') + '. Sin eso no te puedo avisar de cu\u00e1ndo revisarlas.</span><div class="tools">' + (none ? '<button class="mini" data-a="asgopen">Asignar a toques</button>' : '') + (nopz ? '<button class="mini" data-a="asgopen" data-v="pz">Poner plazo a toques</button>' : '') + '</div></div>';
+  if (none || nopz) h += '<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>' + [none ? pl(none, 'carta sin asignar', 'cartas sin asignar') : '', nopz ? pl(nopz, 'carta guardada sin plazo', 'cartas guardadas sin plazo') : ''].filter(Boolean).join(' y ') + '.</span><div class="tools">' + (none ? '<button class="mini" data-a="asgopen">Asignar a toques</button>' : '') + (nopz ? '<button class="mini" data-a="asgopen" data-v="pz">Poner plazo a toques</button>' : '') + '</div></div>';
   h += '<div class="hoy3">';
-  h += '<section class="hcard"><div class="hh"><h2>Para revisar</h2><span class="badge' + (dl.length ? '' : ' z') + '">' + dl.length + '</span></div>' + (dl.length ? dl.slice(0, 7).map(function(x){ return hrow(x.c, x.why, '<button class="mini" data-a="revisada" data-id="' + esc(x.c.id) + '">Revisada</button>'); }).join('') + (dl.length > 7 ? '<p class="sub" style="margin:6px 0 0">Y ' + (dl.length - 7) + ' m\u00e1s.</p>' : '') : '<p class="sub" style="margin:0">Nada pendiente. Corto plazo se revisa cada 30 d\u00edas, medio cada 6 meses y largo cada 2 a\u00f1os.</p>') + '</section>';
   h += '<section class="hcard"><div class="hh"><h2>Objetivo alcanzado</h2><span class="badge' + (gl.length ? '' : ' z') + '">' + gl.length + '</span></div>' + (gl.length ? gl.slice(0, 7).map(function(c){ return hrow(c, 'vale ' + eu(num(c.marketPrice)) + ', tu objetivo ' + eu(num(c.targetPrice)), '<button class="mini" data-a="open" data-id="' + esc(c.id) + '" data-sell="1">Vender</button>'); }).join('') : '<p class="sub" style="margin:0">Cuando el valor de mercado de una carta llegue a tu precio objetivo, saldr\u00e1 aqu\u00ed.</p>') + '</section>';
   var pp = psaPending(), ng = gr.length + pp.length;
   h += '<section class="hcard"><div class="hh"><h2>En gradeo</h2><span class="badge' + (ng ? '' : ' z') + '">' + ng + '</span></div>' + (ng ? pp.slice(0, 7).map(function(i){ var lf = pLeft(i); return '<div class="hrow"><button class="rowbtn" data-a="psaedit" data-id="' + esc(i.id) + '" style="flex:1;min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(i.name) + '</button><small>' + (days(i.sentDate, t) || 0) + ' d' + (lf === 0 ? ', ya deber\u00eda estar' : lf != null ? ', faltan ' + lf : '') + '</small></div>'; }).join('') + gr.slice(0, Math.max(0, 7 - pp.length)).map(function(c){ var e = lastStep(c, 'psa'); return hrow(c, e ? 'enviada ' + fd(e.f) + ', lleva ' + days(e.f, t) + ' d\u00edas' : 'en gradeo', '<button class="mini" data-a="quick" data-v="nota" data-id="' + esc(c.id) + '">Apuntar nota</button>'); }).join('') + '<button class="linkbtn" data-a="go" data-v="psa">Ver todo en PSA</button>' : '<p class="sub" style="margin:0">No tienes cartas en gradeo. En la ficha de una carta, toca \u201cEnviar a gradear\u201d.</p>') + '</section></div>';
@@ -2384,7 +2383,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '6.3';
+var APP_VERSION = '6.4';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
