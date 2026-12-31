@@ -750,8 +750,10 @@ function agg(list){
 }
 
 /* ========= Firebase ========= */
-function col(){ return db.collection('users').doc(S.user.uid).collection('cards'); }
-function mainDoc(){ return db.collection('users').doc(S.user.uid).collection('data').doc('main'); }
+/* Las cartas viven en la cuenta de CromoVault (laurarosa1998). Studio entra con itsthecardgirl y usa esas mismas cartas. */
+var DATA_UID = 'fUCSfpRb7qdA8zHJssUsaxFRtgD3';
+function col(){ return db.collection('users').doc(DATA_UID).collection('cards'); }
+function mainDoc(){ return db.collection('users').doc(DATA_UID).collection('data').doc('main'); }
 function did(id){ return String(id).replace(/\//g, '_'); }
 function fail(e){ console.error(e); toast('No se ha podido guardar. Revisa tu conexi\u00f3n e int\u00e9ntalo otra vez.'); }
 function putLocal(c){ var i = S.cards.findIndex(function(x){ return x.id === c.id; }); if (i < 0) S.cards.unshift(c); else S.cards[i] = c; }
@@ -799,7 +801,7 @@ function load(){
   S.ready = false; S.loadErr = ''; render();
   UNS.forEach(function(f){ try { f(); } catch(e){} }); UNS = [];
   var got = { c: 0, m: 0 };
-  function err(e){ S.loadErr = (e && e.message) || String(e); render(); }
+  function err(e){ S.loadErr = (e && /permission/i.test(e.code || e.message || '')) ? 'Esta cuenta (' + ((S.user && S.user.email) || '') + ') todav\u00eda no tiene permiso para usar las cartas de CromoVault. Es normal la primera vez: av\u00edsale a Claude para que lo active.' : ((e && e.message) || String(e)); render(); }
   function done(){ if (got.c && got.m && !S.ready) { psaSyncSold(); S.ready = true; render(); } }
   UNS.push(col().onSnapshot(function(snap){
     if (!got.c) { var arr = []; snap.forEach(function(d){ var x = d.data(); if (x && x.id && !x._deleted) arr.push(x); }); S.cards = arr; got.c = 1; done(); return; }
@@ -834,7 +836,7 @@ function initFirebase(){
   });
 }
 function signIn(){
-  var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account', login_hint: 'laurarosa1998@gmail.com' });
+  var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account', login_hint: 'itsthecardgirl@gmail.com' });
   auth.signInWithPopup(p).catch(function(e){
     if (e && /popup|operation-not-supported|web-storage/i.test(e.code || '')) return auth.signInWithRedirect(p);
     if (e && e.code === 'auth/cancelled-popup-request') return;
@@ -884,7 +886,7 @@ function loginView(){
     '<p>Tu inventario de cartas por negocio y por plazo: lo que has invertido, lo que has recuperado y el camino de cada carta hasta venderla o guard\u00e1rtela.</p>' +
     (S.authErr ? '<div class="err" role="alert">' + esc(S.authErr) + '</div>' : '') +
     (S.authChecked ? '<button class="gbtn" data-a="signin"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17z"/><path fill="#FBBC05" d="M10.5 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Entrar con Google</button>' : '<p class="note">Comprobando tu sesi\u00f3n\u2026</p>') +
-    '<p class="note">Acceso privado. Entra con el email de CromoVault: laurarosa1998@gmail.com.</p></div>' +
+    '<p class="note">Acceso privado. Solo funciona con las cuentas de su due\u00f1a.</p></div>' +
     '<div class="logo" aria-hidden="true"><b>TCG</b><span>STUDIO</span></div>' +
     '</div></main>';
 }
@@ -1983,8 +1985,8 @@ function saveAp(isAp){
 /* ========= Unir la Studio antigua con CromoVault ========= */
 var OLDAPP = null, MIG = null;
 function oldApp(){ if (!OLDAPP) OLDAPP = firebase.initializeApp(OLD_CFG, 'studio-antigua'); return OLDAPP; }
-function noCardsMsg(){ return 'Esta cuenta (' + esc(S.user && S.user.email || '') + ') no tiene cartas en CromoVault. Tus cartas est\u00e1n en laurarosa1998@gmail.com: cierra sesi\u00f3n y entra con ese email.'; }
-function migBox(){ return '<div class="migbox"><div><b>Trae lo que hiciste en la Studio antigua</b><p>Studio ya usa las cartas de CromoVault. Falta pasar tus etiquetas, negocios, plazos, gastos, cajas y breaks. Te pedir\u00e1 entrar con el email de antes (itsthecardgirl@gmail.com) y te ense\u00f1ar\u00e1 un resumen antes de cambiar nada.</p></div><div class="tools"><button class="btn ink" data-a="migstart">Traer lo de Studio</button><button class="btn ghost sm" data-a="migno">No hace falta</button></div></div>'; }
+function noCardsMsg(){ return 'Esta cuenta (' + esc(S.user && S.user.email || '') + ') no tiene cartas en CromoVault. Revisa que has entrado con el email correcto.'; }
+function migBox(){ return '<div class="migbox"><div><b>Trae lo que hiciste en la Studio antigua</b><p>Studio ya usa las cartas de CromoVault. Falta pasar tus etiquetas, negocios, plazos, gastos, cajas y breaks. Te pedir\u00e1 entrar otra vez con itsthecardgirl@gmail.com (para leer la Studio antigua) y te ense\u00f1ar\u00e1 un resumen antes de cambiar nada.</p></div><div class="tools"><button class="btn ink" data-a="migstart">Traer lo de Studio</button><button class="btn ghost sm" data-a="migno">No hace falta</button></div></div>'; }
 var CORE_F = ['status', 'sellPrice', 'sellDate', 'buyPrice', 'quantity', 'soldTo', 'platform'];
 var ST_F = ['negocio', 'plazo', 'tags', 'player', 'team', 'league', 'brand', 'numberedTo', 'rarity', 'location', 'isFavorite', 'camino', 'notes', 'cert'];
 function emptyV(v){ return v == null || v === '' || v === false || (Array.isArray(v) && !v.length); }
@@ -2058,7 +2060,7 @@ function migShow(){
   var P = MIG.plan, li = function(n, t){ return n ? '<li><b class="num">' + n + '</b> ' + t + '</li>' : ''; };
   var lotUp = P.lots.n - P.lots.added.length;
   var any = P.upd.length || P.add.length || P.lots.n || P.psa.n || P.aps.n || P.brs.n || P.cajas.n || P.mbr.n;
-  var h = '<h2>Esto es lo que voy a unir</h2><p class="sub" style="margin:-6px 0 12px">De la Studio antigua (' + esc(MIG.em) + ', ' + pl(MIG.oc.length, 'carta', 'cartas') + ') a CromoVault (' + esc(S.user.email) + ', ' + pl(S.cards.length, 'carta', 'cartas') + ').</p>';
+  var h = '<h2>Esto es lo que voy a unir</h2><p class="sub" style="margin:-6px 0 12px">De la Studio antigua (' + esc(MIG.em) + ', ' + pl(MIG.oc.length, 'carta', 'cartas') + ') a CromoVault ('  + pl(S.cards.length, 'carta', 'cartas') + ').</p>';
   if (!any) h += '<p>No hay nada que traer: CromoVault ya tiene todo lo de la Studio antigua.</p><div class="foot"><button class="btn ink" data-a="mclose">Vale</button></div>';
   else {
     h += '<ul class="migl">' + li(P.upd.length, P.upd.length === 1 ? 'carta recibe lo que le pusiste en Studio (etiquetas, negocio, plazo, jugador, gastos\u2026)' : 'cartas reciben lo que les pusiste en Studio (etiquetas, negocio, plazo, jugador, gastos\u2026)') +
@@ -2098,7 +2100,7 @@ function migGo(){
     if (P.lots.n) S.lots = P.lots.out; if (P.psa.n) S.psa = P.psa.out; if (P.aps.n) S.aps = P.aps.out; if (P.brs.n) S.brs = P.brs.out;
     S.cajas = P.cajas.out; S.mbr = P.mbr.out; S.cfg = P.cfg; S.mig = now;
     var n = list.length; MIG = null; try { oldApp().auth().signOut(); } catch(e){}
-    modal('<h2>Hecho</h2><p>Ya est\u00e1 todo junto: ' + pl(n, 'carta actualizada', 'cartas actualizadas') + ' en CromoVault. A partir de ahora entra en Studio con laurarosa1998@gmail.com y lo que cambies en una app saldr\u00e1 en la otra.</p><div class="foot"><button class="btn ink" data-a="mclose">Vale</button></div>');
+    modal('<h2>Hecho</h2><p>Ya est\u00e1 todo junto: ' + pl(n, 'carta actualizada', 'cartas actualizadas') + ' en CromoVault. Lo que cambies en Studio o en CromoVault saldr\u00e1 en las dos.</p><div class="foot"><button class="btn ink" data-a="mclose">Vale</button></div>');
     render();
   }).catch(function(e){
     modal('<h2>Se ha cortado</h2><p>No se ha terminado de unir: ' + esc((e && e.message) || String(e)) + '. Puedes repetirlo cuando quieras: no se duplica nada.</p><div class="foot"><button class="btn" data-a="mclose">Cerrar</button><button class="btn ink" data-a="migstart">Repetir</button></div>');
@@ -2341,7 +2343,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '6.0';
+var APP_VERSION = '6.1';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
