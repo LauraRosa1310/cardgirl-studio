@@ -554,6 +554,7 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 .anli{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;width:100%;text-align:left;border:none;border-bottom:1px solid var(--rule2);background:none;padding:10px 0;font:inherit;color:inherit;cursor:pointer}
 .anli span{font-size:12.5px;color:var(--sub);text-align:right}.anli i{font-style:normal;color:var(--blue);font-size:18px}
 .anli:hover b{color:var(--blue)}
+.cvt thead th .thb{font-size:11.5px;color:var(--sub);font-weight:600;background:none;border:none;cursor:pointer;padding:0}.cvt thead th .thb.on{color:var(--blue);font-weight:700}.cvt thead th .thb:hover{color:var(--ink)}
 .cvt.estt thead th .thb{font-size:11.5px;color:var(--sub);font-weight:600}.cvt.estt thead th .thb.on{color:var(--blue);font-weight:700}
 /* ---- v5.0: botones de fila, vender y formulario como CromoVault ---- */
 .cvf3{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -874,8 +875,12 @@ function filtered(){
     if (q && (title(c) + ' ' + (c.player || '') + ' ' + (c.series || '') + ' ' + (c.team || '') + ' ' + (c.league || '') + ' ' + (c.brand || '') + ' ' + tagsOf(c).join(' ') + ' ' + ((lotOf(c) || {}).name || '') + ' ' + (c.condition || '')).toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
-  var sf = S.sortF || 'recent';
-  l.sort(function(a, b){ if (sf === 'cost') return cost(b) - cost(a); if (sf === 'cheap') return cost(a) - cost(b); if (sf === 'gain') { var ga = isSold(a) ? realized(a) : (hasVal(a) ? potential(a) : -1e9), gb = isSold(b) ? realized(b) : (hasVal(b) ? potential(b) : -1e9); return gb - ga; } if (sf === 'name') return title(a).localeCompare(title(b)); if (sf === 'date') return (+pd(b.buyDate) || 0) - (+pd(a.buyDate) || 0) || stamp(b) - stamp(a); return stamp(b) - stamp(a); });
+  var sf = S.sortF || 'recent', dr = S.sortDir || -1;
+  var RO = { holding: 0, listed: 1, grading: 2, sold: 3 };
+  function roiOf(c){ var co = cost(c); if (!co) return null; if (isSold(c)) return realized(c) / co * 100; if (num(c.targetPrice)) return (num(c.targetPrice) * qty(c) - co) / co * 100; return null; }
+  function hv(c){ if (sf === 'name') return title(c).toLowerCase(); if (sf === 'rarity') { var r = RARS.indexOf(c.rarity); return r < 0 ? null : r; } if (sf === 'cost' || sf === 'cheap') return cost(c); if (sf === 'roi') return roiOf(c); if (sf === 'status') return c.mode === 'collection' ? 4 : (RO[c.status] != null ? RO[c.status] : 0); if (sf === 'gain') return isSold(c) ? realized(c) : (hasVal(c) ? potential(c) : null); if (sf === 'date') return +pd(c.buyDate) || null; return stamp(c); }
+  var d2 = sf === 'cheap' ? 1 : dr;
+  l.sort(function(a, b){ var va = hv(a), vb = hv(b); if (va == null && vb == null) return stamp(b) - stamp(a); if (va == null) return 1; if (vb == null) return -1; var r = typeof va === 'string' ? va.localeCompare(vb, 'es') : va - vb; return (r * d2) || stamp(b) - stamp(a); });
   return l;
 }
 function nChk(){ return Object.keys(S.chk).filter(function(k){ return S.chk[k]; }).length; }
@@ -959,7 +964,7 @@ function cardList(){
     '<label class="sr" for="lotf">Lote</label><select id="lotf" class="inp" data-c="lotf"><option value="">Lote\u2026</option>' + S.lots.slice().sort(function(a, b){ return String(b.buyDate || '').localeCompare(String(a.buyDate || '')); }).map(function(x){ return '<option value="' + esc(x.id) + '"' + sel2(x.id, S.lotF) + '>' + esc(x.name) + '</option>'; }).join('') + '</select>' +
     '<label class="sr" for="yf">A\u00f1o</label><select id="yf" class="inp sm" data-c="yf"><option value="">A\u00f1o</option>' + Object.keys(yrs).sort().reverse().map(function(y){ return '<option' + sel2(y, S.yF) + '>' + y + '</option>'; }).join('') + '</select>' +
     '<label class="sr" for="mf">Mes</label><select id="mf" class="inp sm" data-c="mf"><option value="">Mes</option>' + MN.map(function(m, i){ var v = ('0' + (i + 1)).slice(-2); return '<option value="' + v + '"' + sel2(v, S.mF) + '>' + m + '</option>'; }).join('') + '</select>' +
-    '<label class="sr" for="sortf">Ordenar</label><select id="sortf" class="inp" data-c="sortf">' + [['recent', '\u00daltimas subidas'], ['date', 'Fecha de compra'], ['cost', 'M\u00e1s caras'], ['cheap', 'M\u00e1s baratas'], ['gain', 'M\u00e1s ganancia'], ['name', 'Nombre A-Z']].map(function(o){ return '<option value="' + o[0] + '"' + sel2(o[0], S.sortF || 'recent') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+    ((S.sortF || 'recent') !== 'recent' ? '<button class="cvchip on" data-a="invsortr">\u21BA \u00daltimas subidas</button>' : '') + '<label class="sr" for="sortf">Ordenar</label><select id="sortf" class="inp" data-c="sortf">' + [['recent', '\u00daltimas subidas'], ['date', 'Fecha de compra'], ['cost', 'Coste'], ['cheap', 'M\u00e1s baratas'], ['roi', 'ROI'], ['gain', 'M\u00e1s ganancia'], ['status', 'Estado'], ['rarity', 'Rareza'], ['name', 'Nombre']].map(function(o){ return '<option value="' + o[0] + '"' + sel2(o[0], S.sortF || 'recent') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
     '<div class="cvf3"><button class="cvchip' + (sel ? ' on' : '') + '" data-a="selmode">\u2611\uFE0F ' + (sel ? 'Dejar de seleccionar' : 'Seleccionar') + '</button><span class="vtog"><button class="' + (S.gridV ? '' : 'on') + '" data-a="gridv" data-v="" aria-label="Ver en lista">\u2630</button><button class="' + (S.gridV ? 'on' : '') + '" data-a="gridv" data-v="1" aria-label="Ver en cuadr\u00edcula">\u229E</button></span></div></div>';
   if (!l.length) return h + '<p class="empty">Ninguna carta coincide con estos filtros.</p>';
   var tc = 0, tg = 0, ng = 0; l.forEach(function(c){ tc += cost(c); if (isSold(c)) { tg += realized(c); ng++; } });
@@ -967,7 +972,7 @@ function cardList(){
     h += '<div class="cvgrid">' + l.slice(0, S.limit).map(function(c){ var p = photo(c), g = isSold(c) ? realized(c) : null, on = !!S.chk[c.id];
       return '<div class="cvcard' + (on ? ' chk' : '') + '">' + (sel ? '<input type="checkbox" class="gchk" data-c="chk" data-id="' + esc(c.id) + '" aria-label="Seleccionar ' + esc(title(c)) + '"' + (on ? ' checked' : '') + '>' : '') + '<button class="cvimg" data-a="open" data-id="' + esc(c.id) + '">' + (p ? '<img src="' + esc(p) + '" alt="" loading="lazy">' : '<span>Sin foto</span>') + '</button><div class="cvcb"><b>' + esc(title(c)) + '</b><div class="cvcr"><span class="num">' + eu(cost(c)) + '</span>' + (g != null ? '<b class="' + cls(g) + '">' + sg(g) + '</b>' : '') + '</div><div class="cvcr">' + stBadge(c) + (!isSold(c) ? '<button class="cvbtn grn" data-a="sell" data-id="' + esc(c.id) + '">Vender</button>' : '') + '</div></div></div>'; }).join('') + '</div>';
   } else {
-    h += '<div class="cvtable"><table class="t cvt"><caption class="sr">Cartas</caption><thead><tr>' + (sel ? '<th class="l cb"><input type="checkbox" data-c="chkall" aria-label="Seleccionar todas las cartas de la lista"' + (allOn ? ' checked' : '') + '></th>' : '') + '<th class="l">Carta</th><th class="hidem">Rareza</th><th>Coste</th><th>ROI</th><th class="c hidem">Estado</th><th class="hidem"><span class="sr">Acciones</span></th></tr></thead><tbody>';
+    h += '<div class="cvtable"><table class="t cvt"><caption class="sr">Cartas</caption><thead><tr>' + (sel ? '<th class="l cb"><input type="checkbox" data-c="chkall" aria-label="Seleccionar todas las cartas de la lista"' + (allOn ? ' checked' : '') + '></th>' : '') + ihd('name', 'Carta', 'l') + ihd('rarity', 'Rareza', 'hidem') + ihd('cost', 'Coste') + ihd('roi', 'ROI') + ihd('status', 'Estado', 'c hidem') + '<th class="hidem"><span class="sr">Acciones</span></th></tr></thead><tbody>';
     l.slice(0, S.limit).forEach(function(c){
       var on = !!S.chk[c.id], co = cost(c), sold = isSold(c), g = sold ? realized(c) : null, ap = sold ? apy(c) : null, tt = !sold && num(c.targetPrice) ? num(c.targetPrice) * qty(c) - co : null, n = NEGM[negOf(c)];
       h += '<tr class="cvr' + (on ? ' chk' : S.openRow === c.id ? ' sel' : '') + '" data-a="open" data-id="' + esc(c.id) + '">' + (sel ? '<td class="l cb"><input type="checkbox" data-c="chk" data-id="' + esc(c.id) + '" aria-label="Seleccionar ' + esc(title(c)) + '"' + (on ? ' checked' : '') + '></td>' : '') +
@@ -982,6 +987,7 @@ function cardList(){
   if (l.length > S.limit) h += '<button class="btn more" data-a="more">Ver ' + Math.min(80, l.length - S.limit) + ' m\u00e1s (quedan ' + (l.length - S.limit) + ')</button>';
   return h;
 }
+function ihd(k, t, c){ var on = (S.sortF || 'recent') === k, dr = S.sortDir || -1; return '<th class="' + (c || '') + '"><button class="thb' + (on ? ' on' : '') + '" data-a="invsort" data-v="' + k + '" title="Ordenar por ' + t.toLowerCase() + '">' + t + (on ? (dr < 0 ? ' \u2193' : ' \u2191') : '') + '</button></th>'; }
 function sel2(a, b){ return String(a) === String(b || '') ? ' selected' : ''; }
 
 /* --- Vender (como CromoVault) --- */
@@ -2042,6 +2048,8 @@ function act(a, d){
     case 'gridv': S.gridV = !!d.v; try { localStorage.setItem('cgs2_grid', S.gridV ? '1' : ''); } catch(e){} render(); break;
     case 'favf': S.favF = !S.favF; S.limit = 80; render(); break;
     case 'psaf': S.psaF = !S.psaF; S.limit = 80; render(); break;
+    case 'invsortr': S.sortF = 'recent'; S.sortDir = -1; render(); break;
+    case 'invsort': if ((S.sortF || 'recent') === d.v) { var first = d.v === 'name' || d.v === 'status' ? 1 : -1; if (S.sortDir === first) S.sortDir = -first; else { S.sortF = 'recent'; S.sortDir = -1; } } else { S.sortF = d.v; S.sortDir = d.v === 'name' || d.v === 'status' ? 1 : -1; } render(); break;
     case 'selmode': if (S.selMode || nChk()) { S.selMode = false; S.chk = {}; } else S.selMode = true; render(); break;
     case 'bulkpsa': bulkPsaForm(); break;
     case 'savebulkpsa': saveBulkPsa(); break;
@@ -2130,7 +2138,7 @@ document.addEventListener('change', function(e){
   if (k === 'yf') { S.yF = t.value; S.limit = 80; render(); return; }
   if (k === 'mf') { S.mF = t.value; S.limit = 80; render(); return; }
   if (k === 'lotf') { S.lotF = t.value; S.limit = 80; render(); return; }
-  if (k === 'sortf') { S.sortF = t.value; render(); return; }
+  if (k === 'sortf') { S.sortF = t.value; S.sortDir = t.value === 'name' || t.value === 'status' ? 1 : -1; render(); return; }
   if (k === 'anayear') { S.anaYear = t.value; render(); return; }
   if (k === 'dper') { S.dPer = t.value; render(); return; }
   if (k === 'dlot') { S.dLot = t.value; render(); return; }
@@ -2151,7 +2159,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '5.4';
+var APP_VERSION = '5.5';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
