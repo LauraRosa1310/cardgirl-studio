@@ -697,7 +697,7 @@ function estadoTxt(c){ return isSold(c) ? 'Vendida' : c.status === 'listed' ? 'E
 function inv(){ return S.cards.filter(function(c){ return c.mode !== 'collection'; }); }
 function coll(){ return S.cards.filter(function(c){ return c.mode === 'collection'; }); }
 function byPlazo(list){ return S.plazo === 'todo' ? list : list.filter(function(c){ return S.plazo === '__none' ? !c.plazo : c.plazo === S.plazo; }); }
-function stamp(c){ return num(c.createdAt) || num(c.updatedAt) || (pd(c.buyDate) ? +pd(c.buyDate) : 0); }
+function stamp(c){ var id = String(c.id || ''), t = parseInt(id.slice(0, 8), 36); if (t > 1400000000000 && t < Date.now() + 864e5) return t; if (num(c.createdAt)) return num(c.createdAt); return (pd(c.buyDate) ? +pd(c.buyDate) : 0) || num(c._ts) || num(c.updatedAt) || 0; }
 function agg(list){
   var r = { n: 0, k: 0, inv: 0, rec: 0, hold: 0, val: 0, real: 0, pot: 0, costSold: 0, d: [], sold: 0, left: 0, nVal: 0 };
   list.forEach(function(c){ r.k++; r.n += qty(c); r.inv += cost(c);
@@ -716,13 +716,13 @@ function did(id){ return String(id).replace(/\//g, '_'); }
 function fail(e){ console.error(e); toast('No se ha podido guardar. Revisa tu conexi\u00f3n e int\u00e9ntalo otra vez.'); }
 function putLocal(c){ var i = S.cards.findIndex(function(x){ return x.id === c.id; }); if (i < 0) S.cards.unshift(c); else S.cards[i] = c; }
 function saveCard(c, noRender){
-  c.updatedAt = Date.now(); if (!c.createdAt) c.createdAt = c.updatedAt;
+  var isNewC = !S.cards.some(function(x){ return x.id === c.id; }); c.updatedAt = Date.now(); if (isNewC && !c.createdAt) c.createdAt = c.updatedAt;
   putLocal(c); if (!noRender) render();
   if (!db) return Promise.resolve();
   return col().doc(did(c.id)).set(clean(c)).catch(fail);
 }
 function saveMany(list){
-  var now = Date.now(); list.forEach(function(c){ c.updatedAt = now; if (!c.createdAt) c.createdAt = now; putLocal(c); }); render();
+  var now = Date.now(); list.forEach(function(c){ var isNewC = !S.cards.some(function(x){ return x.id === c.id; }); c.updatedAt = now; if (isNewC && !c.createdAt) c.createdAt = now; putLocal(c); }); render();
   if (!db) return Promise.resolve();
   var p = Promise.resolve();
   for (var i = 0; i < list.length; i += 400) { (function(ch){ p = p.then(function(){ var b = db.batch(); ch.forEach(function(c){ b.set(col().doc(did(c.id)), clean(c)); }); return b.commit(); }); })(list.slice(i, i + 400)); }
@@ -849,7 +849,7 @@ function filtered(){
     return true;
   });
   var sf = S.sortF || 'recent';
-  l.sort(function(a, b){ if (sf === 'cost') return cost(b) - cost(a); if (sf === 'cheap') return cost(a) - cost(b); if (sf === 'gain') { var ga = isSold(a) ? realized(a) : (hasVal(a) ? potential(a) : -1e9), gb = isSold(b) ? realized(b) : (hasVal(b) ? potential(b) : -1e9); return gb - ga; } if (sf === 'name') return title(a).localeCompare(title(b)); return isSold(a) && isSold(b) ? (+pd(b.sellDate) || 0) - (+pd(a.sellDate) || 0) : stamp(b) - stamp(a); });
+  l.sort(function(a, b){ if (sf === 'cost') return cost(b) - cost(a); if (sf === 'cheap') return cost(a) - cost(b); if (sf === 'gain') { var ga = isSold(a) ? realized(a) : (hasVal(a) ? potential(a) : -1e9), gb = isSold(b) ? realized(b) : (hasVal(b) ? potential(b) : -1e9); return gb - ga; } if (sf === 'name') return title(a).localeCompare(title(b)); if (sf === 'date') return (+pd(b.buyDate) || 0) - (+pd(a.buyDate) || 0) || stamp(b) - stamp(a); return stamp(b) - stamp(a); });
   return l;
 }
 function nChk(){ return Object.keys(S.chk).filter(function(k){ return S.chk[k]; }).length; }
@@ -932,7 +932,7 @@ function cardList(){
     '<label class="sr" for="lotf">Lote</label><select id="lotf" class="inp" data-c="lotf"><option value="">Lote\u2026</option>' + S.lots.slice().sort(function(a, b){ return String(b.buyDate || '').localeCompare(String(a.buyDate || '')); }).map(function(x){ return '<option value="' + esc(x.id) + '"' + sel2(x.id, S.lotF) + '>' + esc(x.name) + '</option>'; }).join('') + '</select>' +
     '<label class="sr" for="yf">A\u00f1o</label><select id="yf" class="inp sm" data-c="yf"><option value="">A\u00f1o</option>' + Object.keys(yrs).sort().reverse().map(function(y){ return '<option' + sel2(y, S.yF) + '>' + y + '</option>'; }).join('') + '</select>' +
     '<label class="sr" for="mf">Mes</label><select id="mf" class="inp sm" data-c="mf"><option value="">Mes</option>' + MN.map(function(m, i){ var v = ('0' + (i + 1)).slice(-2); return '<option value="' + v + '"' + sel2(v, S.mF) + '>' + m + '</option>'; }).join('') + '</select>' +
-    '<label class="sr" for="sortf">Ordenar</label><select id="sortf" class="inp" data-c="sortf">' + [['recent', '\u00daltimas subidas'], ['cost', 'M\u00e1s caras'], ['cheap', 'M\u00e1s baratas'], ['gain', 'M\u00e1s ganancia'], ['name', 'Nombre A-Z']].map(function(o){ return '<option value="' + o[0] + '"' + sel2(o[0], S.sortF || 'recent') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+    '<label class="sr" for="sortf">Ordenar</label><select id="sortf" class="inp" data-c="sortf">' + [['recent', '\u00daltimas subidas'], ['date', 'Fecha de compra'], ['cost', 'M\u00e1s caras'], ['cheap', 'M\u00e1s baratas'], ['gain', 'M\u00e1s ganancia'], ['name', 'Nombre A-Z']].map(function(o){ return '<option value="' + o[0] + '"' + sel2(o[0], S.sortF || 'recent') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
     '<div class="cvf3"><button class="cvchip' + (sel ? ' on' : '') + '" data-a="selmode">\u2611\uFE0F ' + (sel ? 'Dejar de seleccionar' : 'Seleccionar') + '</button><span class="vtog"><button class="' + (S.gridV ? '' : 'on') + '" data-a="gridv" data-v="" aria-label="Ver en lista">\u2630</button><button class="' + (S.gridV ? 'on' : '') + '" data-a="gridv" data-v="1" aria-label="Ver en cuadr\u00edcula">\u229E</button></span></div></div>';
   if (!l.length) return h + '<p class="empty">Ninguna carta coincide con estos filtros.</p>';
   var tc = 0, tg = 0, ng = 0; l.forEach(function(c){ tc += cost(c); if (isSold(c)) { tg += realized(c); ng++; } });
@@ -1644,11 +1644,11 @@ function estView(){
   h += '<div class="sub" style="font-size:12px;margin-bottom:6px">Solo cartas que tengan' + (S.estF.length ? '' : ' (elige una o varias para combinarlas)') + ':</div><div class="tgs">' + allTags().map(function(t, i){ return '<button type="button" class="tg' + (S.estF.indexOf(t) >= 0 ? ' on' : '') + '" data-a="estf" data-v="' + esc(t) + '" style="--tc:' + tagColor(t) + '">' + esc(t) + '</button>'; }).join('') + (S.estF.length ? '<button class="linkbtn" data-a="estfclear">Quitar filtro</button>' : '') + '</div>';
   if (S.estF.length) { var bs = gstats(base); h += '<p style="margin:10px 0 0"><b>' + esc(S.estF.join(' + ')) + '</b>: ' + pl(bs.k, 'carta', 'cartas') + ', ' + bs.sold + ' vendidas (' + Math.round(bs.pct) + ' %), ganancia <b class="' + cls(bs.real) + '">' + sg(bs.real) + '</b>' + (bs.roi != null ? ', rentabilidad ' + pct(bs.roi) : '') + '.</p>'; }
   h += '</section>';
-  if (!rows.length) return h + '<p class="empty">No hay cartas con esas etiquetas.</p>';
   var mx = Math.max.apply(null, rows.map(function(r){ return Math.abs(r.s.roi || 0); }).concat([1]));
   function th(k, t, c){ return '<th class="' + (c || '') + '"><button class="thb' + (srt === k ? ' on' : '') + '" data-a="estsort" data-v="' + k + '">' + t + (srt === k ? ' \u2193' : '') + '</button></th>'; }
   var dimName = (EST_DIM.find(function(x){ return x[0] === S.estDim; }) || ['', ''])[1];
   h += '<div class="tools" style="justify-content:space-between"><label class="sr" for="eq">Buscar</label><input id="eq" class="inp" type="search" placeholder="Buscar ' + esc((dimName === 'Etiquetas' ? 'etiqueta' : dimName).toLowerCase()) + '" value="' + esc(S.estQ) + '" style="max-width:280px"><button class="btn" data-a="fill">Rellenar jugadores y etiquetas</button></div>';
+  if (!rows.length) return h + '<div class="empty"><p>' + (S.estQ ? 'Ning\u00fan resultado para \u201c' + esc(S.estQ) + '\u201d.' : 'No hay cartas con esas etiquetas.') + '</p>' + (S.estQ ? '<button class="btn" data-a="estqclear">Borrar la b\u00fasqueda</button>' : '') + '</div>';
   h += '<div class="tbox box"><table class="t estt"><caption class="sr">Estudio por ' + esc(dimName) + '</caption><thead><tr><th class="l">' + esc(dimName === 'Etiquetas' ? 'Etiqueta' : dimName) + '</th>' + th('k', 'Cartas') + '<th class="hidem">Quedan</th>' + th('pct', 'Vendidas') + th('inv', 'Invertido', 'hidem') + '<th class="hidem">Cobrado</th>' + th('real', 'Ganancia') + th('roi', 'Rentabilidad') + '<th class="hidem">D\u00edas</th>' + th('psa', 'A PSA', 'hidem') + '<th class="hidem">Nota</th></tr></thead><tbody>';
   rows.slice(0, S.estLimit).forEach(function(r){ var s = r.s, open = S.estSel === r.k, col = S.estDim === 'tag' ? tagColor(r.k) : '#A50044';
     h += '<tr class="clk' + (open ? ' sel' : '') + '" data-a="estsel" data-v="' + esc(r.k) + '"><td class="l"><span style="display:flex;align-items:center;gap:8px;font-weight:600"><span class="key" style="background:' + (r.k.charAt(0) === '(' ? '#C9C5BF' : col) + '"></span>' + esc(r.k) + '</span></td><td class="num">' + s.k + '</td><td class="num hidem">' + s.left + '</td><td class="num">' + s.sold + ' <span class="sub">' + Math.round(s.pct) + ' %</span></td><td class="num hidem">' + eu(s.inv) + '</td><td class="num hidem">' + eu(s.rec) + '</td><td class="num ' + cls(s.real) + '" style="font-weight:700">' + (s.sold ? sg(s.real) : '\u2014') + '</td><td class="num">' + (s.roi == null ? '<span class="mut">\u2014</span>' : '<span class="ibar"><i style="width:' + Math.max(3, Math.abs(s.roi) / mx * 100) + '%;background:' + (s.roi < 0 ? 'var(--neg)' : '#2E9A5E') + '"></i></span><b class="' + cls(s.roi) + '">' + pct(s.roi) + '</b>') + '</td><td class="num hidem">' + (s.dd == null ? '\u2014' : s.dd + ' d') + '</td><td class="num hidem">' + (s.psa || '\u2014') + '</td><td class="num hidem">' + (s.ng == null ? '\u2014' : (Math.round(s.ng * 10) / 10)) + '</td></tr>';
@@ -1937,7 +1937,8 @@ function act(a, d){
     case 'tgl': tgToggle(d.k); break;
     case 'tgadd': tgAdd(); break;
     case 'tgsug': tgSug(d.v); break;
-    case 'estdim': S.estDim = d.v; S.estSel = null; S.estLimit = 40; render(); break;
+    case 'estdim': S.estDim = d.v; S.estSel = null; S.estLimit = 40; S.estQ = ''; render(); break;
+    case 'estqclear': S.estQ = ''; render(); var q2 = document.getElementById('eq'); if (q2) q2.focus(); break;
     case 'estf': (function(){ var i = S.estF.indexOf(d.v); if (i >= 0) S.estF.splice(i, 1); else S.estF.push(d.v); S.estSel = null; render(); })(); break;
     case 'estfclear': S.estF = []; S.estSel = null; render(); break;
     case 'estsort': S.estSort = d.v; render(); break;
@@ -2019,7 +2020,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '5.0';
+var APP_VERSION = '5.1';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
