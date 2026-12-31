@@ -990,7 +990,8 @@ function invView(){
   var h = (S.backEst ? '<button class="backb" data-a="backest">\u2190 Volver al Estudio</button>' : '') + '<div class="h1row cvh"><h1>Inventario</h1><button class="btn ink" data-a="new">+ Nueva carta</button></div>';
   if (!S.cards.length) return h + '<div class="card"><p style="margin:0 0 10px">' + noCardsMsg() + '</p><div class="tools"><button class="btn ink" data-a="signout">Cerrar sesi\u00f3n</button><button class="btn" data-a="new">A\u00f1adir carta</button></div></div>';
   var pzBase = S.neg ? allInv.filter(function(c){ return negOf(c) === S.neg; }) : allInv;
-  var cnt = function(l){ return l.length; };
+  /* los contadores de arriba cuentan solo lo que no has vendido: a una carta vendida ya no hay que asignarle nada */
+  var cnt = function(l){ return l.filter(function(c){ return !isSold(c); }).length; };
   h += '<div class="cvpills" role="group" aria-label="Negocio"><button data-a="nbneg" data-v="" class="' + (!S.neg ? 'on' : '') + '">Todo (' + cnt(allInv) + ')</button>' + NEG.map(function(n){ var k = cnt(allInv.filter(function(c){ return negOf(c) === n.id; })); if (!k && S.neg !== n.id) return ''; return '<button data-a="nbneg" data-v="' + n.id + '" class="' + (S.neg === n.id ? 'on' : '') + '"><i style="background:' + n.c + '"></i>' + esc(n.n) + ' (' + k + ')</button>'; }).join('') + '</div>';
   var nAsg = allInv.filter(function(c){ return !isSold(c) && negOf(c) === 'none'; }).length;
   if (nAsg) h += '<div class="asgbar"><span>' + pl(nAsg, 'carta sin asignar', 'cartas sin asignar') + '</span><button class="btn ink sm" data-a="asgopen">Asignar a toques</button></div>';
@@ -2383,7 +2384,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '6.2';
+var APP_VERSION = '6.3';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
