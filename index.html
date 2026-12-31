@@ -809,12 +809,19 @@ function applyMain(m){
   var st = m.cgStudio || {}; S.cajas = arrOf(st.cajas); S.mbr = arrOf(st.misBreaks); S.cfg = st.cfg || {}; S.mig = st.migratedAt || 0;
   return before !== JSON.stringify([S.lots, S.aps, S.brs, S.rbs, S.psa, S.cajas, S.mbr, S.cfg]);
 }
+function fixSoldDirecta(){
+  if (S.cfg && S.cfg.soldDirectaAt) return;
+  var l = inv().filter(function(c){ return isSold(c) && negOf(c) === 'none'; });
+  S.cfg = Object.assign({}, S.cfg || {}, { soldDirectaAt: Date.now() });
+  var p = l.length ? saveMany(l.map(function(c){ return Object.assign({}, c, { negocio: 'directa' }); })) : Promise.resolve();
+  p.then(function(){ return saveSt({ cfg: S.cfg }); }).then(function(){ if (l.length) toast(pl(l.length, 'carta vendida pasada', 'cartas vendidas pasadas') + ' a Venta directa'); });
+}
 function load(){
   S.ready = false; S.loadErr = ''; render();
   UNS.forEach(function(f){ try { f(); } catch(e){} }); UNS = [];
   var got = { c: 0, m: 0 };
   function err(e){ S.loadErr = (e && /permission/i.test(e.code || e.message || '')) ? 'Esta cuenta (' + ((S.user && S.user.email) || '') + ') todav\u00eda no tiene permiso para usar las cartas de CromoVault. Es normal la primera vez: av\u00edsale a Claude para que lo active.' : ((e && e.message) || String(e)); render(); }
-  function done(){ if (got.c && got.m && !S.ready) { psaSyncSold(); S.ready = true; render(); } }
+  function done(){ if (got.c && got.m && !S.ready) { psaSyncSold(); S.ready = true; render(); fixSoldDirecta(); } }
   UNS.push(col().onSnapshot(function(snap){
     if (!got.c) { var arr = []; snap.forEach(function(d){ var x = d.data(); if (x && x.id && !x._deleted) arr.push(x); }); S.cards = arr; got.c = 1; done(); return; }
     var ch = false;
@@ -1233,6 +1240,8 @@ function saveBulk(){
 
 /* ========= Lotes ========= */
 function lotCards(id){ return S.cards.filter(function(c){ return c.lotId === id; }); }
+var LOT_ST = [['left', 'Quedan'], ['sold', 'Vendidas'], ['col', 'En colecci\u00f3n'], ['all', 'Todas']];
+function lotStOk(c, st){ st = st || S.lotSt || 'left'; if (st === 'all') return true; if (st === 'col') return c.mode === 'collection'; if (st === 'sold') return isSold(c) && c.mode !== 'collection'; return !isSold(c) && c.mode !== 'collection'; }
 function lotExtra(l){ return num(l.shipping) + num(l.customs); }
 function lotTot(l, a){ return a.inv + lotExtra(l); }
 function lotList(){
@@ -1256,6 +1265,7 @@ function lotDetail(){
     '<div class="bf hero lotot"><div class="sub">Te ha costado en total</div><div class="v num">' + eu(tt) + '</div><small>cartas + env\u00edo + aduanas</small></div></div>';
   h += '<div class="bfs">' + bigfig('Has recuperado', eu(a.rec), Math.round(tt ? a.rec / tt * 100 : 0) + ' % de lo que te cost\u00f3', 'c-grn') + bigfig('Te falta por recuperar', eu(Math.max(0, tt - a.rec)), tt - a.rec <= 0 ? 'ya has recuperado el lote' : '', 'c-pur') + bigfig('En cartera', eu(a.hold), pl(a.left, 'carta sin vender', 'cartas sin vender'), 'c-teal') + bigfig('Ganancia de lo vendido', a.sold ? sg(a.real) : '\u2014', pl(a.sold, 'vendida', 'vendidas'), a.real < 0 ? 'c-red' : 'c-grn') + '</div>';
   h += '<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="dist" role="img" aria-label="Reparto del lote por negocio">' + parts.map(function(p){ return '<i style="display:block;width:' + (p.v / tot * 100) + '%;background:' + p.n.c + '"></i>'; }).join('') + '</div>';
+  h += '<div class="cvpills" role="group" aria-label="Qu\u00e9 cartas ver" style="margin-bottom:4px">' + LOT_ST.map(function(t){ var k = all.filter(function(c){ return lotStOk(c, t[0]); }).length; if (!k && t[0] === 'col') return ''; return '<button data-a="lotst" data-v="' + t[0] + '" class="' + ((S.lotSt || 'left') === t[0] ? 'on' : '') + '">' + t[1] + ' (' + k + ')</button>'; }).join('') + '</div>';
   h += '<div class="chips" role="group" aria-label="Filtrar por negocio"><button data-a="lotneg" data-v="" class="' + (!S.lotNeg ? 'on' : '') + '">Todas ' + all.length + '</button>' + parts.map(function(p){ return '<button data-a="lotneg" data-v="' + p.n.id + '" class="' + (S.lotNeg === p.n.id ? 'on' : '') + '">' + negKey(p.n.id) + esc(p.n.n) + ' ' + p.k + ' \u00b7 ' + eu(p.v) + '</button>'; }).join('') + '</div></div>';
   if (!all.length) return h + '<p class="empty">Este lote no tiene cartas todav\u00eda.</p>';
   h += '<div id="lotlist">' + lotRows() + '</div>';
@@ -1263,11 +1273,11 @@ function lotDetail(){
 }
 function lotRows(){
   var all = lotCards(S.lotSel), q = S.lotQ.trim().toLowerCase();
-  var l = all.filter(function(c){ return (!S.lotNeg || negOf(c) === S.lotNeg) && (!q || (title(c) + ' ' + (c.series || '') + ' ' + (c.team || '') + ' ' + (c.condition || '')).toLowerCase().indexOf(q) >= 0); });
+  var l = all.filter(function(c){ return lotStOk(c) && (!S.lotNeg || negOf(c) === S.lotNeg) && (!q || (title(c) + ' ' + (c.series || '') + ' ' + (c.team || '') + ' ' + (c.condition || '')).toLowerCase().indexOf(q) >= 0); });
   l.sort(function(x, y){ return (unitVal(y) || num(y.buyPrice)) - (unitVal(x) || num(x.buyPrice)); });
   var allOn = l.length && l.every(function(c){ return S.chk[c.id]; });
   var h = '<div class="tools" style="justify-content:space-between;margin-bottom:8px"><p class="sub" style="margin:0">Cambia negocio y plazo en la misma fila, o marca varias y usa <b style="color:var(--ink)">Cambiar\u2026</b> abajo.</p><label class="sr" for="lq">Buscar en el lote</label><input id="lq" class="inp" type="search" placeholder="Buscar en este lote" value="' + esc(S.lotQ) + '" style="width:220px"></div>';
-  if (!l.length) return h + '<p class="empty">Ninguna carta coincide.</p>';
+  if (!l.length) return h + '<p class="empty">' + ((S.lotSt || 'left') === 'left' && !q && !S.lotNeg ? 'No queda ninguna carta por vender en este lote.' : 'Ninguna carta coincide.') + '</p>';
   var negOpts = function(c){ return NEG.map(function(n){ return '<option value="' + n.id + '"' + sel(n.id, negOf(c)) + '>' + n.n + '</option>'; }).join(''); };
   var pzOpts = function(c){ return '<option value=""' + sel('', c.plazo || '') + '>Sin plazo</option>' + PLAZOS.map(function(p){ return '<option value="' + p[0] + '"' + sel(p[0], c.plazo) + '>' + p[1] + '</option>'; }).join(''); };
   h += '<div class="tbox box"><table class="t"><caption class="sr">Cartas del lote</caption><thead><tr><th class="l cb"><input type="checkbox" data-c="chkallLot" aria-label="Seleccionar todas las cartas del lote que se ven"' + (allOn ? ' checked' : '') + '></th><th class="l">Carta</th><th class="l">Para qu\u00e9</th><th class="l">Plazo</th><th>Coste</th><th class="hidem">Objetivo o venta</th><th>Ganancia</th></tr></thead><tbody>';
@@ -2233,7 +2243,7 @@ function act(a, d){
     case 'bulk': bulkForm(); break;
     case 'savebulk': saveBulk(); break;
     case 'chknone': S.chk = {}; render(); break;
-    case 'lot': S.view = 'lot'; S.lotSel = d.id || null; S.chk = {}; S.lotQ = ''; S.lotNeg = ''; render(); window.scrollTo(0, 0); break;
+    case 'lot': S.view = 'lot'; S.lotSel = d.id || null; S.chk = {}; S.lotQ = ''; S.lotNeg = ''; S.lotSt = 'left'; render(); window.scrollTo(0, 0); break;
     case 'golot': S.view = 'lot'; S.lotSel = d.id; S.chk = {}; render(); window.scrollTo(0, 0); break;
     case 'newlot': lotForm(); break;
     case 'savelot': saveLot(); break;
@@ -2325,6 +2335,7 @@ function act(a, d){
     case 'delrow': if (confirm('\u00bfBorrar esto? No se puede deshacer.')) { if (S.perTab === 'ap') { S.aps = S.aps.filter(function(x){ return x.id !== d.id; }); saveMain({ aperturas: S.aps }); } else { S.brs = S.brs.filter(function(x){ return x.id !== d.id; }); saveMain({ breakPart: S.brs }); } render(); } break;
     case 'menu': menu(); break;
     case 'lotneg': S.lotNeg = d.v; S.limit = 80; render(); break;
+    case 'lotst': S.lotSt = d.v; S.chk = {}; S.limit = 80; render(); break;
     case 'morelot': S.limit += 80; renderLot(); break;
     case 'psatab': S.psaTab = d.v; render(); break;
     case 'psanew': psaForm(null); break;
@@ -2370,7 +2381,7 @@ document.addEventListener('change', function(e){
   if (k === 'cat') { S.cat = t.value; S.limit = 80; renderList(); return; }
   if (k === 'chk') { if (t.checked) S.chk[t.dataset.id] = true; else delete S.chk[t.dataset.id]; var tr = t.closest('tr'); if (tr) tr.classList.toggle('chk', t.checked); var b = document.querySelector('.bulk'); if (b) b.remove(); var nb = bulkBar(); if (nb) app.insertAdjacentHTML('beforeend', nb); return; }
   if (k === 'rowneg' || k === 'rowpz') { var cc = byId(t.dataset.id); if (cc) { var up = Object.assign({}, cc); if (k === 'rowneg') { up.negocio = t.value === 'none' ? '' : t.value; if (t.value === 'geek') up.destino = 'subasta'; else if (up.destino === 'subasta') up.destino = 'directa'; } else up.plazo = t.value; saveCard(up, true); toast('Guardado'); } return; }
-  if (k === 'chkallLot') { var all = lotCards(S.lotSel), q2 = S.lotQ.trim().toLowerCase(); all.filter(function(c){ return (!S.lotNeg || negOf(c) === S.lotNeg) && (!q2 || (title(c) + ' ' + (c.series || '')).toLowerCase().indexOf(q2) >= 0); }).forEach(function(c){ if (t.checked) S.chk[c.id] = true; else delete S.chk[c.id]; }); renderLot(); return; }
+  if (k === 'chkallLot') { var all = lotCards(S.lotSel), q2 = S.lotQ.trim().toLowerCase(); all.filter(function(c){ return lotStOk(c) && (!S.lotNeg || negOf(c) === S.lotNeg) && (!q2 || (title(c) + ' ' + (c.series || '')).toLowerCase().indexOf(q2) >= 0); }).forEach(function(c){ if (t.checked) S.chk[c.id] = true; else delete S.chk[c.id]; }); renderLot(); return; }
   if (k === 'chkall') { var l = filtered(); l.forEach(function(c){ if (t.checked) S.chk[c.id] = true; else delete S.chk[c.id]; }); renderList(); if (t.checked) toast(pl(l.length, 'carta seleccionada', 'cartas seleccionadas')); return; }
 });
 document.addEventListener('input', function(e){
@@ -2383,7 +2394,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '6.4';
+var APP_VERSION = '6.5';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
