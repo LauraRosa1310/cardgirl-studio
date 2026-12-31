@@ -530,6 +530,12 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 @media (max-width:820px){ .cvstats{grid-template-columns:1fr 1fr} .cvq{width:100%} .cvf2{justify-content:flex-start} .cvf2 .inp{max-width:none;flex:1 1 40%} .cvpills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px} .cvpills button{flex:none} h1{font-size:24px!important} }
 
 [hidden]{display:none!important}
+.dtitle{font-size:26px!important;text-transform:none!important;letter-spacing:-.02em!important;margin:0}
+.backb{align-self:flex-start;border:none;background:none;color:var(--blue);font-weight:700;font-size:14px;padding:4px 0;cursor:pointer}
+.anli{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;width:100%;text-align:left;border:none;border-bottom:1px solid var(--rule2);background:none;padding:10px 0;font:inherit;color:inherit;cursor:pointer}
+.anli span{font-size:12.5px;color:var(--sub);text-align:right}.anli i{font-style:normal;color:var(--blue);font-size:18px}
+.anli:hover b{color:var(--blue)}
+.cvt.estt thead th .thb{font-size:11.5px;color:var(--sub);font-weight:600}.cvt.estt thead th .thb.on{color:var(--blue);font-weight:700}
 /* ---- v5.0: botones de fila, vender y formulario como CromoVault ---- */
 .cvf3{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .vtog{display:inline-flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden}
@@ -648,7 +654,7 @@ var CANALES = ['Geek', 'Vinted', 'Wallapop', 'WhatsApp', 'Instagram', 'Card show
 var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 var S = { authChecked: false, user: null, authErr: '', ready: false, loadErr: '',
-  cards: [], lots: [], aps: [], brs: [], cajas: [], mbr: [], estQ: '', selMode: false, sortF: 'recent', lotF: '', favF: false, psaF: false, locF: '', yF: '', mF: '', gridV: (function(){ try { return !!localStorage.getItem('cgs2_grid'); } catch(e){ return false; } })(), cajTab: 'guardar', brkTab: 'mis', cybTab: 'guardar', estDim: 'tag', estF: [], estSel: null, estSort: 'k', estLimit: 40, estCol: false, dPer: 'todo', dLot: '', notag: false, fold: (function(){ try { return JSON.parse(localStorage.getItem('cgs2_fold') || '{}'); } catch(e){ return {}; } })(), rbs: [], psa: [], psaTab: 'proc', psaQ: '', lotQ: '', lotNeg: '',
+  cards: [], lots: [], aps: [], brs: [], cajas: [], mbr: [], estQ: '', selMode: false, sortF: 'recent', lotF: '', favF: false, psaF: false, locF: '', yF: '', mF: '', gridV: (function(){ try { return !!localStorage.getItem('cgs2_grid'); } catch(e){ return false; } })(), cajTab: 'guardar', brkTab: 'mis', cybTab: 'guardar', estDim: 'tag', estF: [], estSel: null, estSort: 'k', estDir: -1, estLimit: 10, estMode: 'tabla', estSelTab: 'left', backEst: false, estCol: false, dPer: 'todo', dLot: '', notag: false, fold: (function(){ try { return JSON.parse(localStorage.getItem('cgs2_fold') || '{}'); } catch(e){ return {}; } })(), rbs: [], psa: [], psaTab: 'proc', psaQ: '', lotQ: '', lotNeg: '',
   view: 'dash', invTab: 'cartas', sel: null, drawer: false, cfg: {}, plazo: 'todo', neg: '', estado: 'cartera', cat: '', q: '', limit: 80,
   chk: {}, lotSel: null, perTab: 'ap', openRow: null,
   colTab: 'psa', colCat: '', colQ: '', colView: 'gal', anaYear: 'todo' };
@@ -890,7 +896,7 @@ var CONDS = ['Raw', 'PSA 1', 'PSA 2', 'PSA 3', 'PSA 4', 'PSA 5', 'PSA 6', 'PSA 7
 var SELL_P = ['Vinted', 'Wallapop', 'Geek', 'eBay', 'Mi web', 'Instagram', 'Directo', 'Card show', 'Otro'];
 function invView(){
   var allInv = inv(), base = byPlazo(allInv);
-  var h = '<div class="h1row cvh"><h1>Inventario</h1><button class="btn ink" data-a="new">+ Nueva carta</button></div>';
+  var h = (S.backEst ? '<button class="backb" data-a="backest">\u2190 Volver al Estudio</button>' : '') + '<div class="h1row cvh"><h1>Inventario</h1><button class="btn ink" data-a="new">+ Nueva carta</button></div>';
   if (!S.cards.length) return h + '<div class="empty"><p>Todav\u00eda no hay cartas aqu\u00ed. Puedes traer todas las de CromoVault con su copia de seguridad, o a\u00f1adir la primera.</p><div class="tools"><button class="btn ink" data-a="import">Importar copia de CromoVault</button><button class="btn" data-a="new">A\u00f1adir carta</button></div></div>';
   var pzBase = S.neg ? allInv.filter(function(c){ return negOf(c) === S.neg; }) : allInv;
   var cnt = function(l){ return l.length; };
@@ -1628,34 +1634,69 @@ function estGroups(base){
   return Object.keys(g).map(function(k){ return { k: k, l: g[k], s: gstats(g[k]) }; });
 }
 function estView(){
-  var all = S.cards.filter(function(c){ return S.estCol || c.mode !== 'collection'; }), tagged = all.filter(function(c){ return tagsOf(c).length; }).length;
-  var base = estBase(), rows = estGroups(base), srt = S.estSort, eq = noAcc(S.estQ || '').trim(); if (eq) rows = rows.filter(function(r){ return noAcc(r.k).indexOf(eq) >= 0; });
-  var SK = { k: function(r){ return r.s.k; }, pct: function(r){ return r.s.pct; }, real: function(r){ return r.s.real; }, roi: function(r){ return r.s.roi == null ? -1e9 : r.s.roi; }, inv: function(r){ return r.s.inv; }, psa: function(r){ return r.s.psa; } };
-  rows.sort(function(a, b){ var pa = a.k.charAt(0) === '(' ? 1 : 0, pb = b.k.charAt(0) === '(' ? 1 : 0; return pa - pb || (SK[srt] || SK.k)(b) - (SK[srt] || SK.k)(a) || a.k.localeCompare(b.k); });
-  var h = '<div class="h1row"><h1>Estudio</h1><div class="seg" role="group" aria-label="Qu\u00e9 cartas">' + [[false, 'Inventario'], [true, 'Con colecci\u00f3n']].map(function(o){ return '<button data-a="estcol" data-v="' + (o[0] ? '1' : '') + '" class="' + (!!S.estCol === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
-  h += '<p class="sub" style="margin:0;max-width:70ch">Qu\u00e9 tipo de carta te funciona mejor: cu\u00e1ntas tienes, cu\u00e1ntas has vendido y cu\u00e1nto ganas con cada etiqueta, jugador, equipo o marca.</p>';
-  var good = rows.filter(function(r){ return r.s.sold >= 2 && r.k.charAt(0) !== '('; });
-  var best = good.slice().sort(function(a, b){ return b.s.roi - a.s.roi; })[0], fast = rows.filter(function(r){ return r.s.k >= 3 && r.k.charAt(0) !== '('; }).sort(function(a, b){ return b.s.pct - a.s.pct; })[0], big = rows.filter(function(r){ return r.k.charAt(0) !== '('; }).sort(function(a, b){ return b.s.inv - a.s.inv; })[0];
-  h += '<div class="bfs">' + '<button class="bf c-brn bfbtn" data-a="notag"><div class="sub">Cartas etiquetadas</div><div class="v num">' + (all.length ? Math.round(tagged / all.length * 100) : 0) + ' %</div><small>' + tagged + ' de ' + all.length + (all.length - tagged ? '. Etiquetar las que faltan' : '') + '</small></button>' +
-    bigfig('M\u00e1s rentable', best ? esc(best.k) : '\u2014', best ? pct(best.s.roi) + ' de rentabilidad en ' + pl(best.s.sold, 'venta', 'ventas') : 'hace falta vender al menos 2 de un grupo', 'c-grn') +
-    bigfig('Se vende m\u00e1s', fast ? esc(fast.k) : '\u2014', fast ? Math.round(fast.s.pct) + ' % vendidas (' + fast.s.sold + ' de ' + fast.s.k + ')' : '', 'c-ora') +
-    bigfig('M\u00e1s dinero metido', big ? esc(big.k) : '\u2014', big ? eu(big.s.inv) + ' en ' + pl(big.s.k, 'carta', 'cartas') : '', 'c-pur') + '</div>';
+  var h = '<div class="h1row"><h1>Estudio</h1><div class="tools"><div class="seg" role="group" aria-label="Vista">' + [['tabla', 'Tabla'], ['ana', 'An\u00e1lisis']].map(function(o){ return '<button data-a="estmode" data-v="' + o[0] + '" class="' + ((S.estMode || 'tabla') === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div><div class="seg" role="group" aria-label="Qu\u00e9 cartas">' + [[false, 'Inventario'], [true, 'Con colecci\u00f3n']].map(function(o){ return '<button data-a="estcol" data-v="' + (o[0] ? '1' : '') + '" class="' + (!!S.estCol === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>';
+  if (S.estMode === 'ana') return h + estAna();
+  var base = estBase(), rows = estGroups(base), dimName = (EST_DIM.find(function(x){ return x[0] === S.estDim; }) || ['', ''])[1];
+  if (S.estSel) { var r0 = rows.find(function(r){ return r.k === S.estSel; }); if (r0) return h + estDetail(r0, dimName); S.estSel = null; }
+  var srt = S.estSort || 'k', dir = S.estDir || -1, eq = noAcc(S.estQ || '').trim();
+  if (eq) rows = rows.filter(function(r){ return noAcc(r.k).indexOf(eq) >= 0; });
+  var SK = { name: function(r){ return r.k; }, k: function(r){ return r.s.k; }, left: function(r){ return r.s.left; }, sold: function(r){ return r.s.sold; }, inv: function(r){ return r.s.inv; }, real: function(r){ return r.s.sold ? r.s.real : -1e12; }, roi: function(r){ return r.s.roi == null ? -1e12 : r.s.roi; } };
+  var f = SK[srt] || SK.k;
+  rows.sort(function(a, b){ var pa = a.k.charAt(0) === '(' ? 1 : 0, pb = b.k.charAt(0) === '(' ? 1 : 0; if (pa !== pb) return pa - pb; var va = f(a), vb = f(b), r = typeof va === 'string' ? va.localeCompare(vb, 'es') : va - vb; return (r * dir) || a.k.localeCompare(b.k); });
   h += '<section class="acard"><div class="tabs" role="tablist" style="margin-bottom:10px">' + EST_DIM.map(function(d){ return '<button role="tab" data-a="estdim" data-v="' + d[0] + '" class="' + (S.estDim === d[0] ? 'on' : '') + '" aria-selected="' + (S.estDim === d[0]) + '">' + d[1] + '</button>'; }).join('') + '</div>';
-  h += '<div class="sub" style="font-size:12px;margin-bottom:6px">Solo cartas que tengan' + (S.estF.length ? '' : ' (elige una o varias para combinarlas)') + ':</div><div class="tgs">' + allTags().map(function(t, i){ return '<button type="button" class="tg' + (S.estF.indexOf(t) >= 0 ? ' on' : '') + '" data-a="estf" data-v="' + esc(t) + '" style="--tc:' + tagColor(t) + '">' + esc(t) + '</button>'; }).join('') + (S.estF.length ? '<button class="linkbtn" data-a="estfclear">Quitar filtro</button>' : '') + '</div>';
-  if (S.estF.length) { var bs = gstats(base); h += '<p style="margin:10px 0 0"><b>' + esc(S.estF.join(' + ')) + '</b>: ' + pl(bs.k, 'carta', 'cartas') + ', ' + bs.sold + ' vendidas (' + Math.round(bs.pct) + ' %), ganancia <b class="' + cls(bs.real) + '">' + sg(bs.real) + '</b>' + (bs.roi != null ? ', rentabilidad ' + pct(bs.roi) : '') + '.</p>'; }
+  h += '<div class="sub" style="font-size:12px;margin-bottom:6px">Solo cartas que tengan' + (S.estF.length ? '' : ' (elige una o varias para combinarlas)') + ':</div><div class="tgs">' + allTags().map(function(t){ return '<button type="button" class="tg' + (S.estF.indexOf(t) >= 0 ? ' on' : '') + '" data-a="estf" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + (S.estF.length ? '<button class="linkbtn" data-a="estfclear">Quitar filtro</button>' : '') + '</div>';
+  if (S.estF.length) { var bs = gstats(base); h += '<p style="margin:10px 0 0"><b>' + esc(S.estF.join(' + ')) + '</b>: ' + pl(bs.k, 'carta', 'cartas') + ', quedan ' + bs.left + ', vendidas ' + bs.sold + ' (' + Math.round(bs.pct) + ' %), ganancia <b class="' + cls(bs.real) + '">' + sg(bs.real) + '</b>' + (bs.roi != null ? ', rentabilidad ' + pct(bs.roi) : '') + '.</p>'; }
   h += '</section>';
-  var mx = Math.max.apply(null, rows.map(function(r){ return Math.abs(r.s.roi || 0); }).concat([1]));
-  function th(k, t, c){ return '<th class="' + (c || '') + '"><button class="thb' + (srt === k ? ' on' : '') + '" data-a="estsort" data-v="' + k + '">' + t + (srt === k ? ' \u2193' : '') + '</button></th>'; }
-  var dimName = (EST_DIM.find(function(x){ return x[0] === S.estDim; }) || ['', ''])[1];
-  h += '<div class="tools" style="justify-content:space-between"><label class="sr" for="eq">Buscar</label><input id="eq" class="inp" type="search" placeholder="Buscar ' + esc((dimName === 'Etiquetas' ? 'etiqueta' : dimName).toLowerCase()) + '" value="' + esc(S.estQ) + '" style="max-width:280px"><button class="btn" data-a="fill">Rellenar jugadores y etiquetas</button></div>';
+  h += '<div class="tools" style="justify-content:space-between"><label class="sr" for="eq">Buscar</label><input id="eq" class="inp" type="search" placeholder="\uD83D\uDD0D Buscar ' + esc((dimName === 'Etiquetas' ? 'etiqueta' : dimName).toLowerCase()) + '\u2026" value="' + esc(S.estQ) + '" style="max-width:300px;flex:1"><button class="btn" data-a="fill">Rellenar jugadores y etiquetas</button></div>';
   if (!rows.length) return h + '<div class="empty"><p>' + (S.estQ ? 'Ning\u00fan resultado para \u201c' + esc(S.estQ) + '\u201d.' : 'No hay cartas con esas etiquetas.') + '</p>' + (S.estQ ? '<button class="btn" data-a="estqclear">Borrar la b\u00fasqueda</button>' : '') + '</div>';
-  h += '<div class="tbox box"><table class="t estt"><caption class="sr">Estudio por ' + esc(dimName) + '</caption><thead><tr><th class="l">' + esc(dimName === 'Etiquetas' ? 'Etiqueta' : dimName) + '</th>' + th('k', 'Cartas') + '<th class="hidem">Quedan</th>' + th('pct', 'Vendidas') + th('inv', 'Invertido', 'hidem') + '<th class="hidem">Cobrado</th>' + th('real', 'Ganancia') + th('roi', 'Rentabilidad') + '<th class="hidem">D\u00edas</th>' + th('psa', 'A PSA', 'hidem') + '<th class="hidem">Nota</th></tr></thead><tbody>';
-  rows.slice(0, S.estLimit).forEach(function(r){ var s = r.s, open = S.estSel === r.k, col = S.estDim === 'tag' ? tagColor(r.k) : '#A50044';
-    h += '<tr class="clk' + (open ? ' sel' : '') + '" data-a="estsel" data-v="' + esc(r.k) + '"><td class="l"><span style="display:flex;align-items:center;gap:8px;font-weight:600"><span class="key" style="background:' + (r.k.charAt(0) === '(' ? '#C9C5BF' : col) + '"></span>' + esc(r.k) + '</span></td><td class="num">' + s.k + '</td><td class="num hidem">' + s.left + '</td><td class="num">' + s.sold + ' <span class="sub">' + Math.round(s.pct) + ' %</span></td><td class="num hidem">' + eu(s.inv) + '</td><td class="num hidem">' + eu(s.rec) + '</td><td class="num ' + cls(s.real) + '" style="font-weight:700">' + (s.sold ? sg(s.real) : '\u2014') + '</td><td class="num">' + (s.roi == null ? '<span class="mut">\u2014</span>' : '<span class="ibar"><i style="width:' + Math.max(3, Math.abs(s.roi) / mx * 100) + '%;background:' + (s.roi < 0 ? 'var(--neg)' : '#2E9A5E') + '"></i></span><b class="' + cls(s.roi) + '">' + pct(s.roi) + '</b>') + '</td><td class="num hidem">' + (s.dd == null ? '\u2014' : s.dd + ' d') + '</td><td class="num hidem">' + (s.psa || '\u2014') + '</td><td class="num hidem">' + (s.ng == null ? '\u2014' : (Math.round(s.ng * 10) / 10)) + '</td></tr>';
-    if (open) { var cl = r.l.slice().sort(function(a, b){ return (isSold(b) ? realized(b) : -1e9) - (isSold(a) ? realized(a) : -1e9) || cost(b) - cost(a); });
-      h += '<tr class="sel"><td colspan="11" class="l"><div class="estcards">' + cl.slice(0, 12).map(function(c){ var g = isSold(c) ? realized(c) : null; return '<button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '" data-full="1">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + '</b><small>' + esc(estadoTxt(c)) + ' \u00b7 ' + eu(cost(c)) + (g != null ? ' \u2192 ' + sg(g) : '') + '</small></span></button>'; }).join('') + '</div><div class="tools" style="margin-top:6px">' + (cl.length > 12 ? '<span class="sub">Y ' + (cl.length - 12) + ' m\u00e1s.</span>' : '') + (r.k.charAt(0) !== '(' ? '<button class="btn sm" data-a="estinv" data-v="' + esc(r.k) + '">Ver las ' + cl.length + ' en Inventario</button>' : '') + (r.k.charAt(0) === '(' && S.estDim === 'player' ? '<button class="btn sm red" data-a="fill">Rellenar jugadores</button>' : '') + '</div></td></tr>'; } });
+  function th(k, t, c){ var on = srt === k, arr = on ? (dir < 0 ? ' \u2193' : ' \u2191') : ''; return '<th class="' + (c || '') + '"><button class="thb' + (on ? ' on' : '') + '" data-a="estsort" data-v="' + k + '" title="Ordenar">' + t + arr + '</button></th>'; }
+  var lim = eq ? 40 : S.estLimit;
+  h += '<div class="cvtable"><table class="t cvt estt"><caption class="sr">Estudio por ' + esc(dimName) + '</caption><thead><tr>' + th('name', dimName === 'Etiquetas' ? 'Etiqueta' : dimName, 'l') + th('k', 'Cartas') + th('left', 'Quedan') + th('sold', 'Vendidas', 'hidem') + th('inv', 'Invertido', 'hidem') + th('real', 'Ganancia') + th('roi', 'Rentabilidad') + '<th class="hidem"></th></tr></thead><tbody>';
+  rows.slice(0, lim).forEach(function(r){ var s = r.s;
+    h += '<tr class="cvr" data-a="estsel" data-v="' + esc(r.k) + '"><td class="l"><b>' + esc(r.k) + '</b></td><td class="num"><b>' + s.k + '</b></td><td class="num"><b class="pot">' + s.left + '</b></td><td class="num hidem">' + s.sold + ' <span class="mut">' + Math.round(s.pct) + ' %</span></td><td class="num hidem">' + eu(s.inv) + '</td><td class="num ' + cls(s.real) + '"><b>' + (s.sold ? sg(s.real) : '<span class="mut" style="font-weight:400">\u2014</span>') + '</b></td><td class="num">' + (s.roi == null ? '<span class="mut">\u2014</span>' : '<b class="' + cls(s.roi) + '">' + pct(s.roi) + '</b>') + '</td><td class="hidem" style="text-align:right"><span class="chev">\u203a</span></td></tr>'; });
   h += '</tbody></table></div>';
-  if (rows.length > S.estLimit) h += '<button class="btn more" data-a="estmore">Ver m\u00e1s (' + (rows.length - S.estLimit) + ')</button>';
+  if (rows.length > lim) h += '<p class="sub" style="margin:0">Viendo ' + lim + ' de ' + rows.length + '. Busca arriba para encontrar el resto. <button class="linkbtn" data-a="estmore">Ver 10 m\u00e1s</button></p>';
+  return h;
+}
+function estDetail(r, dimName){
+  var s = r.s, tab = S.estSelTab || 'left', l = r.l.filter(function(c){ return tab === 'left' ? !isSold(c) : tab === 'sold' ? isSold(c) : true; });
+  l.sort(function(a, b){ return tab === 'sold' ? (+pd(b.sellDate) || 0) - (+pd(a.sellDate) || 0) : stamp(b) - stamp(a); });
+  var h = '<button class="backb" data-a="estback">\u2190 Volver al Estudio</button><div class="h1row" style="margin-top:-4px"><h2 class="dtitle">' + esc(r.k) + '</h2><span class="sub">' + esc(dimName) + '</span></div>';
+  h += '<div class="cvstats"><div><span>Cartas</span><b>' + s.k + '</b></div><div><span>Quedan</span><b class="pot" style="color:var(--blue)">' + s.left + '</b><small class="mut">' + eu(s.hold) + ' sin vender</small></div><div><span>Vendidas</span><b class="grn">' + s.sold + '</b><small class="mut">' + Math.round(s.pct) + ' %</small></div><div><span>Ganancia</span><b class="' + cls(s.real) + '">' + (s.sold ? sg(s.real) : '\u2014') + '</b><small class="mut">' + (s.roi != null ? pct(s.roi) + ' de rentabilidad' : 'a\u00fan sin ventas') + '</small></div></div>';
+  h += '<div class="cvpills sm">' + [['left', 'Quedan (' + s.left + ')'], ['sold', 'Vendidas (' + s.sold + ')'], ['all', 'Todas (' + s.k + ')']].map(function(t){ return '<button data-a="estseltab" data-v="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+  if (!l.length) return h + '<p class="empty">' + (tab === 'left' ? 'No te queda ninguna: est\u00e1n todas vendidas.' : 'Todav\u00eda no has vendido ninguna.') + '</p>';
+  h += '<div class="cvtable"><table class="t cvt"><caption class="sr">Cartas</caption><thead><tr><th class="l">Carta</th><th>Coste</th><th>' + (tab === 'sold' ? 'Ganancia' : 'Objetivo') + '</th><th class="c hidem">Estado</th></tr></thead><tbody>' +
+    l.slice(0, 80).map(function(c){ var g = isSold(c) ? realized(c) : null; return '<tr class="cvr" data-a="open" data-id="' + esc(c.id) + '"><td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + '</b><small>' + esc([subt(c), isSold(c) ? 'Vendida ' + fd(c.sellDate) : ''].filter(Boolean).join(' \u00b7 ')) + '</small><span class="showm">' + stBadge(c) + '</span></span></button></td><td class="num"><b>' + eu(cost(c)) + '</b></td><td class="num">' + (g != null ? '<b class="' + cls(g) + '">' + sg(g) + '</b>' : num(c.targetPrice) ? eu(num(c.targetPrice) * qty(c)) : '<span class="mut">\u2014</span>') + '</td><td class="c hidem">' + stBadge(c) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  if (l.length > 80) h += '<p class="sub">Y ' + (l.length - 80) + ' m\u00e1s.</p>';
+  if (r.k.charAt(0) !== '(') h += '<div class="tools"><button class="btn" data-a="estinv" data-v="' + esc(r.k) + '">Abrir en Inventario</button></div>';
+  return h;
+}
+function estAna(){
+  var all = S.cards.filter(function(c){ return S.estCol || c.mode !== 'collection'; }), tagged = all.filter(function(c){ return tagsOf(c).length; }).length;
+  var tg = {}; all.forEach(function(c){ tagsOf(c).forEach(function(t){ (tg[t] = tg[t] || []).push(c); }); });
+  var tr = Object.keys(tg).map(function(t){ return { k: t, l: tg[t], s: gstats(tg[t]) }; });
+  var h = '';
+  if (all.length - tagged) h += '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>' + (all.length - tagged) + ' de ' + all.length + ' cartas a\u00fan no tienen etiquetas, as\u00ed que no cuentan en este an\u00e1lisis.</span><button class="btn sm" data-a="fill">Rellenar autom\u00e1ticamente</button></div>';
+  if (!tr.length) return h + '<p class="empty">Cuando etiquetes tus cartas ver\u00e1s aqu\u00ed qu\u00e9 tipo te funciona mejor.</p>';
+  function li(r, txt){ return '<button class="anli" data-a="estgo" data-d="tag" data-v="' + esc(r.k) + '"><b>' + esc(r.k) + '</b><span>' + txt + '</span><i>\u203a</i></button>'; }
+  var used = tr.slice().sort(function(a, b){ return b.s.k - a.s.k; }), unusedT = TAGS.filter(function(t){ return !tg[t]; });
+  var ok = tr.filter(function(r){ return r.s.sold >= 2; }), best = ok.slice().sort(function(a, b){ return b.s.roi - a.s.roi; }), slow = tr.filter(function(r){ return r.s.k >= 3; }).sort(function(a, b){ return a.s.pct - b.s.pct; });
+  h += '<div class="two"><section class="acard"><h2 class="sec">Lo que m\u00e1s tienes</h2>' + used.slice(0, 5).map(function(r){ return li(r, pl(r.s.k, 'carta', 'cartas') + ', quedan ' + r.s.left + ' (' + eu(r.s.hold) + ')'); }).join('') + (unusedT.length ? '<p class="sub" style="margin:8px 0 0">Sin usar todav\u00eda: ' + unusedT.map(esc).join(', ') + '.</p>' : '') + '</section>' +
+    '<section class="acard"><h2 class="sec">Lo que mejor te funciona</h2>' + (best.length ? best.slice(0, 3).map(function(r){ return li(r, '<b class="' + cls(r.s.roi) + '">' + pct(r.s.roi) + '</b> de rentabilidad en ' + pl(r.s.sold, 'venta', 'ventas')); }).join('') + (best.length > 3 ? '<p class="sub" style="margin:10px 0 4px">Lo que peor:</p>' + best.slice(-2).reverse().map(function(r){ return li(r, '<b class="' + cls(r.s.roi) + '">' + pct(r.s.roi) + '</b> en ' + pl(r.s.sold, 'venta', 'ventas')); }).join('') : '') : '<p class="sub">Hace falta vender al menos 2 cartas de una etiqueta para saberlo.</p>') + '</section></div>';
+  h += '<section class="acard"><h2 class="sec">\u00bfMerece la pena mandarlas a PSA?</h2><p class="sub" style="margin:0 0 10px">Compara lo que ganas con las cartas vendidas que pasaron por PSA frente a las que vendiste en raw, para cada tipo. El coste de PSA ya est\u00e1 descontado.</p>';
+  var rowsP = tr.filter(function(r){ return r.k !== 'PSA'; }).map(function(r){ var sold = r.l.filter(isSold), a = sold.filter(wentPSA), b = sold.filter(function(c){ return !wentPSA(c); }), now = r.l.filter(function(c){ return !isSold(c) && (c.status === 'grading' || (lastStep(c, 'psa') && !lastStep(c, 'nota'))); }).length;
+    function avg(x){ return x.length ? x.reduce(function(s, c){ return s + realized(c); }, 0) / x.length : null; } function roi(x){ var cs = x.reduce(function(s, c){ return s + cost(c); }, 0); return cs ? x.reduce(function(s, c){ return s + realized(c); }, 0) / cs * 100 : null; }
+    return { k: r.k, a: a, b: b, ga: avg(a), gb: avg(b), ra: roi(a), rb: roi(b), now: now }; }).filter(function(x){ return x.a.length || x.b.length || x.now; }).sort(function(x, y){ return (y.a.length + y.b.length) - (x.a.length + x.b.length); });
+  if (!rowsP.length) h += '<p class="empty">A\u00fan no hay ventas para comparar.</p>';
+  else h += '<div class="cvtable"><table class="t cvt"><caption class="sr">PSA frente a raw</caption><thead><tr><th class="l">Tipo</th><th>Con PSA</th><th>En raw</th><th class="l">Conclusi\u00f3n</th></tr></thead><tbody>' + rowsP.map(function(x){
+      var v = x.a.length >= 2 && x.b.length >= 2 ? (x.ga > x.gb ? '<b class="grn">S\u00ed compensa:</b> ganas ' + sg(x.ga - x.gb) + ' m\u00e1s por carta' : '<b class="neg">No compensa:</b> ganas ' + sg(x.gb - x.ga) + ' m\u00e1s vendi\u00e9ndolas en raw') : 'Faltan ventas para saberlo' + (x.a.length < 2 ? ' (vende 2 con PSA)' : ' (vende 2 en raw)');
+      return '<tr><td class="l"><b>' + esc(x.k) + '</b>' + (x.now ? '<small class="mut">' + x.now + ' en PSA ahora</small>' : '') + '</td><td class="num">' + (x.a.length ? '<b class="' + cls(x.ga) + '">' + sg(x.ga) + '</b><small class="mut">por carta \u00b7 ' + pl(x.a.length, 'vendida', 'vendidas') + '</small>' : '<span class="mut">\u2014</span>') + '</td><td class="num">' + (x.b.length ? '<b class="' + cls(x.gb) + '">' + sg(x.gb) + '</b><small class="mut">por carta \u00b7 ' + pl(x.b.length, 'vendida', 'vendidas') + '</small>' : '<span class="mut">\u2014</span>') + '</td><td class="l" style="font-size:12.5px">' + v + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  h += '</section>';
+  var pr = {}; all.forEach(function(c){ var p = String(c.player || '').trim(); if (p) (pr[p] = pr[p] || []).push(c); });
+  var prs = Object.keys(pr).map(function(p){ return { k: p, s: gstats(pr[p]) }; });
+  var topG = prs.filter(function(r){ return r.s.sold; }).sort(function(a, b){ return b.s.real - a.s.real; }).slice(0, 5), stuck = prs.filter(function(r){ return r.s.left; }).sort(function(a, b){ return b.s.hold - a.s.hold; }).slice(0, 5);
+  if (prs.length) h += '<div class="two"><section class="acard"><h2 class="sec">Jugadores que m\u00e1s te dan</h2>' + (topG.length ? topG.map(function(r){ return '<button class="anli" data-a="estgo" data-d="player" data-v="' + esc(r.k) + '"><b>' + esc(r.k) + '</b><span><b class="' + cls(r.s.real) + '">' + sg(r.s.real) + '</b> en ' + pl(r.s.sold, 'venta', 'ventas') + '</span><i>\u203a</i></button>'; }).join('') : '<p class="sub">A\u00fan sin ventas con jugador.</p>') + '</section>' +
+    '<section class="acard"><h2 class="sec">D\u00f3nde tienes m\u00e1s dinero parado</h2>' + stuck.map(function(r){ return '<button class="anli" data-a="estgo" data-d="player" data-v="' + esc(r.k) + '"><b>' + esc(r.k) + '</b><span>' + eu(r.s.hold) + ' en ' + pl(r.s.left, 'carta', 'cartas') + '</span><i>\u203a</i></button>'; }).join('') + '</section></div>';
   return h;
 }
 
@@ -1864,7 +1905,7 @@ function act(a, d){
     case 'signin': signIn(); break;
     case 'signout': closeModal(); auth.signOut(); S.ready = false; S.cards = []; break;
     case 'reload': load(); break;
-    case 'go': S.view = d.v === 'hoy' ? 'dash' : d.v; if (d.tab) S.cybTab = d.tab; S.chk = {}; S.drawer = false; if (d.v === 'inv') { S.neg = ''; S.plazo = 'todo'; S.notag = false; } if (d.v === 'lot') S.lotSel = null; render(); window.scrollTo(0, 0); break;
+    case 'go': S.backEst = false; if (d.v === 'est') S.estSel = null; S.view = d.v === 'hoy' ? 'dash' : d.v; if (d.tab) S.cybTab = d.tab; S.chk = {}; S.drawer = false; if (d.v === 'inv') { S.neg = ''; S.plazo = 'todo'; S.notag = false; } if (d.v === 'lot') S.lotSel = null; render(); window.scrollTo(0, 0); break;
     case 'plazo': S.plazo = d.v; S.limit = 80; render(); break;
     case 'invtab': S.invTab = d.v; render(); break;
     case 'neg': S.neg = S.neg === d.v ? '' : d.v; S.limit = 80; render(); break;
@@ -1933,17 +1974,22 @@ function act(a, d){
     case 'fillall': MD.querySelectorAll('input[data-how="' + d.v + '"]').forEach(function(x){ x.checked = true; }); break;
     case 'savefill': saveFill(); break;
     case 'rmphoto': (function(){ var i = document.getElementById('f-img'); if (i) i.value = ''; MD.dataset.rmphoto = '1'; setPreview(''); toast('Toca Guardar para quitar la foto'); })(); break;
-    case 'estinv': S.view = 'inv'; S.q = d.v.charAt(0) === '(' ? '' : d.v; S.neg = ''; S.plazo = 'todo'; S.estado = 'todas'; S.notag = false; S.chk = {}; render(); window.scrollTo(0, 0); break;
+    case 'estinv': S.backEst = true; S.view = 'inv'; S.q = d.v.charAt(0) === '(' ? '' : d.v; S.neg = ''; S.plazo = 'todo'; S.estado = 'todas'; S.notag = false; S.chk = {}; render(); window.scrollTo(0, 0); break;
     case 'tgl': tgToggle(d.k); break;
     case 'tgadd': tgAdd(); break;
     case 'tgsug': tgSug(d.v); break;
-    case 'estdim': S.estDim = d.v; S.estSel = null; S.estLimit = 40; S.estQ = ''; render(); break;
+    case 'estdim': S.estDim = d.v; S.estSel = null; S.estLimit = 10; S.estQ = ''; render(); break;
     case 'estqclear': S.estQ = ''; render(); var q2 = document.getElementById('eq'); if (q2) q2.focus(); break;
     case 'estf': (function(){ var i = S.estF.indexOf(d.v); if (i >= 0) S.estF.splice(i, 1); else S.estF.push(d.v); S.estSel = null; render(); })(); break;
     case 'estfclear': S.estF = []; S.estSel = null; render(); break;
-    case 'estsort': S.estSort = d.v; render(); break;
-    case 'estsel': S.estSel = S.estSel === d.v ? null : d.v; render(); break;
-    case 'estmore': S.estLimit += 40; render(); break;
+    case 'estsort': if (S.estSort === d.v) S.estDir = -(S.estDir || -1); else { S.estSort = d.v; S.estDir = d.v === 'name' ? 1 : -1; } render(); break;
+    case 'estsel': S.estSel = d.v; S.estSelTab = 'left'; try { history.pushState({ est: 1 }, ''); } catch(e){} render(); window.scrollTo(0, 0); break;
+    case 'estback': if (history.state && history.state.est) { history.back(); } else { S.estSel = null; render(); } break;
+    case 'estseltab': S.estSelTab = d.v; render(); break;
+    case 'estmode': S.estMode = d.v; S.estSel = null; render(); break;
+    case 'estgo': S.estMode = 'tabla'; S.estDim = d.d; S.estF = []; S.estQ = ''; S.estSel = d.v; S.estSelTab = 'left'; try { history.pushState({ est: 1 }, ''); } catch(e){} render(); window.scrollTo(0, 0); break;
+    case 'backest': S.view = 'est'; S.backEst = false; S.q = ''; render(); window.scrollTo(0, 0); break;
+    case 'estmore': S.estLimit += 10; render(); break;
     case 'estcol': S.estCol = !!d.v; S.estSel = null; render(); break;
     case 'notag': S.view = 'inv'; S.notag = true; S.neg = ''; S.plazo = 'todo'; S.estado = 'todas'; S.chk = {}; render(); window.scrollTo(0, 0); toast('Marca varias y usa \u201cCambiar\u2026\u201d para etiquetarlas de golpe'); break;
     case 'dclear': S.dPer = 'todo'; S.dLot = ''; render(); break;
@@ -1985,6 +2031,7 @@ function act(a, d){
     case 'share': navigator.share({ files: [MD._file], title: MD._name }).catch(function(){}); closeModal(); break;
   }
 }
+window.addEventListener('popstate', function(){ if (S.view === 'est' && S.estSel) { S.estSel = null; render(); } });
 document.addEventListener('click', function(e){
   if (e.target.closest('input,select,textarea') && !e.target.closest('[data-a]:is(button)')) { if (MD && e.target === MD) closeModal(); return; }
   var b = e.target.closest('[data-a]'); if (b) { e.preventDefault(); act(b.dataset.a, b.dataset); return; }
@@ -2020,7 +2067,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '5.1';
+var APP_VERSION = '5.2';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
