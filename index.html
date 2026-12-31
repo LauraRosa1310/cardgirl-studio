@@ -505,6 +505,7 @@ function qty(c){ return Math.max(1, Math.round(num(c.quantity)) || 1); }
 function extra(c){ return (c.camino || []).reduce(function(a, e){ return a + num(e.coste); }, 0); }
 function cost(c){ return num(c.buyPrice) * qty(c) + extra(c); }
 function isSold(c){ return c.status === 'sold'; }
+function chanOf(c){ return c.platform || (c.csId ? 'Card show' : c.dirId ? 'Directo' : (c.soldTo === 'Cardshow' ? 'Card show' : 'Sin indicar')); }
 function net(c){ var sp = num(c.sellPrice) * qty(c); return sp - sp * num(c.platformFee) / 100 - num(c.shippingCost); }
 function fees(c){ var sp = num(c.sellPrice) * qty(c); return sp * num(c.platformFee) / 100 + num(c.shippingCost); }
 function unitVal(c){ return num(c.marketPrice) || num(c.targetPrice); }
@@ -565,6 +566,7 @@ function load(){
     var m = r[1].exists ? r[1].data() : {};
     if (!arr.length && Array.isArray(m.cards)) arr = m.cards.filter(function(x){ return x && x.id; });
     S.cards = arr; S.lots = Array.isArray(m.lotsData) ? m.lotsData : []; S.aps = Array.isArray(m.aperturas) ? m.aperturas : []; S.brs = Array.isArray(m.breakPart) ? m.breakPart : []; S.rbs = Array.isArray(m.rainbows) ? m.rainbows : []; S.cfg = m.studio || {}; S.psa = Array.isArray(m.psaItems) ? m.psaItems : []; S.cajas = Array.isArray(m.cajas) ? m.cajas : []; S.mbr = Array.isArray(m.misBreaks) ? m.misBreaks : [];
+    psaSyncSold();
     S.ready = true; render();
   }).catch(function(e){ S.loadErr = (e && e.message) || String(e); render(); });
 }
@@ -722,7 +724,7 @@ function camino(c){
   st.push({ f: c.buyDate, t: lot ? 'Comprada en el lote ' + lot.name : 'Comprada', d: lot ? 'Su parte del lote' : (qty(c) > 1 ? qty(c) + ' unidades' : 'Precio de compra'), m: eu(num(c.buyPrice) * qty(c)) });
   (c.camino || []).forEach(function(e, ix){ st.push({ f: e.f, t: e.t, d: e.d || '', m: num(e.coste) ? eu(e.coste) : '', red: e.k === 'nota', ix: ix }); });
   st = [st[0]].concat(st.slice(1).sort(function(a, b){ return String(a.f).localeCompare(String(b.f)); }));
-  if (isSold(c)) st.push({ f: c.sellDate, t: 'Vendida' + (c.platform ? ' en ' + c.platform : ''), d: c.soldTo ? 'A ' + c.soldTo : 'Recibes ' + eu(net(c)) + ' tras comisiones y env\u00edo', m: '+' + eu(net(c)), good: true });
+  if (isSold(c)) st.push({ f: c.sellDate, t: 'Vendida' + (chanOf(c) !== 'Sin indicar' ? ' en ' + chanOf(c) : ''), d: c.soldTo ? 'A ' + c.soldTo : 'Recibes ' + eu(net(c)) + ' tras comisiones y env\u00edo', m: '+' + eu(net(c)), good: true });
   else if (c.mode === 'collection') st.push({ f: '', t: 'En tu colecci\u00f3n', d: 'Guardada para ti', m: '' });
   else if (c.status === 'listed') st.push({ f: 'Hoy', t: 'En venta', d: negOf(c) === 'geek' ? 'En subasta en Geek' : 'Esperando comprador', m: '', muted: true });
   else if (c.status === 'grading') st.push({ f: 'Hoy', t: 'En gradeo', d: 'Esperando la nota', m: '', muted: true });
@@ -1047,7 +1049,7 @@ function anaView(){
   var pr = [['corto', 'Corto plazo'], ['medio', 'Medio plazo'], ['largo', 'Largo plazo'], ['__none', 'Sin plazo']].map(function(p){ var l = base.filter(function(c){ return p[0] === '__none' ? !c.plazo : c.plazo === p[0]; }); return l.length ? { n: p[1], s: gstats(l), act: 'spz', v: p[0] } : null; }).filter(Boolean);
   h += '<section class="acard"><h2 class="sec">C\u00f3mo te va cada plazo</h2>' + bizTable(pr, 'Plazo') + '</section>';
   // canal + meses
-  var ch = {}; sold.forEach(function(c){ var k = c.platform || 'Sin indicar'; ch[k] = ch[k] || { n: 0, r: 0, g: 0 }; ch[k].n++; ch[k].r += net(c); ch[k].g += realized(c); });
+  var ch = {}; sold.forEach(function(c){ var k = chanOf(c); ch[k] = ch[k] || { n: 0, r: 0, g: 0 }; ch[k].n++; ch[k].r += net(c); ch[k].g += realized(c); });
   var chR = Object.keys(ch).map(function(k){ return { n: k, o: ch[k] }; }).sort(function(a, b){ return b.o.r - a.o.r; }), chMx = Math.max.apply(null, chR.map(function(x){ return x.o.r; }).concat([1]));
   var mm = []; if (S.anaYear !== 'todo') for (var j = 0; j < 12; j++) mm.push({ y: +S.anaYear, m: j, r: 0, g: 0 }); else for (var i = 11; i >= 0; i--) { var d0 = new Date(now.getFullYear(), now.getMonth() - i, 1); mm.push({ y: d0.getFullYear(), m: d0.getMonth(), r: 0, g: 0 }); }
   S.cards.forEach(function(c){ if (!isSold(c)) return; var x = pd(c.sellDate); if (!x) return; var o = mm.find(function(z){ return z.y === x.getFullYear() && z.m === x.getMonth(); }); if (o) { o.r += net(c); o.g += realized(c); } });
@@ -1136,6 +1138,7 @@ function saveBulkPsa(){
   S.psa = items.concat(S.psa); saveMain({ psaItems: S.psa });
   closeModal(); S.chk = {}; saveMany(out); toast(pl(out.length, 'carta enviada', 'cartas enviadas') + ' a gradear' + (tot ? ', ' + eu(tot) + ' repartidos' : ''));
 }
+function psaSyncSold(){ var ch = false; S.psa = S.psa.map(function(i){ if (!i.cardId || i.status === 'sold') return i; var c = S.cards.find(function(x){ return x.id === i.cardId; }); if (!c) return i; if (isSold(c)) { ch = true; return Object.assign({}, i, { status: 'sold', realSellPrice: num(c.sellPrice) * qty(c), soldDate: c.sellDate || today(), grade: i.grade || ((grade(c) || {}).g || '') }); } var g = grade(c); if (g && (i.status === 'sent' || i.status === 'grading') && lastStep(c, 'nota')) { ch = true; return Object.assign({}, i, { status: 'done', grade: g.g }); } return i; }); if (ch) saveMain({ psaItems: S.psa }); }
 function psaLinkUpdate(c, patch){ var ch = false; S.psa = S.psa.map(function(i){ if (i.cardId === c.id && i.status !== 'sold') { ch = true; return Object.assign({}, i, patch); } return i; }); if (ch) saveMain({ psaItems: S.psa }); }
 
 /* ========= Rellenar jugadores y etiquetas ========= */
@@ -1453,7 +1456,7 @@ function movements(){
   S.cards.forEach(function(c){
     if (c.buyDate) ev.push({ f: c.buyDate, t: 'Comprada: ' + title(c), m: eu(cost(c) - extra(c)), c: '', id: c.id });
     (c.camino || []).forEach(function(e){ if (e.k === 'rev') return; ev.push({ f: e.f, t: e.t + ': ' + title(c), m: num(e.coste) ? eu(e.coste) : '', c: '', id: c.id }); });
-    if (isSold(c) && c.sellDate) { var g = realized(c); ev.push({ f: c.sellDate, t: 'Vendida' + (c.platform ? ' en ' + c.platform : '') + ': ' + title(c), m: sg(g), c: cls(g), id: c.id }); }
+    if (isSold(c) && c.sellDate) { var g = realized(c); ev.push({ f: c.sellDate, t: 'Vendida' + (chanOf(c) !== 'Sin indicar' ? ' en ' + chanOf(c) : '') + ': ' + title(c), m: sg(g), c: cls(g), id: c.id }); }
   });
   return ev.filter(function(e){ return pd(e.f); }).sort(function(a, b){ return String(b.f).localeCompare(String(a.f)); }).slice(0, 9);
 }
@@ -1729,7 +1732,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '4.7';
+var APP_VERSION = '4.8';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
