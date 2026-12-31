@@ -531,6 +531,20 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 
 [hidden]{display:none!important}
 .dtitle{font-size:26px!important;text-transform:none!important;letter-spacing:-.02em!important;margin:0}
+.estmodes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.estmodes button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 16px;border-radius:12px;border:1.5px solid var(--rule);background:#fff;cursor:pointer}
+.estmodes button b{font-size:16px}.estmodes button small{font-size:12px;color:var(--sub)}
+.estmodes button.on{border-color:var(--blue);background:#EFF4FF}.estmodes button.on b{color:var(--blue)}
+.tagwarn{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:10px 14px;font-size:13px}
+.dlg:has(.tagr){max-width:520px;padding:0!important}
+.tagr .cfh{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--rule)}.tagr .cfh h2{flex:1;font-size:16px!important;text-transform:none!important;letter-spacing:0!important}
+.tgbar{height:4px;background:var(--rule2)}.tgbar i{display:block;height:100%;background:var(--grad)}
+.tgbody{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.tgtop{display:flex;gap:12px;align-items:center}.tgtop .photo{width:72px;height:96px;flex:none;border-radius:8px;font-size:10px;min-height:0;aspect-ratio:auto}.tgtop .photo img{width:100%;height:100%;object-fit:contain}
+.tgname{font-size:16px;display:block}
+.tagr .tg{padding:7px 13px;font-size:13px}
+.tagr .cff{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--rule)}
+@media (max-width:820px){.estmodes button b{font-size:14px}.estmodes button small{display:none}}
 .backb{align-self:flex-start;border:none;background:none;color:var(--blue);font-weight:700;font-size:14px;padding:4px 0;cursor:pointer}
 .anli{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;width:100%;text-align:left;border:none;border-bottom:1px solid var(--rule2);background:none;padding:10px 0;font:inherit;color:inherit;cursor:pointer}
 .anli span{font-size:12.5px;color:var(--sub);text-align:right}.anli i{font-style:normal;color:var(--blue);font-size:18px}
@@ -1442,7 +1456,8 @@ function fillForm(){
     var ex = g.ids.slice(0, 2).map(function(id){ return title(byId(id)); }).join(' \u00b7 ');
     h += '<div class="frow"><input type="checkbox" data-how="' + g.how + '" id="fp' + i + '"' + (g.how !== 'nuevo' ? ' checked' : '') + ' aria-label="Usar ' + esc(g.p) + '"><input class="inp" id="fpn' + i + '" value="' + esc(g.p) + '" aria-label="Jugador"><span class="num"><b>' + g.ids.length + '</b> ' + (g.ids.length === 1 ? 'carta' : 'cartas') + (g.team ? ' \u00b7 ' + esc(g.team) : '') + '</span><small class="sub">' + esc(ex) + '</small></div>'; });
   h += '<h3 class="fh">Etiquetas</h3>' + (gt.length ? gt.map(function(g, i){ return '<div class="frow ft"><input type="checkbox" id="ft' + i + '" checked aria-label="A\u00f1adir ' + esc(g.t) + '"><b>' + esc(g.t) + '</b><span class="num"><b>' + g.ids.length + '</b> ' + (g.ids.length === 1 ? 'carta' : 'cartas') + '</span><small class="sub">' + esc(g.ids.slice(0, 2).map(function(id){ return title(byId(id)); }).join(' \u00b7 ')) + '</small></div>'; }).join('') : '<p class="sub">No hay etiquetas que proponer.</p>');
-  modal(h + '<div class="foot"><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="savefill">Aplicar lo marcado</button></div></div>', true);
+  if (!gp.length && !gt.length) h += '<div class="card" style="margin-top:12px;background:#EFF4FF;border-color:#BFD3F2!important"><b>No encuentro nada m\u00e1s en los nombres.</b><p class="sub" style="margin:4px 0 10px">Solo puedo adivinar cuando el nombre lleva palabras como RC, Auto, /99, Patch o un jugador que ya tienes. Para el resto, lo m\u00e1s r\u00e1pido es ir carta a carta tocando botones.</p><button class="btn ink" data-a="tgropen">Etiquetar una a una</button></div>';
+  modal(h + '<div class="foot"><button class="btn" data-a="mclose">Cancelar</button>' + (gp.length || gt.length ? '<button class="btn ink" data-a="savefill">Aplicar lo marcado</button>' : '') + '</div></div>', true);
 }
 var MD_FILL = null;
 function saveFill(){
@@ -1633,8 +1648,32 @@ function estGroups(base){
     ks.forEach(function(k){ (g[k] = g[k] || []).push(c); }); });
   return Object.keys(g).map(function(k){ return { k: k, l: g[k], s: gstats(g[k]) }; });
 }
+/* ========= Etiquetar una a una ========= */
+function tagList(){ return S.cards.filter(function(c){ return c.mode !== 'collection' && !tagsOf(c).length; }).sort(function(a, b){ return (isSold(a) ? 1 : 0) - (isSold(b) ? 1 : 0) || stamp(b) - stamp(a); }); }
+function taggerOpen(){ S.tq = tagList().map(function(c){ return c.id; }); S.ti = 0; S.tdone = 0; if (!S.tq.length) { toast('Todas tus cartas ya tienen etiquetas'); return; } taggerShow(); }
+function taggerShow(){
+  while (S.ti < S.tq.length && !byId(S.tq[S.ti])) S.ti++;
+  if (S.ti >= S.tq.length) { closeModal(); render(); toast(S.tdone ? pl(S.tdone, 'carta etiquetada', 'cartas etiquetadas') : 'No has etiquetado ninguna'); return; }
+  var c = byId(S.tq[S.ti]), p = photo(c), sug = suggestTags(c), have = tagsOf(c);
+  modal('<div class="tagr"><div class="cfh"><h2>Etiquetar una a una</h2><span class="sub">' + (S.ti + 1) + ' de ' + S.tq.length + '</span><button class="xbtn" data-a="tgrend" aria-label="Terminar">\u00d7</button></div>' +
+    '<div class="tgbar"><i style="width:' + Math.round(S.ti / S.tq.length * 100) + '%"></i></div>' +
+    '<div class="tgbody"><div class="tgtop"><div class="photo">' + (p ? '<img src="' + esc(p) + '" alt="">' : 'Sin foto') + '</div><div><b class="tgname">' + esc(title(c)) + '</b><small class="sub">' + esc([subt(c), eu(cost(c)), isSold(c) ? 'Vendida' : ''].filter(Boolean).join(' \u00b7 ')) + '</small></div></div>' +
+    '<div class="fld"><label>Tipo de carta</label><div class="tgs" id="f-tags">' + allTags().map(function(t, i){ return tagChip(t, have.indexOf(t) >= 0 || sug.indexOf(t) >= 0, 'f' + i); }).join('') + '</div>' + (sug.length ? '<p class="sub" style="margin:6px 0 0;font-size:12px">He marcado ' + sug.map(esc).join(', ') + ' por el nombre. Qu\u00edtalo si no es.</p>' : '') + '</div>' +
+    '<div class="grid2">' + fld('t-player', 'Jugador', c.player || '', 'text', ' list="dl-player"') + fld('t-team', 'Equipo', c.team || '', 'text', ' list="dl-team"') + '</div>' + dlist('dl-player', 'player') + dlist('dl-team', 'team') + '</div>' +
+    '<div class="cff"><button class="btn" data-a="tgrend">Terminar</button><span style="flex:1"></span><button class="btn" data-a="tgrskip">Saltar</button><button class="btn ink" data-a="tgrsave">Guardar y siguiente \u203a</button></div></div>');
+}
+function taggerSave(){
+  var c = byId(S.tq[S.ti]); if (!c) { S.ti++; taggerShow(); return; }
+  var tg = readTags(document.getElementById('f-tags')), pl0 = fv('t-player'), tm = fv('t-team');
+  if (tg.length || pl0 !== (c.player || '') || tm !== (c.team || '')) { saveCard(Object.assign({}, c, { tags: tg, player: pl0, team: tm }), true); S.tdone++; }
+  S.ti++; taggerShow();
+}
+
 function estView(){
-  var h = '<div class="h1row"><h1>Estudio</h1><div class="tools"><div class="seg" role="group" aria-label="Vista">' + [['tabla', 'Tabla'], ['ana', 'An\u00e1lisis']].map(function(o){ return '<button data-a="estmode" data-v="' + o[0] + '" class="' + ((S.estMode || 'tabla') === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div><div class="seg" role="group" aria-label="Qu\u00e9 cartas">' + [[false, 'Inventario'], [true, 'Con colecci\u00f3n']].map(function(o){ return '<button data-a="estcol" data-v="' + (o[0] ? '1' : '') + '" class="' + (!!S.estCol === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>';
+  var unt = tagList().length;
+  var h = '<div class="h1row"><h1>Estudio</h1><div class="tools"><div class="seg" role="group" aria-label="Qu\u00e9 cartas">' + [[false, 'Inventario'], [true, 'Con colecci\u00f3n']].map(function(o){ return '<button data-a="estcol" data-v="' + (o[0] ? '1' : '') + '" class="' + (!!S.estCol === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>';
+  h += '<div class="estmodes" role="tablist">' + [['tabla', '\uD83D\uDCCB Tabla', 'Por etiqueta, jugador, equipo\u2026'], ['ana', '\uD83D\uDCCA An\u00e1lisis', 'Qu\u00e9 te funciona y si compensa PSA']].map(function(o){ var on = (S.estMode || 'tabla') === o[0]; return '<button role="tab" aria-selected="' + on + '" data-a="estmode" data-v="' + o[0] + '" class="' + (on ? 'on' : '') + '"><b>' + o[1] + '</b><small>' + o[2] + '</small></button>'; }).join('') + '</div>';
+  if (unt) h += '<div class="tagwarn"><span><b>' + unt + '</b> ' + (unt === 1 ? 'carta sin etiquetas' : 'cartas sin etiquetas') + ': no cuentan en el Estudio.</span><span class="tools"><button class="btn ink sm" data-a="tgropen">Etiquetar una a una</button><button class="btn sm" data-a="notag">Marcar varias a la vez</button><button class="btn sm" data-a="fill">Autom\u00e1tico</button></span></div>';
   if (S.estMode === 'ana') return h + estAna();
   var base = estBase(), rows = estGroups(base), dimName = (EST_DIM.find(function(x){ return x[0] === S.estDim; }) || ['', ''])[1];
   if (S.estSel) { var r0 = rows.find(function(r){ return r.k === S.estSel; }); if (r0) return h + estDetail(r0, dimName); S.estSel = null; }
@@ -1676,7 +1715,6 @@ function estAna(){
   var tg = {}; all.forEach(function(c){ tagsOf(c).forEach(function(t){ (tg[t] = tg[t] || []).push(c); }); });
   var tr = Object.keys(tg).map(function(t){ return { k: t, l: tg[t], s: gstats(tg[t]) }; });
   var h = '';
-  if (all.length - tagged) h += '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>' + (all.length - tagged) + ' de ' + all.length + ' cartas a\u00fan no tienen etiquetas, as\u00ed que no cuentan en este an\u00e1lisis.</span><button class="btn sm" data-a="fill">Rellenar autom\u00e1ticamente</button></div>';
   if (!tr.length) return h + '<p class="empty">Cuando etiquetes tus cartas ver\u00e1s aqu\u00ed qu\u00e9 tipo te funciona mejor.</p>';
   function li(r, txt){ return '<button class="anli" data-a="estgo" data-d="tag" data-v="' + esc(r.k) + '"><b>' + esc(r.k) + '</b><span>' + txt + '</span><i>\u203a</i></button>'; }
   var used = tr.slice().sort(function(a, b){ return b.s.k - a.s.k; }), unusedT = TAGS.filter(function(t){ return !tg[t]; });
@@ -1986,12 +2024,16 @@ function act(a, d){
     case 'estsel': S.estSel = d.v; S.estSelTab = 'left'; try { history.pushState({ est: 1 }, ''); } catch(e){} render(); window.scrollTo(0, 0); break;
     case 'estback': if (history.state && history.state.est) { history.back(); } else { S.estSel = null; render(); } break;
     case 'estseltab': S.estSelTab = d.v; render(); break;
+    case 'tgropen': closeModal(); taggerOpen(); break;
+    case 'tgrsave': taggerSave(); break;
+    case 'tgrskip': S.ti++; taggerShow(); break;
+    case 'tgrend': closeModal(); render(); if (S.tdone) toast(pl(S.tdone, 'carta etiquetada', 'cartas etiquetadas')); break;
     case 'estmode': S.estMode = d.v; S.estSel = null; render(); break;
     case 'estgo': S.estMode = 'tabla'; S.estDim = d.d; S.estF = []; S.estQ = ''; S.estSel = d.v; S.estSelTab = 'left'; try { history.pushState({ est: 1 }, ''); } catch(e){} render(); window.scrollTo(0, 0); break;
     case 'backest': S.view = 'est'; S.backEst = false; S.q = ''; render(); window.scrollTo(0, 0); break;
     case 'estmore': S.estLimit += 10; render(); break;
     case 'estcol': S.estCol = !!d.v; S.estSel = null; render(); break;
-    case 'notag': S.view = 'inv'; S.notag = true; S.neg = ''; S.plazo = 'todo'; S.estado = 'todas'; S.chk = {}; render(); window.scrollTo(0, 0); toast('Marca varias y usa \u201cCambiar\u2026\u201d para etiquetarlas de golpe'); break;
+    case 'notag': S.view = 'inv'; S.notag = true; S.selMode = true; S.backEst = true; S.neg = ''; S.plazo = 'todo'; S.estado = 'todas'; S.chk = {}; render(); window.scrollTo(0, 0); toast('Marca varias y usa \u201cCambiar\u2026\u201d para etiquetarlas de golpe'); break;
     case 'dclear': S.dPer = 'todo'; S.dLot = ''; render(); break;
     case 'cybtab': S.cybTab = d.v; S.openRow = null; render(); break;
     case 'sidefold': S.fold[d.v] = !S.fold[d.v]; try { localStorage.setItem('cgs2_fold', JSON.stringify(S.fold)); } catch(e){} render(); break;
@@ -2067,7 +2109,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '5.2';
+var APP_VERSION = '5.3';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
