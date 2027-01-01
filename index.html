@@ -641,7 +641,7 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 /* formulario de la carta compacto */
 .cf{display:flex;flex-direction:column;max-height:calc(100dvh - 20px)}.modal:has(.cf){padding-block:10px}.dlg:has(.cf){max-height:calc(100dvh - 20px);overflow:hidden}
 .cf .cfh{padding:8px 16px;gap:8px}.cf .cfh h2{margin:0!important}
-@supports (-webkit-touch-callout:none){ .cf input.inp{font-size:16px} } /* evita el zoom del iPhone al escribir */
+@supports (-webkit-touch-callout:none){ .cf input.inp,.cf .tgbox input{font-size:16px} } /* evita el zoom del iPhone al escribir */
 .cf .cfh .segc.big{flex:none;padding:3px}.cf .cfh .segc.big button{min-height:28px;padding:3px 9px;font-size:12px}
 .cf .cfh .xbtn{width:32px;height:36px}
 .cf .cfsale{padding:8px 10px;gap:6px}.cf .cfsale .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cf .cfsale .platg{gap:4px}.cf .cfsale .platg button{min-height:28px;padding:3px}
@@ -661,7 +661,12 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 .cfpic input:focus-visible~*,.cfpic:focus-within label{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
 .cfpic .rmp{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:15px;line-height:1;cursor:pointer}
 .cf #f-up:empty{display:none}
-.cf #f-tags{gap:5px}.cf #f-tags .tg{padding:3px 9px;font-size:12px}
+.tgbox{display:flex;flex-wrap:wrap;align-items:center;gap:5px;border:1px solid var(--rule);border-radius:8px;padding:4px 6px;background:#fff;min-height:36px;cursor:text}.tgbox:focus-within{border-color:var(--ink)}
+.tgbox #f-tags{display:contents}.tgbox .tg{border:none;background:#ECECEF;color:var(--ink);padding:4px 9px;font-size:12.5px;border-radius:7px}.tgbox .tg i{font-style:normal;color:var(--sub);margin-left:2px}
+.tgbox input{flex:1 1 90px;min-width:90px;border:none;outline:none;background:none;height:26px;font:inherit;font-size:13.5px;padding:0 4px;color:var(--ink)}
+.tgopt{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-bottom:5px}.tgopt button{flex:none;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:7px;min-height:30px;padding:3px 10px;font-size:12.5px;cursor:pointer}.tgopt button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cfl{display:flex;justify-content:space-between;align-items:center;min-height:22px;margin-bottom:3px}.cfl label{font-size:11px;font-weight:600;color:var(--sub)}
+.pzs{display:flex;align-items:center;gap:2px;font-size:11px;color:var(--sub)}.pzs button{border:none;background:none;color:var(--sub);font-size:12px;font-weight:600;padding:3px 8px;min-height:24px;border-radius:6px;cursor:pointer}.pzs button[aria-pressed=true]{background:var(--ink);color:#fff}
 .cfxs{display:flex;flex-wrap:wrap;gap:6px}.cfxs .cfx{border:1px solid var(--rule);border-radius:8px;padding:0 9px}
 .cfxs .cfx[open]{flex:1 1 100%;padding-bottom:10px}.cfxs .cfx summary{padding:6px 0;font-size:12px;gap:6px;font-weight:600}.cfxs .cfx summary span{max-width:110px;font-size:12px}.cfxs .cfx summary span:empty{display:none}
 @media (max-width:760px){ .modal:has(.cf){padding:0}.dlg:has(.cf){max-height:100dvh}.cf{height:100%;max-height:none}.cf .cfh{padding-top:calc(8px + env(safe-area-inset-top))}.cf .cff{padding-bottom:calc(8px + env(safe-area-inset-bottom))} }
@@ -1150,6 +1155,40 @@ function lotVal(id, date){
   return l.id;
 }
 var CF_NOPIC = '<span>\uD83D\uDCF7<br>Foto</span>';
+/* Tipo de carta: se escribe, salen las etiquetas y Enter pone la marcada */
+function cfTag(t){ return '<button type="button" class="tg on" data-a="tgrm" data-v="' + esc(t) + '" aria-label="Quitar ' + esc(t) + '">' + esc(t) + ' <i>\u00d7</i></button>'; }
+function cfPlain(t){ return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+function cfTagList(){
+  var i = document.getElementById('f-tagin'), q = cfPlain(i.value); if (q === 'rc') q = 'rookie'; var on = readTags(document.getElementById('f-tags')), all = allTags();
+  var l = all.filter(function(t){ return on.indexOf(t) < 0 && cfPlain(t).indexOf(q) >= 0; });
+  if (q) l.sort(function(a, b){ return (cfPlain(a).indexOf(q) ? 1 : 0) - (cfPlain(b).indexOf(q) ? 1 : 0); });
+  var o = l.map(function(t){ return { v: t, n: t }; }), ex = all.concat(on).some(function(t){ return cfPlain(t) === q; });
+  if (q && !ex) o.push({ v: i.value.trim(), n: 'Crear \u00ab' + i.value.trim() + '\u00bb' });
+  return o;
+}
+function cfTagDraw(ix){
+  var b = document.getElementById('f-tagopt'); if (!b) return; var o = cfTagList(), lo = document.getElementById('f-tagin').value.trim() ? 0 : -1; ix = Math.max(lo, Math.min(ix == null ? lo : ix, o.length - 1)); b.dataset.ix = ix; b.hidden = !o.length;
+  b.innerHTML = o.map(function(x, n){ return '<button type="button" tabindex="-1" data-a="tgpick" data-v="' + esc(x.v) + '" class="' + (n === ix ? 'on' : '') + '">' + esc(x.n) + '</button>'; }).join('');
+  var c = b.querySelector('.on'); if (c) b.scrollLeft = Math.max(0, c.offsetLeft - b.offsetLeft - 40);
+}
+function cfTagAdd(v){
+  var box = document.getElementById('f-tags'), i = document.getElementById('f-tagin'); if (!box || !v) return;
+  if (readTags(box).indexOf(v) < 0) box.insertAdjacentHTML('beforeend', cfTag(v));
+  i.value = ''; i.placeholder = 'A\u00f1adir\u2026'; cfSync(true); if (document.activeElement === i) cfTagDraw();
+}
+function cfTagBind(){
+  var i = document.getElementById('f-tagin'), b = document.getElementById('f-tagopt'); if (!i) return;
+  i.addEventListener('focus', function(){ cfTagDraw(); }); i.addEventListener('input', function(){ cfTagDraw(); });
+  i.addEventListener('blur', function(){ b.hidden = true; });
+  b.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  i.parentNode.addEventListener('click', function(e){ if (e.target === i.parentNode || e.target.id === 'f-tags') i.focus(); });
+  i.addEventListener('keydown', function(e){
+    var ix = +b.dataset.ix;
+    if (e.key === 'Enter' || (e.key === 'Tab' && i.value.trim())) { e.preventDefault(); var o = cfTagList()[ix]; if (o) cfTagAdd(o.v); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); cfTagDraw(ix + 1); } else if (e.key === 'ArrowUp') { e.preventDefault(); cfTagDraw(ix - 1); }
+    else if (e.key === 'Backspace' && !i.value) { var l = document.getElementById('f-tags').lastElementChild; if (l) { l.remove(); cfSync(true); cfTagDraw(); } }
+  });
+}
 function pzForm(n){ return n === 'psa' || n === 'raw'; }
 /* Tirada solo si es numerada; certificado solo si es PSA (o si ya ten\u00eda uno) */
 function cfSync(tocada){
@@ -1174,12 +1213,11 @@ function ficha(c){
     '<div class="fld"><span class="sr">Estado</span>' + segc('f-st', [['holding', 'Cartera'], ['listed', 'En venta'], ['grading', 'En gradeo'], ['sold', 'Vendida']], st) + '</div>' +
     '<div class="cfsale" id="f-sale"' + (sold ? '' : ' hidden') + '><div class="cft">Venta</div><div class="grid3">' + fld('v-p', 'Venta/ud (\u20ac)', e.sellPrice || '', 'text', DEC) + fld('v-f', 'Fecha venta', e.sellDate || today(), 'date') + fld('v-to', 'Comprador', e.soldTo || '') + fld('v-fee', 'Comisi\u00f3n (%)', e.platformFee || '', 'text', DEC) + fld('v-sh', 'Env\u00edo (\u20ac)', e.shippingCost || '', 'text', DEC) + '</div>' +
       '<div class="fld"><label>\u00bfD\u00f3nde se ha vendido?</label><div class="platg sm">' + SELL_P.map(function(x){ return '<button type="button" class="' + (x === (e.platform || '') ? 'on' : '') + '" data-a="vplat" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><input type="hidden" id="v-ch" value="' + esc(e.platform || '') + '"></div></div>' +
-    '<div class="fld"><label>\u00bfPara qu\u00e9 es?</label>' + segc('f-neg', NEG.map(function(n){ return [n.id === 'none' ? '' : n.id, esc(n.id === 'geek' ? 'Subasta Geek' : n.n), n.c]; }), neg0).replace('class="segc"', 'class="segc segw"') + '</div>' +
-    '<div class="fld" id="f-pzw"' + (pzForm(neg0) || e.plazo ? '' : ' hidden') + '><span class="sr">Plazo</span>' + segc('f-pz', [['corto', 'Corto'], ['medio', 'Medio'], ['largo', 'Largo'], ['', 'Sin plazo']], e.plazo || '') + '</div>' +
+    '<div class="fld"><div class="cfl"><label>\u00bfPara qu\u00e9 es?</label><span class="pzs" id="f-pzw" role="group" aria-label="Plazo"' + (pzForm(neg0) || e.plazo ? '' : ' hidden') + '>Plazo' + [['corto', 'Corto'], ['medio', 'Medio'], ['largo', 'Largo']].map(function(x){ return '<button type="button" data-a="pztog" data-v="' + x[0] + '" aria-pressed="' + (e.plazo === x[0]) + '">' + x[1] + '</button>'; }).join('') + '<input type="hidden" id="f-pz" value="' + esc(e.plazo || '') + '"></span></div>' + segc('f-neg', NEG.map(function(n){ return [n.id === 'none' ? '' : n.id, esc(n.id === 'geek' ? 'Subasta Geek' : n.n), n.c]; }), neg0).replace('class="segc"', 'class="segc segw"') + '</div>' +
     '<div class="cf3">' + sfld('f-cat', 'Categor\u00eda', '<option value="">Sin deporte</option>' + catOptions(e.category, false)) + fld('f-series', 'Serie / Set', e.series || '') + sfld('f-cond', 'Condici\u00f3n', condOpts.map(function(x){ return '<option' + sel(x, cond) + '>' + esc(x) + '</option>'; }).join('')) +
       lotFld('f-lot', '<option value="">Sin lote</option>', e.lotId).replace('class="fld"', 'class="fld c2"') + fld('f-brand', 'Marca', e.brand || '', 'text', ' list="dl-brand"') +
       fld('f-player', 'Jugador', e.player || '', 'text', ' list="dl-player"') + fld('f-team', 'Equipo', e.team || '', 'text', ' list="dl-team"') + fld('f-league', 'Liga', e.league || '', 'text', ' list="dl-league"') + '</div>' +
-    '<div class="fld"><label>Tipo de carta</label><div class="tgs" id="f-tags">' + allTags().map(function(t, i){ return tagChip(t, have.indexOf(t) >= 0, 'f' + i); }).join('') + '</div>' + (sug.length ? '<p class="sub" id="f-sug" style="margin:4px 0 0;font-size:12px">Por el nombre parece: ' + sug.map(function(t){ return '<button type="button" class="linkbtn" data-a="tgsug" data-v="' + esc(t) + '">+ ' + esc(t) + '</button>'; }).join(' ') + '</p>' : '') + '</div>' +
+    '<div class="fld"><label for="f-tagin">Tipo de carta</label><div class="tgopt" id="f-tagopt" hidden></div><div class="tgbox"><span id="f-tags">' + have.map(cfTag).join('') + '</span><input id="f-tagin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="' + (have.length ? 'A\u00f1adir\u2026' : 'Escribe: rookie, auto, patch\u2026') + '"></div>' + (sug.length ? '<p class="sub" id="f-sug" style="margin:4px 0 0;font-size:12px">Por el nombre parece: ' + sug.map(function(t){ return '<button type="button" class="linkbtn" data-a="tgsug" data-v="' + esc(t) + '">+ ' + esc(t) + '</button>'; }).join(' ') + '</p>' : '') + '</div>' +
     '<div class="grid2" id="f-nc">' + fld('f-numto', 'Tirada (/n\u00famero)', e.numberedTo || '', 'text', ' inputmode="numeric" placeholder="25, 99, 150\u2026"') + fld('f-cert', 'N\u00ba de certificado PSA', e.cert || '') + '</div>' +
     dlist('dl-league', 'league') + dlist('dl-brand', 'brand') + dlist('dl-player', 'player') + dlist('dl-team', 'team') +
     '<div class="cfxs"><details class="cfx"><summary>\uD83D\uDCB8 Gastos<span id="g-tot">' + (extra(e) ? eu(extra(e)) : '') + '</span></summary><p class="sub" style="margin:0 0 8px;font-size:12px">PSA, env\u00edos\u2026 Se suman al coste de la carta y se descuentan de la ganancia. Tambi\u00e9n en CromoVault.</p><div id="f-gastos"></div></details>';
@@ -1192,7 +1230,7 @@ function ficha(c){
   modal(h);
   MD.dataset.id = c ? c.id : ''; MD._cam = (e.camino || []).map(function(x){ return Object.assign({}, x); }); MD._fav = !!e.isFavorite;
   var g = document.getElementById('f-gastos'); if (g) g.innerHTML = gastosHTML();
-  cfSync(); var x = MD.querySelector('.xbtn'); if (x) x.focus();
+  cfTagBind(); cfSync(); var x = MD.querySelector('.xbtn'); if (x) x.focus();
 }
 
 function readFicha(){
@@ -1209,6 +1247,7 @@ function readFicha(){
   c.location = fv('f-loc'); if (MD._cam) c.camino = MD._cam.slice(); c.isFavorite = !!MD._fav;
   if (c.status !== 'sold' && old && old.status === 'sold') { c.sellPrice = ''; c.sellDate = ''; }
   c.league = fv('f-league'); c.brand = fv('f-brand'); c.numberedTo = fv('f-numto').replace(/^\//, '');
+  if (fv('f-tagin')) { var pend = cfTagList()[0]; if (pend) cfTagAdd(pend.v); }
   var tg = readTags(document.getElementById('f-tags'));
   if (c.numberedTo === '1') { if (tg.indexOf('1/1') < 0) tg.push('1/1'); } else if (num(c.numberedTo) > 1 && tg.indexOf('Numerada') < 0) tg.push('Numerada');
   c.tags = tg;
@@ -1778,7 +1817,7 @@ function tgToggle(k){ var b = MD && MD.querySelector('[data-a="tgl"][data-k="' +
 function tgAdd(){ var inp = document.getElementById('f-tagnew'), box = document.getElementById('f-tags'); if (!inp || !box) return; var v = inp.value.trim(); if (!v) return;
   var ex = Array.prototype.find.call(box.querySelectorAll('.tg'), function(b){ return b.getAttribute('data-v').toLowerCase() === v.toLowerCase(); });
   if (ex) { ex.classList.add('on'); } else box.insertAdjacentHTML('beforeend', tagChip(v, true, 'n' + Date.now())); inp.value = ''; }
-function tgSug(v){ var box = document.getElementById('f-tags'); if (!box) return; var ex = Array.prototype.find.call(box.querySelectorAll('.tg'), function(b){ return b.getAttribute('data-v') === v; }); if (ex) ex.classList.add('on'); else box.insertAdjacentHTML('beforeend', tagChip(v, true, 'n' + Date.now()));
+function tgSug(v){ if (document.getElementById('f-tagin')) { cfTagAdd(v); return; } var box = document.getElementById('f-tags'); if (!box) return; var ex = Array.prototype.find.call(box.querySelectorAll('.tg'), function(b){ return b.getAttribute('data-v') === v; }); if (ex) ex.classList.add('on'); else box.insertAdjacentHTML('beforeend', tagChip(v, true, 'n' + Date.now()));
   var s = MD.querySelector('[data-a="tgsug"][data-v="' + v.replace(/"/g, '\\"') + '"]'); if (s) s.remove(); }
 
 /* ========= Estudio ========= */
@@ -2347,6 +2386,9 @@ function act(a, d){
     case 'estinv': S.backEst = true; S.view = 'inv'; S.q = d.v.charAt(0) === '(' ? '' : d.v; S.neg = ''; S.plazo = 'todo'; S.estado = 'todas'; S.notag = false; S.chk = {}; render(); window.scrollTo(0, 0); break;
     case 'tgl': tgToggle(d.k); cfSync(true); break;
     case 'tgadd': tgAdd(); break;
+    case 'tgrm': (function(){ var t = MD.querySelector('#f-tags [data-v="' + CSS.escape(d.v) + '"]'); if (t) t.remove(); cfSync(true); })(); break;
+    case 'tgpick': cfTagAdd(d.v); break;
+    case 'pztog': (function(){ var h3 = document.getElementById('f-pz'); h3.value = h3.value === d.v ? '' : d.v; MD.querySelectorAll('[data-a="pztog"]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === h3.value); }); })(); break;
     case 'tgsug': tgSug(d.v); cfSync(true); break;
     case 'estdim': S.estDim = d.v; S.estSel = null; S.estLimit = 10; S.estQ = ''; render(); break;
     case 'estqclear': S.estQ = ''; render(); var q2 = document.getElementById('eq'); if (q2) q2.focus(); break;
@@ -2458,7 +2500,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '6.9';
+var APP_VERSION = '7.0';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
