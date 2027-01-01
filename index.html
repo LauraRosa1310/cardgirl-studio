@@ -652,6 +652,8 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 .asgbtns.pz .asgb{justify-content:center;background:#F3F7FC;border-color:#CFE0F3;color:#004D98}.asgb.ghost{background:#fff!important;color:#5E5A55!important}
 .nbp.nopz{font-size:12px;color:#8A8F98;padding:6px 2px}
 @media (max-width:560px){.asgcard img,.asgnoimg{width:90px;height:126px}}
+.side .sheet{display:flex;align-items:center;gap:8px;margin-top:8px;height:38px;padding:0 10px;border:1px solid #D9DCE1;border-radius:8px;color:#1F2328;font-weight:600;font-size:13px;text-decoration:none;background:#fff}
+.side .sheet:hover{border-color:#1E8E3E;color:#1E8E3E}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -888,11 +890,13 @@ function topbar(){
     '<div class="right"><button class="btn red sm" data-a="new">A\u00f1adir carta</button><button class="btn ghost sm" data-a="menu">M\u00e1s</button></div></header>';
 }
 
+var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1AV1zWmvOAoH5_ESEKi88L1gXH3uFfzIcUp2F0FStNMM/edit';
+function sheetLink(){ return '<a class="sheet" href="' + SHEET_URL + '" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2" fill="#1E8E3E"/><path d="M7 8h10M7 12h10M7 16h10M12 8v10" stroke="#fff" stroke-width="1.6"/></svg><span>Ver en Google Sheets</span></a>'; }
 function sidebar(){
   var invU = inv().filter(function(c){ return !isSold(c); });
   var h = '<nav class="side' + (S.drawer ? ' open' : '') + '" aria-label="Men\u00fa"><div class="brand">The Card Girl<span>Studio</span></div>';
   h += VIEWS.map(function(v){ var n = v[0] === 'dash' ? hoyCount() : v[0] === 'psa' ? psaPending().length : 0; return '<button class="nv' + (S.view === v[0] ? ' on' : '') + '" data-a="go" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '><span>' + v[1] + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>'; }).join('');
-  h += '<button class="add" data-a="new">A\u00f1adir carta</button><button class="who" data-a="menu">' + esc(S.user && S.user.email || '') + ' \u00b7 M\u00e1s</button></nav>';
+  h += '<button class="add" data-a="new">A\u00f1adir carta</button>' + sheetLink() + '<button class="who" data-a="menu">' + esc(S.user && S.user.email || '') + ' \u00b7 M\u00e1s</button></nav>';
   if (S.drawer) h += '<div class="drawerbg" data-a="drawer"></div>';
   return h;
 }
@@ -2402,7 +2406,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '6.6';
+var APP_VERSION = '6.7';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
