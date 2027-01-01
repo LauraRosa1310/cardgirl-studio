@@ -667,6 +667,10 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 .tgopt{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-bottom:5px}.tgopt button{flex:none;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:7px;min-height:30px;padding:3px 10px;font-size:12.5px;cursor:pointer}.tgopt button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .cfl{display:flex;justify-content:space-between;align-items:center;min-height:22px;margin-bottom:3px}.cfl label{font-size:11px;font-weight:600;color:var(--sub)}
 .pzs{display:flex;align-items:center;gap:2px;font-size:11px;color:var(--sub)}.pzs button{border:none;background:none;color:var(--sub);font-size:12px;font-weight:600;padding:3px 8px;min-height:24px;border-radius:6px;cursor:pointer}.pzs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dupf h3,.mesf h3{margin:16px 0 4px;font-size:15px}.dupr{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}.dupr>input{width:20px;height:20px;margin-top:2px;flex:none}.dupr>div{min-width:0;flex:1}.dupr small{display:block;color:var(--sub);font-size:12px}.dupk{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;font-size:12.5px}.dupk .inp{flex:1 1 130px;max-width:240px;height:34px}
+.mesk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mesk>div{background:#F4F4F6;border-radius:9px;padding:9px 12px;display:flex;flex-direction:column}.mesk span,.mesk small{font-size:12px;color:var(--sub)}.mesk b{font-size:19px}.mesf ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}.mesf p.sub{font-size:12px;margin:0 0 6px}
+.mesf table{width:100%;border-collapse:collapse;font-size:12.5px}.mesf th{font-size:11px;color:var(--sub);font-weight:600}.mesf th,.mesf td{text-align:right;padding:6px 0 6px 6px;border-bottom:1px solid var(--rule)}.mesf th:first-child,.mesf td:first-child{text-align:left;padding-left:0}
+.mesfoot{position:sticky;bottom:-22px;background:#fff;padding:12px 0 22px;margin-bottom:-22px}
 .cfxs{display:flex;flex-wrap:wrap;gap:6px}.cfxs .cfx{border:1px solid var(--rule);border-radius:8px;padding:0 9px}
 .cfxs .cfx[open]{flex:1 1 100%;padding-bottom:10px}.cfxs .cfx summary{padding:6px 0;font-size:12px;gap:6px;font-weight:600}.cfxs .cfx summary span{max-width:110px;font-size:12px}.cfxs .cfx summary span:empty{display:none}
 @media (max-width:760px){ .modal:has(.cf){padding:0}.dlg:has(.cf){max-height:100dvh}.cf{height:100%;max-height:none}.cf .cfh{padding-top:calc(8px + env(safe-area-inset-top))}.cf .cff{padding-bottom:calc(8px + env(safe-area-inset-bottom))} }
@@ -737,7 +741,7 @@ var CANALES = ['Geek', 'Vinted', 'Wallapop', 'WhatsApp', 'Instagram', 'Card show
 var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 var S = { authChecked: false, user: null, authErr: '', ready: false, loadErr: '',
-  cards: [], lots: [], aps: [], brs: [], cajas: [], mbr: [], estQ: '', selMode: false, sortF: 'recent', lotF: '', favF: false, psaF: false, locF: '', yF: '', mF: '', gridV: (function(){ try { return !!localStorage.getItem('cgs2_grid'); } catch(e){ return false; } })(), cajTab: 'guardar', brkTab: 'mis', cybTab: 'guardar', estDim: 'tag', estF: [], estSel: null, estSort: 'k', estDir: -1, estLimit: 10, estMode: 'tabla', estSelTab: 'left', backEst: false, estCol: false, dPer: 'todo', dLot: '', notag: false, fold: (function(){ try { return JSON.parse(localStorage.getItem('cgs2_fold') || '{}'); } catch(e){ return {}; } })(), rbs: [], psa: [], psaTab: 'proc', psaQ: '', lotQ: '', lotNeg: '',
+  cards: [], lots: [], aps: [], brs: [], cajas: [], mbr: [], estQ: '', selMode: false, sortF: 'recent', lotF: '', favF: false, psaF: false, locF: '', yF: '', mF: '', gridV: (function(){ try { return !!localStorage.getItem('cgs2_grid'); } catch(e){ return false; } })(), cajTab: 'guardar', brkTab: 'mis', cybTab: 'guardar', estDim: 'tipo', estF: [], estSel: null, estSort: 'k', estDir: -1, estLimit: 10, estMode: 'tabla', estSelTab: 'left', backEst: false, estCol: false, dPer: 'todo', dLot: '', notag: false, fold: (function(){ try { return JSON.parse(localStorage.getItem('cgs2_fold') || '{}'); } catch(e){ return {}; } })(), rbs: [], psa: [], psaTab: 'proc', psaQ: '', lotQ: '', lotNeg: '',
   view: 'dash', invTab: 'cartas', sel: null, drawer: false, cfg: {}, plazo: 'todo', neg: '', estado: 'cartera', cat: '', q: '', limit: 80,
   chk: {}, lotSel: null, perTab: 'ap', openRow: null,
   colTab: 'psa', colCat: '', colQ: '', colView: 'gal', anaYear: 'todo' };
@@ -1821,7 +1825,131 @@ function tgSug(v){ if (document.getElementById('f-tagin')) { cfTagAdd(v); return
   var s = MD.querySelector('[data-a="tgsug"][data-v="' + v.replace(/"/g, '\\"') + '"]'); if (s) s.remove(); }
 
 /* ========= Estudio ========= */
-var EST_DIM = [['tag', 'Etiquetas'], ['player', 'Jugador'], ['team', 'Equipo'], ['league', 'Liga'], ['brand', 'Marca'], ['series', 'Colecci\u00f3n'], ['category', 'Deporte']];
+var EST_DIM = [['tipo', 'Tipo'], ['tag', 'Etiquetas'], ['player', 'Jugador'], ['team', 'Equipo'], ['league', 'Liga'], ['brand', 'Marca'], ['series', 'Colecci\u00f3n'], ['category', 'Deporte']];
+/* Tipo principal: cada carta cuenta una sola vez, por lo que m\u00e1s pesa. Numerada solo manda si no es auto ni parche. */
+function tipoP(c){
+  var t = tagsOf(c), has = function(x){ return t.indexOf(x) >= 0; }; if (!t.length) return '(sin etiqueta)';
+  var num1 = has('Numerada') || num(c.numberedTo) > 1, pat = t.some(function(x){ return /^Patch/.test(x); });
+  if (has('1/1') || String(c.numberedTo) === '1') return '1/1';
+  if (has('Auto') && pat) return 'Auto con parche';
+  if (has('Auto')) return num1 ? 'Auto numerado' : 'Auto';
+  if (pat) return num1 ? 'Parche numerado' : 'Parche';
+  if (has('Case hit') || has('SSP')) return 'Case hit / SSP';
+  if (num1) return has('Rookie') ? 'Rookie numerada' : 'Solo numerada';
+  return has('Rookie') ? 'Rookie' : has('Paralela') ? 'Paralela' : has('Insert') ? 'Insert' : has('Base') ? 'Base' : '(sin tipo)';
+}
+
+/* ========= Nombres repetidos (mismo equipo o jugador escrito de dos formas) ========= */
+var DUP_F = [['player', 'Jugadores'], ['team', 'Equipos'], ['league', 'Ligas'], ['brand', 'Marcas'], ['series', 'Colecciones']];
+var DUP_AL = { 'barca': 'barcelona', 'fcb barcelona': 'barcelona', 'psg': 'paris saint germain', 'paris sg': 'paris saint germain', 'man city': 'manchester city', 'man united': 'manchester united', 'man utd': 'manchester united', 'manchester utd': 'manchester united', 'juve': 'juventus', 'atleti': 'atletico madrid', 'atletico de madrid': 'atletico madrid', 'inter milan': 'inter', 'internazionale': 'inter', 'bayern': 'bayern munich', 'bayern munchen': 'bayern munich', 'spurs': 'tottenham', 'tottenham hotspur': 'tottenham', 'epl': 'premier league', 'premier': 'premier league', 'la liga': 'laliga', 'ucl': 'champions league', 'champions': 'champions league', 'uefa champions league': 'champions league' };
+function dupKey(f, v){ var k = noAcc(v).replace(/[^a-z0-9]+/g, ' ').trim(); if (f === 'team') k = k.replace(/\b(fc|cf|afc|club)\b/g, ' ').replace(/\s+/g, ' ').trim() || k; if (f === 'team' || f === 'league') k = DUP_AL[k] || k; return f === 'series' || f === 'brand' ? k.replace(/ /g, '') : k; }
+function lev(a, b){ var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j; for (i = 1; i <= a.length; i++) { var d = p[0]; p[0] = i; for (j = 1; j <= b.length; j++) { var t = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = t; } } return p[b.length]; }
+function dupNo(){ try { return JSON.parse(localStorage.getItem('cgs2_nodup') || '{}'); } catch(e){ return {}; } }
+function dupGroups(){
+  var sig = JSON.stringify(dupNo()) + DUP_F.map(function(F){ var m = {}; S.cards.forEach(function(c){ var v = c[F[0]]; if (v) m[v] = (m[v] || 0) + 1; }); return JSON.stringify(m); }).join('');
+  if (dupGroups.s === sig) return dupGroups.r; dupGroups.s = sig; return dupGroups.r = dupCalc();
+}
+function dupCalc(){
+  var out = [], no = dupNo();
+  DUP_F.forEach(function(F){ var f = F[0], cnt = {}, by = {};
+    S.cards.forEach(function(c){ var v = String(c[f] || ''); if (v.trim()) cnt[v] = (cnt[v] || 0) + 1; });
+    Object.keys(cnt).forEach(function(v){ var k = dupKey(f, v); if (k) (by[k] = by[k] || []).push(v); });
+    function push(vs, sure){ vs = vs.slice().sort(function(a, b){ return sure ? cnt[b] - cnt[a] || b.length - a.length : b.length - a.length; }); var id = f + '|' + vs.slice().sort().join('|'); if (!no[id]) out.push({ f: f, n: F[1], id: id, sure: sure, v: vs.map(function(x){ return { v: x, n: cnt[x] }; }) }); }
+    var ks = Object.keys(by); ks.forEach(function(k){ if (by[k].length > 1) push(by[k], true); });
+    var fem = /\b(fem\w*|women|w)\b/, dig = function(x){ return x.replace(/\D/g, ''); };
+    for (var i = 0; i < ks.length; i++) for (var j = i + 1; j < ks.length; j++) { var a = ks[i], b = ks[j], m = Math.min(a.length, b.length), hit = false;
+      if (dig(a) !== dig(b) || fem.test(a) !== fem.test(b)) continue;
+      if (m >= 5 && Math.abs(a.length - b.length) <= 2) hit = lev(a, b) <= (m >= 9 ? 2 : 1);
+      if (!hit && f === 'player' && m >= 4) { var sh = a.length < b.length ? a : b, lo = sh === a ? b : a, sw = sh.split(' '), lw = lo.split(' ');
+        if (sw.length < lw.length && sw.every(function(w){ return lw.indexOf(w) >= 0; })) hit = ks.filter(function(x){ var xw = x.split(' '); return x !== sh && sw.every(function(w){ return xw.indexOf(w) >= 0; }); }).length === 1;
+        else if (sw.length >= 2 && lw.length >= 2 && sw[sw.length - 1] === lw[lw.length - 1] && (sw[0].length === 1 || lw[0].length === 1) && sw[0][0] === lw[0][0]) hit = true; }
+      if (hit) push([by[a][0], by[b][0]], false); }
+  });
+  return out;
+}
+function dupForm(){
+  var g = dupGroups(); if (!g.length) { toast('No he encontrado nombres repetidos'); return; }
+  var h = '<div class="dupf"><h2>Nombres repetidos</h2><p class="sub" style="margin:-6px 0 12px">El mismo jugador o equipo escrito de dos formas. Elige con qu\u00e9 nombre se quedan y toca Unir. No se borra ninguna carta: solo se cambia el nombre.</p>', last = '';
+  g.forEach(function(x, i){ if (x.n !== last) { h += '<h3>' + x.n + '</h3>'; last = x.n; }
+    h += '<div class="dupr" data-i="' + i + '"><input type="checkbox" id="dp' + i + '"' + (x.sure ? ' checked' : '') + '><div><label for="dp' + i + '">' + x.v.map(function(y){ return '<b>' + esc(y.v) + '</b> <span class="mut">(' + y.n + ')</span>'; }).join(' \u00b7 ') + '</label>' + (x.sure ? '' : '<small>Se parecen. Comprueba que sea lo mismo antes de marcarlo.</small>') +
+      '<div class="dupk"><span class="sub">Dejar como</span><select class="inp" id="dk' + i + '" aria-label="Nombre final">' + x.v.map(function(y){ return '<option>' + esc(y.v) + '</option>'; }).join('') + '</select><button type="button" class="linkbtn" data-a="dupno" data-ix="' + i + '">No es lo mismo</button></div></div></div>'; });
+  modal(h + '</div><div class="foot"><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="dupsave">Unir los marcados</button></div>'); MD._dup = g;
+}
+function dupSave(){
+  var ch = {}, n = 0;
+  MD._dup.forEach(function(x, i){ var cb = document.getElementById('dp' + i); if (!cb || !cb.checked) return; n++; var to = document.getElementById('dk' + i).value; x.v.forEach(function(y){ if (y.v !== to) (ch[x.f] = ch[x.f] || {})[y.v] = to; }); });
+  if (!n) { toast('Marca al menos uno.'); return; }
+  /* si A pasa a B y B pasa a C, A acaba en C */
+  Object.keys(ch).forEach(function(f){ Object.keys(ch[f]).forEach(function(k){ var t = ch[f][k], i = 0; while (ch[f][t] && ch[f][t] !== k && i++ < 9) t = ch[f][t]; ch[f][k] = t; }); });
+  var out = []; S.cards.forEach(function(c){ var u = null; Object.keys(ch).forEach(function(f){ var t = ch[f][String(c[f] || '')]; if (t && t !== c[f]) { u = u || Object.assign({}, c); u[f] = t; } }); if (u) out.push(u); });
+  closeModal(); saveMany(out); toast(pl(n, 'nombre unido', 'nombres unidos') + ' en ' + pl(out.length, 'carta', 'cartas'));
+}
+
+/* ========= Resumen del mes (PDF) ========= */
+var MESL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function mesN(m){ return MESL[+m.slice(5, 7) - 1] + ' de ' + m.slice(0, 4); }
+function mesDe(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+/* El mes que toca: el \u00faltimo d\u00eda ya es el actual; antes, el anterior */
+function mesListo(){ var n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); return t.getMonth() !== n.getMonth() ? mesDe(n) : mesDe(new Date(n.getFullYear(), n.getMonth(), 0)); }
+function mesData(m){
+  var all = inv(), b = all.filter(function(c){ return String(c.buyDate || '').slice(0, 7) === m; }), so = all.filter(function(c){ return isSold(c) && String(c.sellDate || '').slice(0, 7) === m; }), sum = function(l, f){ return l.reduce(function(a, c){ return a + f(c); }, 0); };
+  var base = invE(); function grp(f){ var g = {}; base.forEach(function(c){ var k = f(c); if (k && k.charAt(0) !== '(') (g[k] = g[k] || []).push(c); }); return Object.keys(g).map(function(k){ return { k: k, s: gstats(g[k]) }; }); }
+  var tp = grp(tipoP).sort(function(a, x){ var A = a.s.sold >= 3, X = x.s.sold >= 3; return (X - A) || ((x.s.roi == null ? -1e9 : x.s.roi) - (a.s.roi == null ? -1e9 : a.s.roi)) || x.s.hold - a.s.hold; });
+  var top = function(f){ return grp(function(c){ return String(c[f] || '').trim(); }).filter(function(r){ return r.s.sold >= 2 && r.s.real > 0; }).sort(function(a, x){ return x.s.real - a.s.real; }).slice(0, 5); };
+  var hold = all.filter(function(c){ return !isSold(c); }).map(function(c){ return { c: c, t: tipoP(c), v: hasVal(c) ? unitVal(c) * qty(c) : cost(c), real: hasVal(c) }; }).sort(function(a, x){ return x.v - a.v; });
+  var cs = sum(so, cost), g = sum(so, realized), ok = tp.filter(function(r){ return r.s.sold >= 3; });
+  return { m: m, nb: b.length, buy: sum(b, cost), ns: so.length, rec: sum(so, net), g: g, roi: cs ? g / cs * 100 : null, best: so.slice().sort(function(a, x){ return realized(x) - realized(a); }).slice(0, 5), tp: tp, good: ok[0], bad: ok.length > 1 ? ok[ok.length - 1] : null, stuck: tp.slice().sort(function(a, x){ return x.s.hold - a.s.hold; })[0], pl: top('player'), tm: top('team'), hold: hold.slice(0, 10), nt: base.filter(function(c){ return tipoP(c).charAt(0) === '('; }).length };
+}
+function mesSecs(D){
+  var pc = function(x){ return x == null ? '\u2014' : pct(x); }, ty = function(t){ return t.charAt(0) === '(' ? 'Sin etiquetar' : t; };
+  var f = [];
+  if (D.good) f.push('Lo que m\u00e1s te rinde: ' + D.good.k + ' (' + pc(D.good.s.roi) + ' en ' + D.good.s.sold + ' ventas).');
+  if (D.bad) f.push('Lo que menos: ' + D.bad.k + ' (' + pc(D.bad.s.roi) + ' en ' + D.bad.s.sold + ' ventas).');
+  if (D.stuck && D.stuck.s.hold) f.push('Donde tienes m\u00e1s dinero sin vender: ' + D.stuck.k + ' (' + eu(D.stuck.s.hold) + ' en ' + pl(D.stuck.s.left, 'carta', 'cartas') + ').');
+  if (D.nt) f.push(pl(D.nt, 'carta no cuenta', 'cartas no cuentan') + ' por tipo porque ' + (D.nt === 1 ? 'le' : 'les') + ' falta la etiqueta.');
+  var S1 = [];
+  S1.push({ t: 'Qu\u00e9 tipo de carta te renta m\u00e1s', n: 'Cada carta cuenta una sola vez: un auto numerado es auto, no numerada. ' + (etStart() && etMode() === 'nueva' ? 'Desde que empezaste la etapa nueva.' : 'Con todas tus ventas hasta hoy.') + ' * = menos de 3 ventas, a\u00fan no es fiable.', h: ['Tipo', 'Sin vender', 'Vendidas', 'Ganancia', 'Rentab.'], w: [68, 30, 24, 30, 30], r: D.tp.map(function(x){ return [x.k, x.s.left + ' (' + eu(x.s.hold) + ')', String(x.s.sold), x.s.sold ? sg(x.s.real) : '\u2014', x.s.sold ? pc(x.s.roi) + (x.s.sold < 3 ? ' *' : '') : '\u2014']; }) });
+  S1.push({ t: 'Lo mejor que tienes sin vender', n: 'Las 10 de m\u00e1s valor. Si la carta no tiene valor de mercado, uso lo que te cost\u00f3.', h: ['Carta', 'Tipo', 'Valor'], w: [102, 50, 30], r: D.hold.map(function(x){ return [title(x.c), ty(x.t), eu(x.v) + (x.real ? '' : ' (coste)')]; }) });
+  if (D.best.length) S1.push({ t: 'Tus mejores ventas del mes', h: ['Carta', 'Tipo', 'Ganancia'], w: [102, 50, 30], r: D.best.map(function(c){ return [title(c), ty(tipoP(c)), sg(realized(c))]; }) });
+  [['pl', 'Jugadores que m\u00e1s te dan', 'Jugador'], ['tm', 'Equipos que m\u00e1s te dan', 'Equipo']].forEach(function(q){ if (D[q[0]].length) S1.push({ t: q[1], h: [q[2], 'Vendidas', 'Ganancia', 'Rentab.'], w: [98, 24, 30, 30], r: D[q[0]].map(function(x){ return [x.k, String(x.s.sold), sg(x.s.real), pc(x.s.roi)]; }) }); });
+  return { f: f, k: [['Comprado', eu(D.buy), pl(D.nb, 'carta', 'cartas')], ['Cobrado', eu(D.rec), pl(D.ns, 'venta', 'ventas')], ['Ganancia', D.ns ? sg(D.g) : '\u2014', 'de lo vendido'], ['Rentabilidad', pc(D.roi), 'de lo vendido']], s: S1 };
+}
+function pdfLib(){ if (window.jspdf) return Promise.resolve(); if (!pdfLib.p) pdfLib.p = new Promise(function(ok, no){ var e = document.createElement('script'); e.src = 'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js'; e.integrity = 'sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3'; e.crossOrigin = 'anonymous'; e.onload = ok; e.onerror = function(){ pdfLib.p = null; no(new Error('lib')); }; document.head.appendChild(e); }); return pdfLib.p; }
+function mesForm(m){
+  m = m || mesListo(); var ms = {}; ms[mesListo()] = 1; ms[mesDe(new Date())] = 1; ms[m] = 1; inv().forEach(function(c){ [c.buyDate, isSold(c) ? c.sellDate : ''].forEach(function(d){ var x = String(d || '').slice(0, 7); if (/^\d{4}-\d{2}$/.test(x) && x <= mesDe(new Date())) ms[x] = 1; }); });
+  var X = mesSecs(mesData(m));
+  modal('<div class="mesf"><h2>Resumen del mes</h2><div class="fld"><label for="ms-m">Mes</label><select id="ms-m" class="inp" data-c="mesm">' + Object.keys(ms).sort().reverse().slice(0, 24).map(function(x){ return '<option value="' + x + '"' + sel(x, m) + '>' + mesN(x) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="mesk">' + X.k.map(function(k){ return '<div><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; }).join('') + '</div>' + (X.f.length ? '<ul>' + X.f.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+    X.s.map(function(q){ return '<h3>' + q.t + '</h3>' + (q.n ? '<p class="sub">' + q.n + '</p>' : '') + (q.r.length ? '<table><thead><tr>' + q.h.map(function(t){ return '<th>' + t + '</th>'; }).join('') + '</tr></thead><tbody>' + q.r.map(function(r){ return '<tr>' + r.map(function(t){ return '<td>' + esc(t) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '<p class="sub">Todav\u00eda no hay datos.</p>'); }).join('') +
+    '</div><div class="foot mesfoot"><button class="btn" data-a="mclose">Cerrar</button><button class="btn ink" data-a="mespdf">Descargar PDF</button></div>');
+  MD.dataset.m = m; pdfLib().catch(function(){});
+}
+function mesPdf(m){
+  var D = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), X = mesSecs(mesData(m)), L = 14, R = 196, y = 20;
+  function tx(t){ return String(t).replace(/\u2212/g, '-').replace(/[\u202f\u00a0]/g, ' ').replace(/\u2014/g, '-').replace(/[\u201c\u201d]/g, '"').replace(/[^\u0000-\u00ff\u20ac]/g, ''); }
+  function need(h){ if (y + h > 284) { D.addPage(); y = 18; } }
+  function fit(t, w){ t = tx(t); if (D.getTextWidth(t) <= w) return t; while (t && D.getTextWidth(t + '...') > w) t = t.slice(0, -1); return t + '...'; }
+  D.setFont('helvetica', 'bold'); D.setFontSize(10); D.setTextColor(165, 0, 68); D.text('THE CARD GIRL STUDIO', L, y); y += 9; D.setFontSize(22); D.setTextColor(20); D.text(tx('Resumen de ' + mesN(m)), L, y); y += 9;
+  X.k.forEach(function(k, i){ var x = L + i * 46; D.setFillColor(244, 244, 246); D.roundedRect(x, y, 43, 22, 2, 2, 'F'); D.setFont('helvetica', 'normal'); D.setFontSize(9); D.setTextColor(100); D.text(tx(k[0]), x + 3, y + 6); D.text(tx(k[2]), x + 3, y + 19); D.setFont('helvetica', 'bold'); D.setFontSize(14); D.setTextColor(20); D.text(tx(k[1]), x + 3, y + 13.5); }); y += 30;
+  D.setFont('helvetica', 'normal'); D.setFontSize(10.5); D.setTextColor(30); X.f.forEach(function(t){ D.splitTextToSize(tx(t), R - L - 5).forEach(function(q, i){ need(6); if (!i) D.text('\u2022', L, y); D.text(q, L + 4, y); y += 5.4; }); }); y += 5;
+  X.s.forEach(function(q){ need(34); D.setFont('helvetica', 'bold'); D.setFontSize(13); D.setTextColor(20); D.text(tx(q.t), L, y); y += 5;
+    D.setFont('helvetica', 'normal'); D.setFontSize(9); D.setTextColor(100); if (q.n) D.splitTextToSize(tx(q.n), R - L).forEach(function(t){ D.text(t, L, y); y += 4.2; }); y += 2;
+    function row(c, hd){ need(7); D.setFont('helvetica', hd ? 'bold' : 'normal'); D.setFontSize(hd ? 9 : 10); D.setTextColor(hd ? 100 : 30); var x = L; c.forEach(function(t, i){ var w = q.w[i], lf = !i || (q.h[i] === 'Tipo'); t = fit(t, w - 2); D.text(t, lf ? x : x + w, y, lf ? undefined : { align: 'right' }); x += w; }); D.setDrawColor(225); D.line(L, y + 2, R, y + 2); y += 6.2; }
+    row(q.h, true); if (!q.r.length) { D.setTextColor(100); D.text(tx('Todav\u00eda no hay datos.'), L, y); y += 6; } q.r.forEach(function(r0){ row(r0); }); y += 6; });
+  return D;
+}
+function mesDown(){
+  var m = MD.dataset.m, nm = 'Resumen ' + mesN(m) + '.pdf';
+  pdfLib().then(function(){ var D = mesPdf(m), f = null; try { localStorage.setItem('cgs2_mes', m); } catch(e){}
+    try { f = new File([D.output('blob')], nm, { type: 'application/pdf' }); } catch(e){}
+    if (f && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).catch(function(e){ if (e && e.name !== 'AbortError') D.save(nm); });
+    D.save(nm); toast('PDF descargado');
+  }).catch(function(){ toast('No se ha podido crear el PDF. Revisa tu conexi\u00f3n.'); });
+}
+function mesBox(){
+  var n = new Date(), m = mesListo(), last = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1).getMonth() !== n.getMonth(), seen = ''; try { seen = localStorage.getItem('cgs2_mes') || ''; } catch(e){}
+  return (last || n.getDate() <= 7) && seen !== m && S.cards.length ? '<div class="tagwarn"><span>\uD83D\uDCC4 Ya tienes el <b>resumen de ' + mesN(m) + '</b>.</span><span class="tools"><button class="btn ink sm" data-a="mes">Ver y descargar</button><button class="btn sm" data-a="mesno">Ahora no</button></span></div>' : '';
+}
 function wentPSA(c){ return !!(lastStep(c, 'psa') || lastStep(c, 'nota') || c.status === 'grading' || (grade(c) && /psa/i.test(c.condition || '')) || tagsOf(c).indexOf('PSA') >= 0); }
 function gstats(l){
   var r = { k: l.length, n: 0, left: 0, sold: 0, inv: 0, rec: 0, real: 0, cs: 0, hold: 0, d: [], psa: 0, gr: [] };
@@ -1837,6 +1965,7 @@ function estGroups(base){
   var g = {}, dim = S.estDim, nm = (EST_DIM.find(function(x){ return x[0] === dim; }) || ['', ''])[1].toLowerCase();
   base.forEach(function(c){ var ks;
     if (dim === 'tag') { ks = tagsOf(c).filter(function(t){ return S.estF.indexOf(t) < 0; }); if (!ks.length) ks = [S.estF.length ? '(ninguna m\u00e1s)' : '(sin etiqueta)']; }
+    else if (dim === 'tipo') ks = [tipoP(c)];
     else if (dim === 'category') ks = [CATM[c.category] || c.category || '(sin deporte)'];
     else ks = [String(c[dim] || '').trim() || '(sin ' + nm + ')'];
     ks.forEach(function(k){ (g[k] = g[k] || []).push(c); }); });
@@ -1892,7 +2021,7 @@ function taggerSave(){
 
 function estView(){
   var unt = tagList().length;
-  var h = '<div class="h1row"><h1>Estudio</h1><div class="tools"><div class="seg" role="group" aria-label="Qu\u00e9 cartas">' + [[false, 'Inventario'], [true, 'Con colecci\u00f3n']].map(function(o){ return '<button data-a="estcol" data-v="' + (o[0] ? '1' : '') + '" class="' + (!!S.estCol === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>';
+  var h = '<div class="h1row"><h1>Estudio</h1><div class="tools"><button class="btn sm" data-a="dup">Repetidos' + (function(){ var n = dupGroups().length; return n ? ' (' + n + ')' : ''; })() + '</button><button class="btn sm" data-a="mes">Resumen del mes</button><div class="seg" role="group" aria-label="Qu\u00e9 cartas">' + [[false, 'Inventario'], [true, 'Con colecci\u00f3n']].map(function(o){ return '<button data-a="estcol" data-v="' + (o[0] ? '1' : '') + '" class="' + (!!S.estCol === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>';
   h += '<div class="estmodes" role="tablist">' + [['tabla', '\uD83D\uDCCB Tabla', 'Por etiqueta, jugador, equipo\u2026'], ['ana', '\uD83D\uDCCA An\u00e1lisis', 'Qu\u00e9 te funciona y si compensa PSA']].map(function(o){ var on = (S.estMode || 'tabla') === o[0]; return '<button role="tab" aria-selected="' + on + '" data-a="estmode" data-v="' + o[0] + '" class="' + (on ? 'on' : '') + '"><b>' + o[1] + '</b><small>' + o[2] + '</small></button>'; }).join('') + '</div>';
   if (unt) h += '<div class="tagwarn"><span><b>' + unt + '</b> ' + (unt === 1 ? 'carta sin etiquetas' : 'cartas sin etiquetas') + ': no cuentan en el Estudio.</span><span class="tools"><button class="btn ink sm" data-a="tgropen">Etiquetar una a una</button><button class="btn sm" data-a="notag">Marcar varias a la vez</button><button class="btn sm" data-a="fill">Autom\u00e1tico</button></span></div>';
   h += etBar();
@@ -1906,6 +2035,7 @@ function estView(){
   rows.sort(function(a, b){ var pa = a.k.charAt(0) === '(' ? 1 : 0, pb = b.k.charAt(0) === '(' ? 1 : 0; if (pa !== pb) return pa - pb; var va = f(a), vb = f(b), r = typeof va === 'string' ? va.localeCompare(vb, 'es') : va - vb; return (r * dir) || a.k.localeCompare(b.k); });
   h += '<section class="acard"><div class="tabs" role="tablist" style="margin-bottom:10px">' + EST_DIM.map(function(d){ return '<button role="tab" data-a="estdim" data-v="' + d[0] + '" class="' + (S.estDim === d[0] ? 'on' : '') + '" aria-selected="' + (S.estDim === d[0]) + '">' + d[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="sub" style="font-size:12px;margin-bottom:6px">Solo cartas que tengan' + (S.estF.length ? '' : ' (elige una o varias para combinarlas)') + ':</div><div class="tgs">' + allTags().map(function(t){ return '<button type="button" class="tg' + (S.estF.indexOf(t) >= 0 ? ' on' : '') + '" data-a="estf" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + (S.estF.length ? '<button class="linkbtn" data-a="estfclear">Quitar filtro</button>' : '') + '</div>';
+  if (S.estDim === 'tipo') h += '<p class="sub" style="font-size:12px;margin:8px 0 0">Cada carta cuenta una sola vez, por lo que m\u00e1s pesa: 1/1, auto con parche, auto, parche, case hit, numerada, rookie, paralela, insert y base. Un auto numerado es auto, no numerada.</p>';
   if (S.estF.length) { var bs = gstats(base); h += '<p style="margin:10px 0 0"><b>' + esc(S.estF.join(' + ')) + '</b>: ' + pl(bs.k, 'carta', 'cartas') + ', quedan ' + bs.left + ', vendidas ' + bs.sold + ' (' + Math.round(bs.pct) + ' %), ganancia <b class="' + cls(bs.real) + '">' + sg(bs.real) + '</b>' + (bs.roi != null ? ', rentabilidad ' + pct(bs.roi) : '') + '.</p>'; }
   h += '</section>';
   h += '<div class="tools" style="justify-content:space-between"><label class="sr" for="eq">Buscar</label><input id="eq" class="inp" type="search" placeholder="\uD83D\uDD0D Buscar ' + esc((dimName === 'Etiquetas' ? 'etiqueta' : dimName).toLowerCase()) + '\u2026" value="' + esc(S.estQ) + '" style="max-width:300px;flex:1"><button class="btn" data-a="fill">Rellenar jugadores y etiquetas</button></div>';
@@ -1929,20 +2059,20 @@ function estDetail(r, dimName){
   h += '<div class="cvtable"><table class="t cvt"><caption class="sr">Cartas</caption><thead><tr><th class="l">Carta</th><th>Coste</th><th>' + (tab === 'sold' ? 'Ganancia' : 'Objetivo') + '</th><th class="c hidem">Estado</th></tr></thead><tbody>' +
     l.slice(0, 80).map(function(c){ var g = isSold(c) ? realized(c) : null; return '<tr class="cvr" data-a="open" data-id="' + esc(c.id) + '"><td class="l"><button class="rowbtn cname" data-a="open" data-id="' + esc(c.id) + '">' + thumb(c) + '<span style="min-width:0"><b>' + esc(title(c)) + '</b><small>' + esc([subt(c), isSold(c) ? 'Vendida ' + fd(c.sellDate) : ''].filter(Boolean).join(' \u00b7 ')) + '</small><span class="showm">' + stBadge(c) + '</span></span></button></td><td class="num"><b>' + eu(cost(c)) + '</b></td><td class="num">' + (g != null ? '<b class="' + cls(g) + '">' + sg(g) + '</b>' : num(c.targetPrice) ? eu(num(c.targetPrice) * qty(c)) : '<span class="mut">\u2014</span>') + '</td><td class="c hidem">' + stBadge(c) + '</td></tr>'; }).join('') + '</tbody></table></div>';
   if (l.length > 80) h += '<p class="sub">Y ' + (l.length - 80) + ' m\u00e1s.</p>';
-  if (r.k.charAt(0) !== '(') h += '<div class="tools"><button class="btn" data-a="estinv" data-v="' + esc(r.k) + '">Abrir en Inventario</button></div>';
+  if (r.k.charAt(0) !== '(' && S.estDim !== 'tipo') h += '<div class="tools"><button class="btn" data-a="estinv" data-v="' + esc(r.k) + '">Abrir en Inventario</button></div>';
   return h;
 }
 function estAna(){
   var all = eCards().filter(function(c){ return S.estCol || c.mode !== 'collection'; }), tagged = all.filter(function(c){ return tagsOf(c).length; }).length;
-  var tg = {}; all.forEach(function(c){ tagsOf(c).forEach(function(t){ (tg[t] = tg[t] || []).push(c); }); });
+  var tg = {}; all.forEach(function(c){ var t = tipoP(c); if (t.charAt(0) !== '(') (tg[t] = tg[t] || []).push(c); });
   var tr = Object.keys(tg).map(function(t){ return { k: t, l: tg[t], s: gstats(tg[t]) }; });
   var h = '';
   if (!tr.length) return h + '<p class="empty">Cuando etiquetes tus cartas ver\u00e1s aqu\u00ed qu\u00e9 tipo te funciona mejor.</p>';
-  function li(r, txt){ return '<button class="anli" data-a="estgo" data-d="tag" data-v="' + esc(r.k) + '"><b>' + esc(r.k) + '</b><span>' + txt + '</span><i>\u203a</i></button>'; }
-  var used = tr.slice().sort(function(a, b){ return b.s.k - a.s.k; }), unusedT = TAGS.filter(function(t){ return !tg[t]; });
+  function li(r, txt){ return '<button class="anli" data-a="estgo" data-d="tipo" data-v="' + esc(r.k) + '"><b>' + esc(r.k) + '</b><span>' + txt + '</span><i>\u203a</i></button>'; }
+  var used = tr.slice().sort(function(a, b){ return b.s.k - a.s.k; });
   var ok = tr.filter(function(r){ return r.s.sold >= 2; }), best = ok.slice().sort(function(a, b){ return b.s.roi - a.s.roi; }), slow = tr.filter(function(r){ return r.s.k >= 3; }).sort(function(a, b){ return a.s.pct - b.s.pct; });
-  h += '<div class="two"><section class="acard"><h2 class="sec">Lo que m\u00e1s tienes</h2>' + used.slice(0, 5).map(function(r){ return li(r, pl(r.s.k, 'carta', 'cartas') + ', quedan ' + r.s.left + ' (' + eu(r.s.hold) + ')'); }).join('') + (unusedT.length ? '<p class="sub" style="margin:8px 0 0">Sin usar todav\u00eda: ' + unusedT.map(esc).join(', ') + '.</p>' : '') + '</section>' +
-    '<section class="acard"><h2 class="sec">Lo que mejor te funciona</h2>' + (best.length ? best.slice(0, 3).map(function(r){ return li(r, '<b class="' + cls(r.s.roi) + '">' + pct(r.s.roi) + '</b> de rentabilidad en ' + pl(r.s.sold, 'venta', 'ventas')); }).join('') + (best.length > 3 ? '<p class="sub" style="margin:10px 0 4px">Lo que peor:</p>' + best.slice(-2).reverse().map(function(r){ return li(r, '<b class="' + cls(r.s.roi) + '">' + pct(r.s.roi) + '</b> en ' + pl(r.s.sold, 'venta', 'ventas')); }).join('') : '') : '<p class="sub">Hace falta vender al menos 2 cartas de una etiqueta para saberlo.</p>') + '</section></div>';
+  h += '<div class="two"><section class="acard"><h2 class="sec">Lo que m\u00e1s tienes</h2>' + used.slice(0, 5).map(function(r){ return li(r, pl(r.s.k, 'carta', 'cartas') + ', quedan ' + r.s.left + ' (' + eu(r.s.hold) + ')'); }).join('') + '</section>' +
+    '<section class="acard"><h2 class="sec">Lo que mejor te funciona</h2>' + (best.length ? best.slice(0, 3).map(function(r){ return li(r, '<b class="' + cls(r.s.roi) + '">' + pct(r.s.roi) + '</b> de rentabilidad en ' + pl(r.s.sold, 'venta', 'ventas')); }).join('') + (best.length > 3 ? '<p class="sub" style="margin:10px 0 4px">Lo que peor:</p>' + best.slice(-2).reverse().map(function(r){ return li(r, '<b class="' + cls(r.s.roi) + '">' + pct(r.s.roi) + '</b> en ' + pl(r.s.sold, 'venta', 'ventas')); }).join('') : '') : '<p class="sub">Hace falta vender al menos 2 cartas de un tipo para saberlo.</p>') + '</section></div>';
   h += '<section class="acard"><h2 class="sec">\u00bfMerece la pena mandarlas a PSA?</h2><p class="sub" style="margin:0 0 10px">Compara lo que ganas con las cartas vendidas que pasaron por PSA frente a las que vendiste en raw, para cada tipo. El coste de PSA ya est\u00e1 descontado.</p>';
   var rowsP = tr.filter(function(r){ return r.k !== 'PSA'; }).map(function(r){ var sold = r.l.filter(isSold), a = sold.filter(wentPSA), b = sold.filter(function(c){ return !wentPSA(c); }), now = r.l.filter(function(c){ return !isSold(c) && (c.status === 'grading' || (lastStep(c, 'psa') && !lastStep(c, 'nota'))); }).length;
     function avg(x){ return x.length ? x.reduce(function(s, c){ return s + realized(c); }, 0) / x.length : null; } function roi(x){ var cs = x.reduce(function(s, c){ return s + cost(c); }, 0); return cs ? x.reduce(function(s, c){ return s + realized(c); }, 0) / cs * 100 : null; }
@@ -1973,6 +2103,7 @@ function dashView(){
   var act = S.dPer !== 'todo' || S.dLot;
   var h = '<div class="h1row" style="border-bottom:none;padding-bottom:0"><div><h1>Dashboard</h1><span class="sub">' + dias[now.getDay()] + ' ' + now.getDate() + ' de ' + MN[now.getMonth()] + '</span></div><div class="dfilt' + (act ? ' on' : '') + '"><label class="sr" for="d-per">Periodo</label><select id="d-per" class="inp" data-c="dper">' + perOpts + '</select><label class="sr" for="d-lot">Lote</label><select id="d-lot" class="inp" data-c="dlot">' + lotOpts + '</select>' + (act ? '<button class="linkbtn" data-a="dclear">Quitar filtro</button>' : '') + '</div></div>' + (etStart() ? etBar() : '<div class="etbar"><button class="btn sm" data-a="etform">\uD83D\uDD04 Empezar etapa nueva</button><span class="sub">Para empezar las cifras de cero (por ejemplo, al volver a Espa\u00f1a) sin borrar nada.</span></div>');
   if (S.cards.length && !S.mig) h += migBox();
+  h += mesBox();
   if (!S.cards.length) return h + '<div class="card"><p style="margin:0 0 10px">' + noCardsMsg() + '</p><div class="tools"><button class="btn ink" data-a="signout">Cerrar sesi\u00f3n</button><button class="btn" data-a="new">A\u00f1adir carta</button></div></div>';
   if (act) h += '<p class="sub" style="margin:-8px 0 0">Filtrando por ' + [S.dPer !== 'todo' ? '<b style="color:var(--ink)">' + esc((function(){ var MN2 = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], v = S.dPer.slice(2); return S.dPer.charAt(0) === 'm' ? MN2[+v.slice(5, 7) - 1] + ' ' + v.slice(0, 4) : S.dPer.charAt(0) === 'q' ? v.slice(5) + ' ' + v.slice(0, 4) : v; })()) + '</b>' : '', S.dLot ? '<b style="color:var(--ink)">' + esc((S.lots.find(function(l){ return l.id === S.dLot; }) || {}).name || '') + '</b>' : ''].filter(Boolean).join(' y ') + '. Las compras cuentan por fecha de compra y las ventas por fecha de venta.</p>';
   var sc = dScope(), so = sc.filter(isSold), hold = sc.filter(function(c){ return !isSold(c); });
@@ -2380,10 +2511,16 @@ function act(a, d){
     case 'bulkpsa': bulkPsaForm(); break;
     case 'savebulkpsa': saveBulkPsa(); break;
     case 'fill': fillForm(); break;
+    case 'dup': dupForm(); break;
+    case 'dupsave': dupSave(); break;
+    case 'dupno': (function(){ var g = MD._dup[+d.ix], no = dupNo(); no[g.id] = 1; try { localStorage.setItem('cgs2_nodup', JSON.stringify(no)); } catch(e){} var w = MD.querySelector('.dupr[data-i="' + d.ix + '"]'); if (w) { w.querySelector('input').checked = false; w.hidden = true; } render(); })(); break;
+    case 'mes': mesForm(); break;
+    case 'mespdf': mesDown(); break;
+    case 'mesno': try { localStorage.setItem('cgs2_mes', mesListo()); } catch(e){} render(); break;
     case 'fillall': MD.querySelectorAll('input[data-how="' + d.v + '"]').forEach(function(x){ x.checked = true; }); break;
     case 'savefill': saveFill(); break;
     case 'rmphoto': (function(){ var i = document.getElementById('f-img'); if (i) i.value = ''; MD.dataset.rmphoto = '1'; setPreview(''); toast('Toca Guardar para quitar la foto'); })(); break;
-    case 'estinv': S.backEst = true; S.view = 'inv'; S.q = d.v.charAt(0) === '(' ? '' : d.v; S.neg = ''; S.plazo = 'todo'; S.estado = 'todas'; S.notag = false; S.chk = {}; render(); window.scrollTo(0, 0); break;
+    case 'estinv': S.backEst = true; S.view = 'inv'; S.q = d.v.charAt(0) === '(' || S.estDim === 'tipo' ? '' : d.v; S.neg = ''; S.plazo = 'todo'; S.estado = 'todas'; S.notag = false; S.chk = {}; render(); window.scrollTo(0, 0); break;
     case 'tgl': tgToggle(d.k); cfSync(true); break;
     case 'tgadd': tgAdd(); break;
     case 'tgrm': (function(){ var t = MD.querySelector('#f-tags [data-v="' + CSS.escape(d.v) + '"]'); if (t) t.remove(); cfSync(true); })(); break;
@@ -2477,6 +2614,7 @@ document.addEventListener('change', function(e){
   if (k === 'locf') { S.locF = t.value; S.limit = 80; render(); return; }
   if (k === 'yf') { S.yF = t.value; S.limit = 80; render(); return; }
   if (k === 'mf') { S.mF = t.value; S.limit = 80; render(); return; }
+  if (k === 'mesm') { mesForm(t.value); return; }
   if (k === 'lotpick') { var ln = document.getElementById(t.id + '-n'); if (ln) { ln.hidden = t.value !== '__new'; if (!ln.hidden) ln.focus(); } return; }
   if (k === 'lotf') { S.lotF = t.value; S.limit = 80; render(); return; }
   if (k === 'sortf') { S.sortF = t.value; S.sortDir = t.value === 'name' || t.value === 'status' ? 1 : -1; render(); return; }
@@ -2500,7 +2638,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '7.0';
+var APP_VERSION = '7.1';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
