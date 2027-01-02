@@ -652,7 +652,8 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 .cf .inp{height:34px;padding:0 8px}
 .cf .segc{gap:4px}.cf .segc button{min-height:30px;padding:3px 4px;font-size:12px;border-radius:8px;gap:5px}
 .cf .segc.segw{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cf3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}.cf3 .c2{grid-column:span 2}
+.cf3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}.cf3 .c3{grid-column:1/-1}.cf3 #f-nc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cf3 #f-nc[hidden]{display:none}.cf .segc.seg6{grid-template-columns:repeat(6,minmax(0,1fr))}.cf .segc.seg6 button{grid-column:span 2}.cf .segc.seg6 button:nth-child(n+4){grid-column:span 3}.pzrow{flex-direction:row!important;align-items:center;gap:10px!important}.pzrow[hidden]{display:none!important}.pzrow>label{margin:0!important;flex:none}.pzrow .segc{flex:1;grid-template-columns:repeat(3,1fr)}
+.cf3 .c2{grid-column:span 2}
 .cftop{display:flex;gap:10px}.cfmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .cfbuy{display:grid;grid-template-columns:minmax(0,1fr) 50px minmax(0,1.6fr);gap:6px}
 .cfpic{position:relative;flex:none;width:74px}.cfpic label{display:block;cursor:pointer}
@@ -695,6 +696,11 @@ h2,h2.sec{font-family:var(--body)!important;text-transform:uppercase;font-weight
 .side .sheet:hover{border-color:#1E8E3E;color:#1E8E3E}
 @media (min-width:821px){table.cvt.estt td small.showm{display:none}}
 @media (max-width:820px){table.cvt.estt{min-width:0;width:100%}table.cvt.estt th,table.cvt.estt td{padding-left:4px!important;padding-right:4px!important}table.cvt.estt th:first-child,table.cvt.estt td:first-child{padding-left:10px!important}table.cvt.estt th:nth-last-child(2),table.cvt.estt td:nth-last-child(2){padding-right:10px!important}table.cvt.estt .thb{font-size:11px;padding-left:0;padding-right:0}table.cvt.estt td,table.cvt.estt td b{font-size:13px}}
+.brf h3{margin:18px 0 6px;font-size:15px}.brg{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin-bottom:8px}.brh{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}.brg.rest .brh{justify-content:space-between;cursor:default}.brh>span{min-width:0}.brh small{display:block;color:var(--sub);font-size:12px}.brh input,.brc input{width:19px;height:19px;flex:none}.brsel{width:122px;flex:none;height:36px}.brd{margin-top:6px}.brd summary{font-size:12.5px;color:var(--sub);cursor:pointer;padding:3px 0}.brc{display:flex;gap:9px;align-items:center;padding:6px 0;font-size:13px;border-top:1px solid var(--rule2)}.brc small{display:block;color:var(--sub);font-size:11.5px}
+.chkr{display:flex;width:100%;align-items:center;gap:12px;padding:12px 2px;border:none;border-bottom:1px solid var(--rule);background:none;text-align:left;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.chkr b{min-width:42px;font-size:16px;text-align:right}.chkr span{flex:1}.chkr i{font-style:normal;color:var(--sub)}
+.resf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.msr{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule2)}.msr b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msr small{font-size:12px}.msr .inp{text-align:right;height:36px}.grid3.msg3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chkr .ajt{display:block;min-width:0;text-align:left;font-size:14.5px}.chkr small{display:block;font-size:12.5px}.chkr em{font-style:normal;font-weight:700;background:var(--rule2);border-radius:20px;padding:3px 10px;font-size:13px}
+.bulk .btn:not(.red){color:var(--ink)!important;background:#fff}body:has(.bulk) .toast{bottom:auto;top:84px}.cvf3 .cvchip{white-space:nowrap;flex:0 0 auto}.cvf3{flex-wrap:wrap}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -745,7 +751,7 @@ var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct
 
 var S = { authChecked: false, user: null, authErr: '', ready: false, loadErr: '',
   cards: [], lots: [], aps: [], brs: [], cajas: [], mbr: [], estQ: '', selMode: false, sortF: 'recent', lotF: '', favF: false, psaF: false, locF: '', yF: '', mF: '', gridV: (function(){ try { return !!localStorage.getItem('cgs2_grid'); } catch(e){ return false; } })(), cajTab: 'guardar', brkTab: 'mis', cybTab: 'guardar', estDim: 'tipo', estF: [], estSel: null, estSort: 'k', estDir: -1, estLimit: 10, estMode: 'tabla', estSelTab: 'left', backEst: false, estCol: false, dPer: 'todo', dLot: '', notag: false, fold: (function(){ try { return JSON.parse(localStorage.getItem('cgs2_fold') || '{}'); } catch(e){ return {}; } })(), rbs: [], psa: [], psaTab: 'proc', psaQ: '', lotQ: '', lotNeg: '',
-  view: 'dash', invTab: 'cartas', sel: null, drawer: false, cfg: {}, plazo: 'todo', neg: '', estado: 'cartera', cat: '', q: '', limit: 80,
+  view: 'dash', invTab: 'cartas', sel: null, drawer: false, cfg: {}, plazo: 'todo', neg: '', estado: 'quedan', cat: '', q: '', limit: 80,
   chk: {}, lotSel: null, perTab: 'ap', openRow: null,
   colTab: 'psa', colCat: '', colQ: '', colView: 'gal', anaYear: 'todo' };
 
@@ -781,7 +787,10 @@ function hasVal(c){ return unitVal(c) > 0; }
 function val(c){ return isSold(c) ? 0 : unitVal(c) * qty(c); }
 function realized(c){ return isSold(c) ? net(c) - cost(c) : 0; }
 function potential(c){ return !isSold(c) && hasVal(c) ? val(c) - cost(c) : 0; }
-function negOf(c){ if (c.negocio && NEGM[c.negocio]) return c.negocio; if (c.destino === 'subasta') return 'geek'; return 'none'; }
+function negOf(c){ if (c.negocio && NEGM[c.negocio]) return c.negocio; if (c.destino === 'subasta') return 'geek'; if (c.destino === 'inversion') return 'raw'; return 'none'; }
+/* CromoVault usa "destino": al cambiar para qué es, se cambia también, para que las dos apps digan lo mismo */
+function negDest(n){ return n === 'geek' ? 'subasta' : n === 'psa' || n === 'raw' ? 'inversion' : 'directa'; }
+function setNeg(c, n){ c.negocio = n === 'none' ? '' : (n || ''); c.destino = negDest(c.negocio); return c; }
 function grade(c){ var m = String(c.condition || '').match(/(PSA|BGS|SGC|CGC|BECKETT)\s*([0-9]+(?:[.,]5)?)/i); return m ? { co: m[1].toUpperCase(), g: m[2].replace(',', '.') } : null; }
 function isGraded(c){ return !!(c.condition && String(c.condition).trim() && String(c.condition).trim().toLowerCase() !== 'raw'); }
 function photo(c){ var im = c.cloudinaryUrl || c.imageUrl || ''; if (!im && Array.isArray(c.images) && c.images.length) { var f = c.images[0]; im = typeof f === 'string' ? f : (f && (f.url || f.src)) || ''; } return im; }
@@ -921,10 +930,10 @@ function figsInv(a){
     fig('Ganancia de lo vendido', sg(a.real), cls(a.real), a.nVal ? 'Si vendes a tu precio objetivo: ' + sg(a.pot) : '') + '</div>';
 }
 function thumb(c){ var p = photo(c); return p ? '<img class="thumb" src="' + esc(p) + '" alt="" loading="lazy">' : '<span class="thumb" aria-hidden="true"></span>'; }
-function catOptions(cur, withAll){ var used = {}; S.cards.forEach(function(c){ if (c.category) used[c.category] = 1; }); var list = CATS.filter(function(x){ return used[x[0]] || x[0] === cur || !withAll; }); return list.map(function(x){ return '<option value="' + x[0] + '"' + sel(x[0], cur) + '>' + x[1] + '</option>'; }).join(''); }
+function catOptions(cur, withAll){ var used = {}; S.cards.forEach(function(c){ if (c.category) used[c.category] = 1; }); var list = CATS.filter(function(x){ return used[x[0]] || x[0] === cur || (!withAll && x[0] !== 'futbol'); }); return list.map(function(x){ return '<option value="' + x[0] + '"' + sel(x[0], cur) + '>' + x[1] + '</option>'; }).join(''); }
 
 /* ========= Cabecera ========= */
-var VIEWS = [['dash', 'Dashboard'], ['inv', 'Inventario'], ['lot', 'Lotes'], ['psa', 'PSA'], ['col', 'Colecci\u00f3n'], ['cyb', 'Cajas y breaks'], ['ana', 'An\u00e1lisis'], ['est', 'Estudio']];
+var VIEWS = [['dash', 'Dashboard'], ['inv', 'Inventario'], ['lot', 'Lotes'], ['psa', 'PSA'], ['col', 'Colecci\u00f3n'], ['cyb', 'Cajas y breaks'], ['ana', 'An\u00e1lisis'], ['est', 'Estudio'], ['aju', 'Ajustes']];
 function topbar(){
   return '<header class="top"><div class="brand">The Card Girl <span>Studio</span></div>' +
     '<nav class="nav" aria-label="Secciones">' + VIEWS.map(function(v){ return '<button data-a="go" data-v="' + v[0] + '" class="' + (S.view === v[0] ? 'on' : '') + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + v[1] + '</button>'; }).join('') + '</nav>' +
@@ -987,10 +996,7 @@ function filtered(){
     if (S.locF && c.location !== S.locF) return false;
     if (S.yF && String(c.buyDate || '').slice(0, 4) !== S.yF) return false;
     if (S.mF && String(c.buyDate || '').slice(5, 7) !== S.mF) return false;
-    if (S.estado === 'cartera' && isSold(c)) return false;
-    if (S.estado === 'venta' && c.status !== 'listed') return false;
-    if (S.estado === 'gradeo' && c.status !== 'grading') return false;
-    if (S.estado === 'vendidas' && !isSold(c)) return false;
+    if (!estOk(c)) return false;
     if (q && (title(c) + ' ' + (c.player || '') + ' ' + (c.series || '') + ' ' + (c.team || '') + ' ' + (c.league || '') + ' ' + (c.brand || '') + ' ' + tagsOf(c).join(' ') + ' ' + ((lotOf(c) || {}).name || '') + ' ' + (c.condition || '')).toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
@@ -1005,7 +1011,7 @@ function filtered(){
 function nChk(){ return Object.keys(S.chk).filter(function(k){ return S.chk[k]; }).length; }
 function bulkBar(){
   var n = nChk(); if (!n) return '';
-  return '<div class="bulk" role="region" aria-label="Cartas seleccionadas"><b>' + pl(n, 'seleccionada', 'seleccionadas') + '</b><button class="btn red sm" data-a="bulk">Cambiar\u2026</button><button class="btn sm" data-a="bulkpsa">Enviar a gradear</button><button class="btn sm" data-a="chknone">Quitar selecci\u00f3n</button></div>';
+  return '<div class="bulk" role="region" aria-label="Cartas seleccionadas"><b>' + pl(n, 'seleccionada', 'seleccionadas') + '</b><button class="btn red sm" data-a="msell">Vender</button><button class="btn sm" data-a="bulk">Cambiar\u2026</button><button class="btn sm" data-a="bulkpsa">Enviar a gradear</button><button class="btn sm" data-a="chknone">Quitar selecci\u00f3n</button></div>';
 }
 
 /* ========= Ficha de carta (ventana) ========= */
@@ -1037,14 +1043,15 @@ function slab(c){
 /* ========= v5.0: Inventario, Vender y formulario como CromoVault ========= */
 var RARS = ['Com\u00fan', 'Poco com\u00fan', 'Rara', 'Ultra Rara', 'Legendaria'];
 var CONDS = ['Raw', 'PSA 1', 'PSA 2', 'PSA 3', 'PSA 4', 'PSA 5', 'PSA 6', 'PSA 7', 'PSA 8', 'PSA 9', 'PSA 10', 'BGS 9', 'BGS 9.5', 'BGS 10'];
-var SELL_P = ['Vinted', 'Wallapop', 'Geek', 'eBay', 'Mi web', 'Instagram', 'Directo', 'Card show', 'Otro'];
+var SELL_P = ['Vinted', 'Wallapop', 'Geek', 'eBay', 'Instagram', 'Directo', 'Card show', 'Otro'];
+/* Estado elegido en el Inventario. Los contadores usan lo mismo que la lista, para que siempre cuadren */
+function estOk(c){ var e = S.estado, so = isSold(c); return e === 'cartera' ? !so && c.status !== 'listed' && c.status !== 'grading' : e === 'quedan' ? !so : e === 'venta' ? c.status === 'listed' : e === 'gradeo' ? c.status === 'grading' : e === 'vendidas' ? so : true; }
 function invView(){
   var allInv = inv(), base = byPlazo(allInv);
   var h = (S.backEst ? '<button class="backb" data-a="backest">\u2190 Volver al Estudio</button>' : '') + '<div class="h1row cvh"><h1>Inventario</h1><button class="btn ink" data-a="new">+ Nueva carta</button></div>';
   if (!S.cards.length) return h + '<div class="card"><p style="margin:0 0 10px">' + noCardsMsg() + '</p><div class="tools"><button class="btn ink" data-a="signout">Cerrar sesi\u00f3n</button><button class="btn" data-a="new">A\u00f1adir carta</button></div></div>';
   var pzBase = S.neg ? allInv.filter(function(c){ return negOf(c) === S.neg; }) : allInv;
-  /* los contadores de arriba cuentan solo lo que no has vendido: a una carta vendida ya no hay que asignarle nada */
-  var cnt = function(l){ return l.filter(function(c){ return !isSold(c); }).length; };
+  var cnt = function(l){ return l.filter(estOk).length; };
   h += '<div class="cvpills" role="group" aria-label="Negocio"><button data-a="nbneg" data-v="" class="' + (!S.neg ? 'on' : '') + '">Todo (' + cnt(allInv) + ')</button>' + NEG.map(function(n){ var k = cnt(allInv.filter(function(c){ return negOf(c) === n.id; })); if (!k && S.neg !== n.id) return ''; return '<button data-a="nbneg" data-v="' + n.id + '" class="' + (S.neg === n.id ? 'on' : '') + '"><i style="background:' + n.c + '"></i>' + esc(n.n) + ' (' + k + ')</button>'; }).join('') + '</div>';
   var nAsg = allInv.filter(function(c){ return !isSold(c) && negOf(c) === 'none'; }).length;
   if (nAsg) h += '<div class="asgbar"><span>' + pl(nAsg, 'carta sin asignar', 'cartas sin asignar') + '</span><button class="btn ink sm" data-a="asgopen">Asignar a toques</button></div>';
@@ -1062,8 +1069,7 @@ function apy(c){ var d = days(c.buyDate, c.sellDate); if (!d || d < 1 || !cost(c
 function pctS(x){ return (x < 0 ? '\u2212' : '+') + String(Math.round(Math.abs(x) * 10) / 10).replace('.', ',') + '%'; }
 function rowBtns(c){
   var sold = isSold(c), n = NEGM[negOf(c)], id = esc(c.id), h = '';
-  if (c.status === 'listed' && !sold) h += '<button class="cvbtn' + (c.web ? ' web' : '') + '" data-a="webtog" data-id="' + id + '" title="' + (c.web ? 'En tu cat\u00e1logo web (toca para quitar)' : 'A\u00f1adir a tu cat\u00e1logo web') + '">\uD83D\uDECD\uFE0F</button>';
-  if (!sold) h += '<span class="cvbtn negsel" title="Para qu\u00e9: ' + esc(n.n) + '"><i style="background:' + n.c + '"></i><select data-c="rowneg" data-id="' + id + '" aria-label="Negocio de ' + esc(title(c)) + '">' + NEG.map(function(x){ return '<option value="' + (x.id === 'none' ? '' : x.id) + '"' + sel(x.id, negOf(c)) + '>' + esc(x.n) + '</option>'; }).join('') + '</select></span>';
+  if (!sold) h += '<span class="cvbtn negsel" title="Para qu\u00e9: ' + esc(n.n) + '"><i style="background:' + n.c + '"></i><select data-c="rowneg" data-id="' + id + '" aria-label="Negocio de ' + esc(title(c)) + '">' + NEG.filter(function(x){ return x.id !== 'none' || negOf(c) === 'none'; }).map(function(x){ return '<option value="' + (x.id === 'none' ? '' : x.id) + '"' + sel(x.id, negOf(c)) + '>' + esc(x.id === 'none' ? '\u00bfPara qu\u00e9 es?' : x.n) + '</option>'; }).join('') + '</select></span>';
   h += '<a class="cvbtn ebay" href="https://www.ebay.es/sch/i.html?_nkw=' + encodeURIComponent(c.name || title(c)) + '" target="_blank" rel="noreferrer">eBay</a>';
   if (!sold) h += '<button class="cvbtn grn" data-a="sell" data-id="' + id + '">Vender</button>';
   h += '<button class="cvbtn" data-a="rowphoto" data-id="' + id + '" title="Foto de la carta" aria-label="Foto de ' + esc(title(c)) + '">\uD83D\uDCF8</button>';
@@ -1075,7 +1081,7 @@ function rowBtns(c){
 function cardList(){
   var l = filtered(), sel = S.selMode || nChk();
   var allOn = l.length && l.every(function(c){ return S.chk[c.id]; });
-  var chips = [['cartera', 'Cartera'], ['venta', 'En venta'], ['gradeo', 'En gradeo'], ['vendidas', 'Vendidas'], ['todas', 'Todas']];
+  var chips = [['quedan', 'Sin vender'], ['cartera', 'Cartera'], ['venta', 'En venta'], ['gradeo', 'En gradeo'], ['vendidas', 'Vendidas'], ['todas', 'Todas']];
   var yrs = {}; inv().forEach(function(c){ var y = String(c.buyDate || '').slice(0, 4); if (/^\d{4}$/.test(y)) yrs[y] = 1; });
   var locs = {}; S.cards.forEach(function(c){ if (c.location) locs[c.location] = 1; });
   var MN = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -1087,7 +1093,7 @@ function cardList(){
     '<label class="sr" for="yf">A\u00f1o</label><select id="yf" class="inp sm" data-c="yf"><option value="">A\u00f1o</option>' + Object.keys(yrs).sort().reverse().map(function(y){ return '<option' + sel2(y, S.yF) + '>' + y + '</option>'; }).join('') + '</select>' +
     '<label class="sr" for="mf">Mes</label><select id="mf" class="inp sm" data-c="mf"><option value="">Mes</option>' + MN.map(function(m, i){ var v = ('0' + (i + 1)).slice(-2); return '<option value="' + v + '"' + sel2(v, S.mF) + '>' + m + '</option>'; }).join('') + '</select>' +
     ((S.sortF || 'recent') !== 'recent' ? '<button class="cvchip on" data-a="invsortr">\u21BA \u00daltimas subidas</button>' : '') + '<label class="sr" for="sortf">Ordenar</label><select id="sortf" class="inp" data-c="sortf">' + [['recent', '\u00daltimas subidas'], ['date', 'Fecha de compra'], ['cost', 'Coste'], ['cheap', 'M\u00e1s baratas'], ['roi', 'ROI'], ['gain', 'M\u00e1s ganancia'], ['status', 'Estado'], ['rarity', 'Rareza'], ['name', 'Nombre']].map(function(o){ return '<option value="' + o[0] + '"' + sel2(o[0], S.sortF || 'recent') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
-    '<div class="cvf3"><button class="cvchip' + (sel ? ' on' : '') + '" data-a="selmode">\u2611\uFE0F ' + (sel ? 'Dejar de seleccionar' : 'Seleccionar') + '</button><span class="vtog"><button class="' + (S.gridV ? '' : 'on') + '" data-a="gridv" data-v="" aria-label="Ver en lista">\u2630</button><button class="' + (S.gridV ? 'on' : '') + '" data-a="gridv" data-v="1" aria-label="Ver en cuadr\u00edcula">\u229E</button></span></div></div>';
+    '<div class="cvf3"><button class="cvchip" data-a="msellon">\uD83D\uDCB0 Venta m\u00faltiple</button><button class="cvchip' + (sel ? ' on' : '') + '" data-a="selmode">\u2611\uFE0F ' + (sel ? 'Dejar de seleccionar' : 'Seleccionar') + '</button><span class="vtog"><button class="' + (S.gridV ? '' : 'on') + '" data-a="gridv" data-v="" aria-label="Ver en lista">\u2630</button><button class="' + (S.gridV ? 'on' : '') + '" data-a="gridv" data-v="1" aria-label="Ver en cuadr\u00edcula">\u229E</button></span></div></div>';
   if (!l.length) return h + '<p class="empty">Ninguna carta coincide con estos filtros.</p>';
   var tc = 0, tg = 0, ng = 0; l.forEach(function(c){ tc += cost(c); if (isSold(c)) { tg += realized(c); ng++; } });
   if (S.gridV) {
@@ -1130,6 +1136,33 @@ function sellForm(c){
     el.innerHTML = sp ? '<span>Te queda</span><b class="' + cls(n) + '">' + sg(n) + '</b><small>' + (bc ? pctS(n / bc * 100) + ' sobre lo que te cost\u00f3 (' + eu(bc) + ')' : '') + '</small>' : '<span class="sub">Pon el precio para ver lo que ganas.</span>'; }
   ['sl-q', 'sl-p', 'sl-f', 'sl-s'].forEach(function(id){ var e = document.getElementById(id); if (e) e.addEventListener('input', upd); }); upd();
   var pi = document.getElementById('sl-p'); if (pi) { pi.focus(); pi.select(); pi.addEventListener('keydown', function(e){ if (e.key === 'Enter') act('savesell', {}); }); }
+}
+/* Venta múltiple: un precio total que se reparte según lo que costó cada carta, o el precio de cada una */
+function msellForm(){
+  var l = S.cards.filter(function(c){ return S.chk[c.id] && !isSold(c); }); if (!l.length) { toast('Marca primero cartas que no est\u00e9n vendidas.'); return; }
+  var skip = nChk() - l.length, lastP = 'Vinted'; try { lastP = localStorage.getItem('cgs2_lastsellplat') || lastP; } catch(e){} if (SELL_P.indexOf(lastP) < 0) lastP = 'Vinted';
+  modal('<h2>Vender ' + pl(l.length, 'carta', 'cartas') + '</h2>' + (skip ? '<p class="sub" style="margin:-6px 0 10px">' + pl(skip, 'ya estaba vendida', 'ya estaban vendidas') + ' y no se ' + (skip === 1 ? 'toca' : 'tocan') + '.</p>' : '') +
+    '<div class="grid2">' + fld('ms-t', 'Precio total (\u20ac)', '', 'text', DEC + ' placeholder="0,00"') + fld('ms-d', 'Fecha', today(), 'date') + '</div>' +
+    '<div class="fld" style="margin-top:10px"><label>\u00bfD\u00f3nde?</label><div class="platg sm">' + SELL_P.map(function(x){ return '<button type="button" class="' + (x === lastP ? 'on' : '') + '" data-a="msplat" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><input type="hidden" id="ms-pl" value="' + esc(lastP) + '"></div>' +
+    '<div class="grid3 msg3" style="margin-top:10px">' + fld('ms-b', 'Comprador', '', 'text', ' list="dl-buyers" placeholder="Opcional"') + fld('ms-f', 'Comisi\u00f3n (%)', '', 'text', DEC) + fld('ms-s', 'Env\u00edo total (\u20ac)', '', 'text', DEC) + '</div><datalist id="dl-buyers">' + vals('soldTo').filter(function(v){ return v !== 'Cardshow'; }).slice(0, 300).map(function(v){ return '<option value="' + esc(v) + '">'; }).join('') + '</datalist>' +
+    '<p class="sub" style="font-size:12.5px;margin:12px 0 4px">El total se reparte seg\u00fan lo que te cost\u00f3 cada una. Puedes cambiar el precio de cualquiera.</p>' +
+    l.map(function(c){ return '<div class="msr"><div><b>' + esc(title(c)) + '</b><small class="sub">' + (qty(c) > 1 ? qty(c) + ' uds \u00b7 ' : '') + 'te cost\u00f3 ' + eu(cost(c)) + '</small></div><input class="inp" inputmode="decimal" data-ms="' + esc(c.id) + '" placeholder="0,00" aria-label="Precio de ' + esc(title(c)) + '"></div>'; }).join('') +
+    '<div class="slsum" id="ms-sum"></div><div class="foot mesfoot"><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="msave">Confirmar venta</button></div>');
+  var tot = l.reduce(function(a, c){ return a + cost(c); }, 0), T = document.getElementById('ms-t'), I = [].slice.call(MD.querySelectorAll('[data-ms]')), f2 = function(n){ return n ? n.toFixed(2).replace('.', ',') : ''; };
+  function sum(){ var g = I.reduce(function(a, x){ return a + num(x.value); }, 0), fee = g * num(fv('ms-f')) / 100, n = g - fee - num(fv('ms-s')) - tot; document.getElementById('ms-sum').innerHTML = g ? '<span>Te queda</span><b class="' + cls(n) + '">' + sg(n) + '</b><small>Cobras ' + eu(g) + ' y te costaron ' + eu(tot) + '</small>' : '<span class="sub">Pon el precio total o el de cada carta.</span>'; }
+  MD.addEventListener('input', function(e){ if (e.target === T) { var sh = shareOut(num(T.value), l.map(cost)); I.forEach(function(x, i){ x.value = f2(sh[i]); }); } else if (e.target.hasAttribute('data-ms')) T.value = f2(I.reduce(function(a, x){ return a + num(x.value); }, 0)); sum(); });
+  sum(); T.focus();
+}
+/* Reparte un importe en céntimos exactos */
+function shareOut(t, w){ var W = w.reduce(function(a, b){ return a + b; }, 0), c = Math.round(t * 100), o = w.map(function(x){ return Math.floor(c * (W ? x / W : 1 / w.length)); }), left = c - o.reduce(function(a, b){ return a + b; }, 0); for (var i = 0; left > 0 && o.length; i = (i + 1) % o.length, left--) o[i]++; return o.map(function(x){ return x / 100; }); }
+function msellSave(){
+  var P = [].slice.call(MD.querySelectorAll('[data-ms]')).map(function(x){ return { c: byId(x.getAttribute('data-ms')), p: num(x.value) }; }).filter(function(x){ return x.c; });
+  if (P.some(function(x){ return !x.p; })) { toast(P.every(function(x){ return !x.p; }) ? 'Pon el precio de venta.' : 'Hay cartas sin precio.'); return; }
+  var plt = fv('ms-pl') || 'Otro', b = fv('ms-b'), d = fv('ms-d') || today(), fee = num(fv('ms-f')), sh = shareOut(num(fv('ms-s')), P.map(function(x){ return x.p; }));
+  try { localStorage.setItem('cgs2_lastsellplat', plt); } catch(e){}
+  var out = P.map(function(x, i){ var q = qty(x.c); return Object.assign({}, x.c, { status: 'sold', sellPrice: Math.round(x.p / q * 10000) / 10000, sellDate: d, platformFee: fee, shippingCost: sh[i], shipSplit: 1, platform: plt, soldTo: plt === 'Card show' ? (b || 'Cardshow') : (b || x.c.soldTo || '') }); });
+  closeModal(); S.chk = {}; S.selMode = false; saveMany(out); out.forEach(function(x){ psaLinkUpdate(x, { status: 'sold', realSellPrice: num(x.sellPrice) * qty(x), soldDate: x.sellDate }); });
+  toast(pl(out.length, 'carta vendida', 'cartas vendidas') + ': ' + sg(out.reduce(function(a, c){ return a + realized(c); }, 0)));
 }
 function saveSell(){
   var c = byId(MD.dataset.id); if (!c) return; var p = num(fv('sl-p')); if (!p) { toast('Pon el precio de venta.'); return; }
@@ -1196,7 +1229,7 @@ function cfTagBind(){
     else if (e.key === 'Backspace' && !i.value) { var l = document.getElementById('f-tags').lastElementChild; if (l) { l.remove(); cfSync(true); cfTagDraw(); } }
   });
 }
-function pzForm(n){ return n === 'psa' || n === 'raw'; }
+function pzForm(n){ return !n || n === 'psa' || n === 'raw'; }
 /* Tirada solo si es numerada; certificado solo si es PSA (o si ya ten\u00eda uno) */
 function cfSync(tocada){
   var box = document.getElementById('f-tags'), nu = document.getElementById('f-numto'), ce = document.getElementById('f-cert'); if (!box || !nu || !ce) return;
@@ -1220,12 +1253,13 @@ function ficha(c){
     '<div class="fld"><span class="sr">Estado</span>' + segc('f-st', [['holding', 'Cartera'], ['listed', 'En venta'], ['grading', 'En gradeo'], ['sold', 'Vendida']], st) + '</div>' +
     '<div class="cfsale" id="f-sale"' + (sold ? '' : ' hidden') + '><div class="cft">Venta</div><div class="grid3">' + fld('v-p', 'Venta/ud (\u20ac)', e.sellPrice || '', 'text', DEC) + fld('v-f', 'Fecha venta', e.sellDate || today(), 'date') + fld('v-to', 'Comprador', e.soldTo || '') + fld('v-fee', 'Comisi\u00f3n (%)', e.platformFee || '', 'text', DEC) + fld('v-sh', 'Env\u00edo (\u20ac)', e.shippingCost || '', 'text', DEC) + '</div>' +
       '<div class="fld"><label>\u00bfD\u00f3nde se ha vendido?</label><div class="platg sm">' + SELL_P.map(function(x){ return '<button type="button" class="' + (x === (e.platform || '') ? 'on' : '') + '" data-a="vplat" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><input type="hidden" id="v-ch" value="' + esc(e.platform || '') + '"></div></div>' +
-    '<div class="fld"><div class="cfl"><label>\u00bfPara qu\u00e9 es?</label><span class="pzs" id="f-pzw" role="group" aria-label="Plazo"' + (pzForm(neg0) || e.plazo ? '' : ' hidden') + '>Plazo' + [['corto', 'Corto'], ['medio', 'Medio'], ['largo', 'Largo']].map(function(x){ return '<button type="button" data-a="pztog" data-v="' + x[0] + '" aria-pressed="' + (e.plazo === x[0]) + '">' + x[1] + '</button>'; }).join('') + '<input type="hidden" id="f-pz" value="' + esc(e.plazo || '') + '"></span></div>' + segc('f-neg', NEG.map(function(n){ return [n.id === 'none' ? '' : n.id, esc(n.id === 'geek' ? 'Subasta Geek' : n.n), n.c]; }), neg0).replace('class="segc"', 'class="segc segw"') + '</div>' +
-    '<div class="cf3">' + sfld('f-cat', 'Categor\u00eda', '<option value="">Sin deporte</option>' + catOptions(e.category, false)) + fld('f-series', 'Serie / Set', e.series || '') + sfld('f-cond', 'Condici\u00f3n', condOpts.map(function(x){ return '<option' + sel(x, cond) + '>' + esc(x) + '</option>'; }).join('')) +
-      lotFld('f-lot', '<option value="">Sin lote</option>', e.lotId).replace('class="fld"', 'class="fld c2"') + fld('f-brand', 'Marca', e.brand || '', 'text', ' list="dl-brand"') +
-      fld('f-player', 'Jugador', e.player || '', 'text', ' list="dl-player"') + fld('f-team', 'Equipo', e.team || '', 'text', ' list="dl-team"') + fld('f-league', 'Liga', e.league || '', 'text', ' list="dl-league"') + '</div>' +
+    '<div class="fld"><label>\u00bfPara qu\u00e9 es?</label>' + segc('f-neg', NEG.filter(function(n){ return n.id !== 'none'; }).map(function(n){ return [n.id, esc(n.id === 'geek' ? 'Subasta Geek' : n.n), n.c]; }), neg0).replace('class="segc"', 'class="segc segw seg6"') + '</div>' +
+    '<div class="fld pzrow" id="f-pzw"' + (pzForm(neg0) || e.plazo ? '' : ' hidden') + '><label>Plazo</label><div class="segc" role="group" aria-label="Plazo">' + [['corto', 'Corto'], ['medio', 'Medio'], ['largo', 'Largo']].map(function(x){ return '<button type="button" data-a="pztog" data-v="' + x[0] + '" class="' + (e.plazo === x[0] ? 'on' : '') + '" aria-pressed="' + (e.plazo === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><input type="hidden" id="f-pz" value="' + esc(e.plazo || '') + '"></div>' +
+    '<div class="cf3">' + lotFld('f-lot', '<option value="">Sin lote</option>', e.lotId).replace('class="fld"', 'class="fld c3"') +
+      sfld('f-cat', 'Categor\u00eda', '<option value="">Sin deporte</option>' + catOptions(e.category, false)) + fld('f-series', 'Serie / Set', e.series || '', 'text', ' data-brand="1"') + fld('f-brand', 'Marca', e.brand || '', 'text', ' list="dl-brand"') +
+      fld('f-player', 'Jugador', e.player || '', 'text', ' list="dl-player"') + fld('f-team', 'Equipo', e.team || '', 'text', ' list="dl-team"') + fld('f-league', 'Liga', e.league || '', 'text', ' list="dl-league"') +
+      sfld('f-cond', 'Condici\u00f3n', condOpts.map(function(x){ return '<option' + sel(x, cond) + '>' + esc(x) + '</option>'; }).join('')) + '<div class="c2" id="f-nc">' + fld('f-numto', 'Tirada (/n\u00famero)', e.numberedTo || '', 'text', ' inputmode="numeric" placeholder="25, 99\u2026"') + fld('f-cert', 'Certificado PSA', e.cert || '') + '</div></div>' +
     '<div class="fld"><label for="f-tagin">Tipo de carta</label><div class="tgopt" id="f-tagopt" hidden></div><div class="tgbox"><span id="f-tags">' + have.map(cfTag).join('') + '</span><input id="f-tagin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="' + (have.length ? 'A\u00f1adir\u2026' : 'Escribe: rookie, auto, patch\u2026') + '"></div>' + (sug.length ? '<p class="sub" id="f-sug" style="margin:4px 0 0;font-size:12px">Por el nombre parece: ' + sug.map(function(t){ return '<button type="button" class="linkbtn" data-a="tgsug" data-v="' + esc(t) + '">+ ' + esc(t) + '</button>'; }).join(' ') + '</p>' : '') + '</div>' +
-    '<div class="grid2" id="f-nc">' + fld('f-numto', 'Tirada (/n\u00famero)', e.numberedTo || '', 'text', ' inputmode="numeric" placeholder="25, 99, 150\u2026"') + fld('f-cert', 'N\u00ba de certificado PSA', e.cert || '') + '</div>' +
     dlist('dl-league', 'league') + dlist('dl-brand', 'brand') + dlist('dl-player', 'player') + dlist('dl-team', 'team') +
     '<div class="cfxs"><details class="cfx"><summary>\uD83D\uDCB8 Gastos<span id="g-tot">' + (extra(e) ? eu(extra(e)) : '') + '</span></summary><p class="sub" style="margin:0 0 8px;font-size:12px">PSA, env\u00edos\u2026 Se suman al coste de la carta y se descuentan de la ganancia. Tambi\u00e9n en CromoVault.</p><div id="f-gastos"></div></details>';
   if (!isNew) {
@@ -1248,12 +1282,12 @@ function readFicha(){
   c.condition = fv('f-cond') || 'Raw'; c.cert = fv('f-cert');
   c.buyPrice = num(fv('f-buy')); c.buyDate = fv('f-date'); c.quantity = Math.max(1, parseInt(fv('f-qty'), 10) || 1);
   c.negocio = fv('f-neg'); c.plazo = fv('f-pz'); c.mode = fv('f-mode') || 'inventory'; c.status = fv('f-st') || 'holding';
-  if (c.negocio === 'geek') c.destino = 'subasta'; else if (c.negocio === 'directa') c.destino = 'directa';
+  if (!old || c.negocio !== (old.negocio || '') || (c.negocio && c.destino !== negDest(c.negocio))) setNeg(c, c.negocio);
   if (c.status === 'sold') { var p = num(fv('v-p')); if (!p) { toast('Pon el precio de venta.'); return null; } c.sellPrice = p; c.sellDate = fv('v-f') || today(); c.platform = fv('v-ch'); c.soldTo = fv('v-to'); c.platformFee = num(fv('v-fee')); c.shippingCost = num(fv('v-sh')); }
   var img = fv('f-img'); if (img) { c.imageUrl = img; if (c.cloudinaryUrl && c.cloudinaryUrl !== img) c.cloudinaryUrl = img; } else if (MD.dataset.rmphoto === '1') { c.imageUrl = ''; c.cloudinaryUrl = ''; c.images = []; }
   c.location = fv('f-loc'); if (MD._cam) c.camino = MD._cam.slice(); c.isFavorite = !!MD._fav;
   if (c.status !== 'sold' && old && old.status === 'sold') { c.sellPrice = ''; c.sellDate = ''; c.platform = ''; c.soldTo = ''; c.platformFee = ''; c.shippingCost = ''; }
-  c.league = fv('f-league'); c.brand = fv('f-brand'); c.numberedTo = fv('f-numto').replace(/^\//, '');
+  c.league = fv('f-league'); c.brand = fv('f-brand'); if (!old && !c.brand) { var gb = brandOf(c); if (gb) c.brand = gb.b; } c.numberedTo = fv('f-numto').replace(/^\//, '');
   if (fv('f-tagin')) { var pend = cfTagList()[0]; if (pend) cfTagAdd(pend.v); }
   var tg = readTags(document.getElementById('f-tags'));
   if (c.numberedTo === '1') { if (tg.indexOf('1/1') < 0) tg.push('1/1'); } else if (num(c.numberedTo) > 1 && tg.indexOf('Numerada') < 0) tg.push('Numerada');
@@ -1296,7 +1330,7 @@ function stepForm(c, kind){
 function saveStep(){
   var id = MD.dataset.id, k = MD.dataset.kind, c = Object.assign({}, S.cards.find(function(x){ return x.id === id; })); if (!c.id) return;
   c.camino = (c.camino || []).slice(); var f = fv('s-f') || today();
-  if (k === 'psa') { var co = fv('s-co'); c.camino.push({ k: 'psa', f: f, t: 'Enviada a ' + co, d: 'Gradeo y env\u00edo', coste: num(fv('s-c')) }); c.negocio = c.negocio || 'psa'; c.status = 'grading'; }
+  if (k === 'psa') { var co = fv('s-co'); c.camino.push({ k: 'psa', f: f, t: 'Enviada a ' + co, d: 'Gradeo y env\u00edo', coste: num(fv('s-c')) }); if (!c.negocio) setNeg(c, 'psa'); c.status = 'grading'; }
   if (k === 'nota') { var co2 = fv('s-co'), g = fv('s-g'); c.camino.push({ k: 'nota', f: f, t: 'Nota recibida: ' + co2 + ' ' + g, d: fv('s-v') ? 'Vale unos ' + eu(num(fv('s-v'))) : '', coste: 0 }); c.condition = co2 + ' ' + g; if (fv('s-v')) c.marketPrice = num(fv('s-v')); if (fv('s-cert')) c.cert = fv('s-cert'); if (c.status === 'grading') c.status = 'holding'; psaLinkUpdate(c, { status: 'done', grade: g, estSellPrice: num(fv('s-v')) || '' }); }
   if (k === 'gasto') c.camino.push({ k: 'gasto', f: f, t: fv('s-d') || 'Gasto', d: 'Gasto a\u00f1adido', coste: num(fv('s-c')) });
   var ret = MD.dataset.ret; saveCard(c); if (ret === 'panel') { closeModal(); render(); } else ficha(c); toast('Guardado en su camino');
@@ -1306,12 +1340,12 @@ function saveStep(){
 function bulkForm(){
   var n = nChk(), no = '<option value="">No cambiar</option>';
   modal('<h2>Cambiar ' + pl(n, 'carta', 'cartas') + '</h2><p class="sub" style="margin:-6px 0 14px">Solo se cambia lo que elijas. Lo dem\u00e1s se queda como est\u00e1.</p><div class="grid2">' +
-    sfld('b-neg', 'Para qu\u00e9 es', no + NEG.map(function(x){ return '<option value="' + x.id + '">' + x.n + '</option>'; }).join('')) +
+    sfld('b-neg', 'Para qu\u00e9 es', no + NEG.filter(function(x){ return x.id !== 'none'; }).map(function(x){ return '<option value="' + x.id + '">' + x.n + '</option>'; }).join('')) +
     sfld('b-pz', 'Plazo', no + '<option value="__none">Sin plazo</option>' + PLAZOS.map(function(x){ return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('')) +
     sfld('b-st', 'Estado', no + '<option value="holding">En cartera</option><option value="listed">En venta</option>') +
     sfld('b-mode', 'D\u00f3nde est\u00e1n', no + '<option value="inventory">Inventario</option><option value="collection">Mi colecci\u00f3n</option>') +
     lotFld('b-lot', no + '<option value="__none">Sin lote</option>', '') +
-    sfld('b-cat', 'Deporte', no + CATS.map(function(x){ return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('')) +
+    sfld('b-cat', 'Deporte', no + CATS.filter(function(x){ return x[0] !== 'futbol'; }).map(function(x){ return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('')) +
     fld('b-buy', 'Precio de compra por unidad (\u20ac)', '', 'text', DEC + ' placeholder="No cambiar"') +
     fld('b-player', 'Jugador', '', 'text', ' list="dl-player" placeholder="No cambiar"') + fld('b-team', 'Equipo', '', 'text', ' list="dl-team" placeholder="No cambiar"') + fld('b-league', 'Liga', '', 'text', ' list="dl-league" placeholder="No cambiar"') + fld('b-brand', 'Marca', '', 'text', ' list="dl-brand" placeholder="No cambiar"') +
     '</div><fieldset class="fset"><legend>A\u00f1adir etiquetas</legend><div class="tgs" id="b-tadd">' + allTags().map(function(t, i){ return tagChip(t, false, 'a' + i); }).join('') + '</div><div class="tools" style="margin-top:8px"><label class="sr" for="b-tnew">Otra etiqueta</label><input id="b-tnew" class="inp" placeholder="Otra etiqueta" style="max-width:240px"></div></fieldset>' +
@@ -1326,7 +1360,7 @@ function saveBulk(){
   var lot = lotVal('b-lot'); if (lot === null) return; v.lot = lot;
   var out = [];
   ids.forEach(function(id){ var c0 = S.cards.find(function(x){ return x.id === id; }); if (!c0) return; var c = Object.assign({}, c0);
-    if (v.neg) { c.negocio = v.neg === 'none' ? '' : v.neg; if (v.neg === 'geek') c.destino = 'subasta'; else if (c.destino === 'subasta') c.destino = 'directa'; }
+    if (v.neg) setNeg(c, v.neg);
     if (v.pz) c.plazo = v.pz === '__none' ? '' : v.pz;
     if (v.st && !isSold(c)) c.status = v.st;
     if (v.mode) c.mode = v.mode;
@@ -1357,7 +1391,8 @@ function lotList(){
 function lotDetail(){
   var l = S.lots.find(function(x){ return x.id === S.lotSel; }); if (!l) { S.lotSel = null; return '<div class="h1row"><h1>Lotes</h1></div>' + lotList(); }
   var all = lotCards(l.id), a = agg(all), tot = a.inv || 1, ex = lotExtra(l), tt = a.inv + ex;
-  var parts = NEG.map(function(n){ var x = all.filter(function(c){ return negOf(c) === n.id; }); return { n: n, k: x.length, v: x.reduce(function(s, c){ return s + cost(c); }, 0) }; }).filter(function(p){ return p.k; });
+  var parts = NEG.map(function(n){ var x = all.filter(function(c){ return lotStOk(c) && negOf(c) === n.id; }); return { n: n, k: x.length, v: x.reduce(function(s, c){ return s + cost(c); }, 0) }; }).filter(function(p){ return p.k; }), shown = all.filter(function(c){ return lotStOk(c); }); tot = parts.reduce(function(s, p){ return s + p.v; }, 0) || 1;
+  if (S.lotNeg && !parts.some(function(p){ return p.n.id === S.lotNeg; })) S.lotNeg = '';
   var h = '<div><button class="linkbtn" data-a="lot" data-id="">\u2190 Todos los lotes</button><div class="h1row" style="border-bottom:none;padding-bottom:0"><div><h1 style="font-size:46px">' + esc(l.name) + '</h1><div class="sub">' + pl(a.n, 'carta', 'cartas') + ', comprado ' + (fd(l.buyDate) || 'sin fecha') + '</div></div>' +
     '<div class="tools"><button class="btn" data-a="lotextra">Env\u00edo y aduanas</button><button class="btn" data-a="splitcost">Repartir el coste</button><button class="btn ink" data-a="newinlot">A\u00f1adir carta al lote</button></div></div></div>';
   h += '<div class="lotfigs"><div class="bf c-brn"><div class="sub">Cartas</div><div class="v num">' + eu(a.inv) + '</div><small>' + pl(a.n, 'carta', 'cartas') + '</small></div>' +
@@ -1367,7 +1402,7 @@ function lotDetail(){
   h += '<div class="bfs">' + bigfig('Has recuperado', eu(a.rec), Math.round(tt ? a.rec / tt * 100 : 0) + ' % de lo que te cost\u00f3', 'c-grn') + bigfig('Te falta por recuperar', eu(Math.max(0, tt - a.rec)), tt - a.rec <= 0 ? 'ya has recuperado el lote' : '', 'c-pur') + bigfig('En cartera', eu(a.hold), pl(a.left, 'carta sin vender', 'cartas sin vender'), 'c-teal') + bigfig('Ganancia de lo vendido', a.sold ? sg(a.real) : '\u2014', pl(a.sold, 'vendida', 'vendidas'), a.real < 0 ? 'c-red' : 'c-grn') + colFig(all, tt - a.rec <= 0) + '</div>';
   h += '<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="dist" role="img" aria-label="Reparto del lote por negocio">' + parts.map(function(p){ return '<i style="display:block;width:' + (p.v / tot * 100) + '%;background:' + p.n.c + '"></i>'; }).join('') + '</div>';
   h += '<div class="cvpills" role="group" aria-label="Qu\u00e9 cartas ver" style="margin-bottom:4px">' + LOT_ST.map(function(t){ var k = all.filter(function(c){ return lotStOk(c, t[0]); }).length; if (!k && t[0] === 'col') return ''; return '<button data-a="lotst" data-v="' + t[0] + '" class="' + ((S.lotSt || 'left') === t[0] ? 'on' : '') + '">' + t[1] + ' (' + k + ')</button>'; }).join('') + '</div>';
-  h += '<div class="chips" role="group" aria-label="Filtrar por negocio"><button data-a="lotneg" data-v="" class="' + (!S.lotNeg ? 'on' : '') + '">Todas ' + all.length + '</button>' + parts.map(function(p){ return '<button data-a="lotneg" data-v="' + p.n.id + '" class="' + (S.lotNeg === p.n.id ? 'on' : '') + '">' + negKey(p.n.id) + esc(p.n.n) + ' ' + p.k + ' \u00b7 ' + eu(p.v) + '</button>'; }).join('') + '</div></div>';
+  h += '<div class="chips" role="group" aria-label="Filtrar por negocio"><button data-a="lotneg" data-v="" class="' + (!S.lotNeg ? 'on' : '') + '">Todas ' + shown.length + '</button>' + parts.map(function(p){ return '<button data-a="lotneg" data-v="' + p.n.id + '" class="' + (S.lotNeg === p.n.id ? 'on' : '') + '">' + negKey(p.n.id) + esc(p.n.n) + ' ' + p.k + ' \u00b7 ' + eu(p.v) + '</button>'; }).join('') + '</div></div>';
   if (!all.length) return h + '<p class="empty">Este lote no tiene cartas todav\u00eda.</p>';
   h += '<div id="lotlist">' + lotRows() + '</div>';
   return h;
@@ -1379,7 +1414,7 @@ function lotRows(){
   var allOn = l.length && l.every(function(c){ return S.chk[c.id]; });
   var h = '<div class="tools" style="justify-content:space-between;margin-bottom:8px"><p class="sub" style="margin:0">Cambia negocio y plazo en la misma fila, o marca varias y usa <b style="color:var(--ink)">Cambiar\u2026</b> abajo.</p><label class="sr" for="lq">Buscar en el lote</label><input id="lq" class="inp" type="search" placeholder="Buscar en este lote" value="' + esc(S.lotQ) + '" style="width:220px"></div>';
   if (!l.length) return h + '<p class="empty">' + ((S.lotSt || 'left') === 'left' && !q && !S.lotNeg ? 'No queda ninguna carta por vender en este lote.' : 'Ninguna carta coincide.') + '</p>';
-  var negOpts = function(c){ return NEG.map(function(n){ return '<option value="' + n.id + '"' + sel(n.id, negOf(c)) + '>' + n.n + '</option>'; }).join(''); };
+  var negOpts = function(c){ return NEG.filter(function(n){ return n.id !== 'none' || negOf(c) === 'none'; }).map(function(n){ return '<option value="' + n.id + '"' + sel(n.id, negOf(c)) + '>' + (n.id === 'none' ? '\u00bfPara qu\u00e9 es?' : n.n) + '</option>'; }).join(''); };
   var pzOpts = function(c){ return '<option value=""' + sel('', c.plazo || '') + '>Sin plazo</option>' + PLAZOS.map(function(p){ return '<option value="' + p[0] + '"' + sel(p[0], c.plazo) + '>' + p[1] + '</option>'; }).join(''); };
   h += '<div class="tbox box"><table class="t"><caption class="sr">Cartas del lote</caption><thead><tr><th class="l cb"><input type="checkbox" data-c="chkallLot" aria-label="Seleccionar todas las cartas del lote que se ven"' + (allOn ? ' checked' : '') + '></th><th class="l">Carta</th><th class="l">Para qu\u00e9</th><th class="l">Plazo</th><th>Coste</th><th class="hidem">Objetivo o venta</th><th>Ganancia</th></tr></thead><tbody>';
   l.slice(0, S.limit).forEach(function(c){ var on = !!S.chk[c.id], g = isSold(c) ? realized(c) : (hasVal(c) ? potential(c) : null);
@@ -1612,7 +1647,7 @@ function saveBulkPsa(){
   var tot = num(fv('bp-c')), f = fv('bp-f') || today(), co = fv('bp-co') || 'PSA', sv = fv('bp-sv') || 'economy', m = fv('bp-m');
   var w = cs.map(function(c){ return m === 'valor' ? (unitVal(c) || num(c.buyPrice) || 1) : 1; }), sw = w.reduce(function(a, b){ return a + b; }, 0) || 1, acc = 0, out = [], items = [];
   cs.forEach(function(c0, i){ var share = i === cs.length - 1 ? Math.round((tot - acc) * 100) / 100 : Math.round(tot * w[i] / sw * 100) / 100; acc += share;
-    var c = Object.assign({}, c0); c.camino = (c.camino || []).concat([{ k: 'psa', f: f, t: 'Enviada a ' + co, d: 'Gradeo y env\u00edo (su parte)', coste: share }]); c.status = 'grading'; if (!c.negocio || c.negocio === 'none') c.negocio = 'psa';
+    var c = Object.assign({}, c0); c.camino = (c.camino || []).concat([{ k: 'psa', f: f, t: 'Enviada a ' + co, d: 'Gradeo y env\u00edo (su parte)', coste: share }]); c.status = 'grading'; if (!c.negocio || c.negocio === 'none') setNeg(c, 'psa');
     out.push(c); items.push({ id: 'p' + uid(), cardId: c.id, name: title(c), series: c.series || '', cardCost: Math.round(num(c.buyPrice) * qty(c) * 100) / 100, shippingCost: 0, gradingCost: share, sentDate: f, service: sv, status: 'sent', grade: '', estSellPrice: unitVal(c) || '', realSellPrice: 0, soldDate: '', notes: co + (S.lotSel ? ' \u00b7 lote ' + (((S.lots.find(function(l){ return l.id === S.lotSel; })) || {}).name || '') : '') }); });
   S.psa = items.concat(S.psa); saveMain({ psaItems: S.psa });
   closeModal(); S.chk = {}; saveMany(out); toast(pl(out.length, 'carta enviada', 'cartas enviadas') + ' a gradear' + (tot ? ', ' + eu(tot) + ' repartidos' : ''));
@@ -1892,51 +1927,142 @@ function dupSave(){
   closeModal(); saveMany(out); toast(pl(n, 'nombre unido', 'nombres unidos') + ' en ' + pl(out.length, 'carta', 'cartas'));
 }
 
+/* ========= Marcas que faltan ========= */
+var BR_EXP = [['Topps', /\btopps\b|\bbowman\b/i], ['Panini', /\bpanini\b/i], ['Daka', /\bdaka\b/i], ['Upper Deck', /\bupper ?deck\b/i], ['Futera', /\bfutera\b/i], ['Leaf', /\bleaf\b/i], ['Pok\u00e9mon', /\bpok[e\u00e9]mon\b/i]];
+var BR_LIN = [['Panini', /\b(prizm|mosaic|donruss|optic|immaculate|national treasures|flawless|obsidian|spectra|contenders|adrenalyn|megacracks|impeccable|eminence|noir|crown royale|court kings|chronicles|revolution|one and one|fifa 365|kaboom|select|nba hoops|liga este|cromos este)\b/i], ['Topps', /\b(chrome|match attax|merlin|finest|stadium club|sapphire|museum collection|inception|dynasty|superstars|cosmic|deco|uefa club competitions|ucc|tier one|allen ginter|project ?22|living set|carnaval|simplicidad)\b/i]];
+function brText(c){ return [c.name, c.series].filter(Boolean).join(' '); }
+function brandOf(c){ var t = brText(c), f = function(L){ var h = L.filter(function(x){ return x[1].test(t); }); return h.length === 1 ? h[0][0] : ''; }; var e = f(BR_EXP); if (e) return { b: e, how: 'nom' }; if (BR_EXP.some(function(x){ return x[1].test(t); })) return null; var l = f(BR_LIN); return l ? { b: l, how: 'lin' } : null; }
+function noBrand(){ return S.cards.filter(function(c){ return !String(c.brand || '').trim(); }); }
+function brandPlan(){
+  var bySer = {}, byLot = {}, add = function(m, k, b){ if (!k) return; m[k] = m[k] || {}; m[k][b] = (m[k][b] || 0) + 1; };
+  S.cards.forEach(function(c){ var b = String(c.brand || '').trim(); if (b) { add(bySer, dupKey('series', c.series || ''), b); add(byLot, c.lotId, b); } });
+  var best = function(o, min, pc){ if (!o) return ''; var k = Object.keys(o).sort(function(a, b){ return o[b] - o[a]; }), t = k.reduce(function(a, x){ return a + o[x]; }, 0); return o[k[0]] >= min && o[k[0]] / t >= pc ? k[0] : ''; };
+  var G = {}, rest = {}, n = 0;
+  noBrand().forEach(function(c){ n++; var g = brandOf(c), b = g && g.b, how = g && g.how;
+    if (!b) { b = best(bySer[dupKey('series', c.series || '')], 1, .8); how = 'ser'; } if (!b) { b = best(byLot[c.lotId], 3, 1); how = 'lot'; }
+    if (b) { var k = b + '|' + (how === 'lot' ? 'lot' : 'ok'); (G[k] = G[k] || { b: b, lot: how === 'lot', l: [] }).l.push(c); return; }
+    var l = lotOf(c), ser = String(c.series || '').trim(), q = ser ? 's|' + dupKey('series', ser) : l ? 'l|' + l.id : 'x'; (rest[q] = rest[q] || { n: ser ? 'Serie ' + ser : l ? 'Lote ' + l.name : 'Sin serie ni lote', l: [] }).l.push(c); });
+  var srt = function(o){ return Object.keys(o).map(function(k){ return o[k]; }).sort(function(a, b){ return (a.lot ? 1 : 0) - (b.lot ? 1 : 0) || b.l.length - a.l.length; }); };
+  return { n: n, known: srt(G), rest: srt(rest) };
+}
+function brandForm(){
+  var P = brandPlan(); if (!P.n) { toast('Todas tus cartas tienen marca'); return; }
+  var bl = ['Topps', 'Panini', 'Daka'].concat(vals('brand')).filter(function(x, i, a){ return a.findIndex(function(y){ return y.toLowerCase() === x.toLowerCase(); }) === i; });
+  var ls = function(g, on){ return '<details class="brd"><summary>Ver ' + (g.l.length === 1 ? 'la carta' : 'las ' + g.l.length + ' cartas') + '</summary>' + g.l.map(function(c){ return '<label class="brc"><input type="checkbox" data-bc="' + esc(c.id) + '"' + (on ? ' checked' : '') + '><span>' + esc(title(c)) + '<small>' + esc(subt(c)) + '</small></span></label>'; }).join('') + '</details>'; };
+  var nk = P.known.filter(function(g){ return !g.lot; }).reduce(function(a, g){ return a + g.l.length; }, 0);
+  var h = '<div class="brf"><h2>Poner marcas</h2><p class="sub" style="margin:-6px 0 12px">' + pl(P.n, 'carta sin marca', 'cartas sin marca') + '. ' + (nk ? 'He reconocido ' + nk + ' por su nombre, su serie o por otras cartas iguales.' : '') + ' No se guarda nada hasta que toques el bot\u00f3n.</p>';
+  if (P.known.length) h += '<h3>Las que he reconocido</h3>' + P.known.map(function(g){ return '<div class="brg" data-b="' + esc(g.b) + '"><label class="brh"><input type="checkbox" class="brall"' + (g.lot ? '' : ' checked') + '><span><b>' + esc(g.b) + '</b> \u00b7 ' + pl(g.l.length, 'carta', 'cartas') + (g.lot ? '<small>Porque el resto de su lote es de esta marca. Rev\u00edsalas.</small>' : '') + '</span></label>' + ls(g, !g.lot) + '</div>'; }).join('');
+  if (P.rest.length) h += '<h3>Las que no s\u00e9</h3><p class="sub" style="font-size:12.5px;margin:0 0 6px">Van en grupos: eliges la marca una vez y se pone a todo el grupo.</p>' + P.rest.map(function(g){ return '<div class="brg rest"><div class="brh"><span><b>' + esc(g.n) + '</b> \u00b7 ' + pl(g.l.length, 'carta', 'cartas') + '</span><select class="inp brsel" aria-label="Marca de ' + esc(g.n) + '"><option value="">Marca\u2026</option>' + bl.map(function(x){ return '<option>' + esc(x) + '</option>'; }).join('') + '<option value="__o">Otra\u2026</option></select></div>' + ls(g, true) + '</div>'; }).join('');
+  modal(h + '</div><div class="foot mesfoot"><button class="btn" data-a="mclose">Cancelar</button><button class="btn ink" data-a="brsave" id="br-ok"></button></div>');
+  MD.querySelector('.brf').addEventListener('change', function(ev){ var t = ev.target, g = t.closest('.brg'); if (!g) return;
+    if (t.classList.contains('brall')) g.querySelectorAll('[data-bc]').forEach(function(x){ x.checked = t.checked; });
+    else if (t.hasAttribute('data-bc') && g.querySelector('.brall')) g.querySelector('.brall').checked = !!g.querySelector('[data-bc]:checked');
+    if (t.classList.contains('brsel') && t.value === '__o') { var v = (prompt('\u00bfQu\u00e9 marca es?') || '').trim(); if (v) { var o = new Option(v, v, true, true); t.insertBefore(o, t.lastChild); } else t.value = ''; }
+    brCount(); }); brCount();
+}
+function brPick(){ var m = {}; MD.querySelectorAll('.brg').forEach(function(g){ var s0 = g.querySelector('.brsel'), b = s0 ? s0.value : g.getAttribute('data-b'); if (!b || b === '__o') return; g.querySelectorAll('[data-bc]:checked').forEach(function(x){ m[x.getAttribute('data-bc')] = b; }); }); return m; }
+function brCount(){ var n = Object.keys(brPick()).length, b = document.getElementById('br-ok'); if (b) { b.textContent = n ? 'Poner marca a ' + pl(n, 'carta', 'cartas') : 'Elige alguna'; b.disabled = !n; } }
+function brSave(){ var m = brPick(), out = []; S.cards.forEach(function(c){ if (m[c.id] && !String(c.brand || '').trim()) out.push(Object.assign({}, c, { brand: m[c.id] })); }); closeModal(); if (out.length) saveMany(out); var q = noBrand().length; toast('Marca puesta a ' + pl(out.length, 'carta', 'cartas') + (q ? '. Quedan ' + q : '')); }
+
+/* ========= Revisar: cosas raras en los datos ========= */
+var CHK = [
+  ['dest', 'Dicen una cosa aqu\u00ed y otra en CromoVault', 'El \u201cpara qu\u00e9 es\u201d no coincide entre las dos apps. Vale lo que dice Studio.', function(c){ return !isSold(c) && c.mode !== 'collection' && c.negocio && NEGM[c.negocio] && (c.destino || 'directa') !== negDest(c.negocio); }, 'Igualar'],
+  ['shp', 'El mismo env\u00edo restado en varias cartas', '', function(c){ return shGroups().some(function(l){ return l.indexOf(c) >= 0; }); }],
+  ['rest', 'Sin vender, pero con datos de una venta', 'Quedaron restos de una venta deshecha.', function(c){ return !isSold(c) && (num(c.sellPrice) > 0 || c.sellDate); }, 'Limpiar'],
+  ['sp', 'Vendidas sin precio de venta', 'Cuentan como p\u00e9rdida hasta que pongas el precio.', function(c){ return isSold(c) && !num(c.sellPrice); }],
+  ['sd', 'Vendidas sin fecha de venta', 'No salen en ning\u00fan mes.', function(c){ return isSold(c) && !pd(c.sellDate); }],
+  ['ord', 'Vendidas antes de comprarlas', 'Alguna de las dos fechas est\u00e1 mal.', function(c){ return isSold(c) && pd(c.sellDate) && pd(c.buyDate) && String(c.sellDate).slice(0, 10) < String(c.buyDate).slice(0, 10); }],
+  ['fut', 'Con una fecha que a\u00fan no ha llegado', '', function(c){ var t = new Date(Date.now() + 864e5).toISOString().slice(0, 10); return String(c.buyDate || '').slice(0, 10) > t || (isSold(c) && String(c.sellDate || '').slice(0, 10) > t); }],
+  ['pl', 'Vendidas sin decir d\u00f3nde', 'En An\u00e1lisis salen como \u201cSin indicar\u201d.', function(c){ return isSold(c) && c.mode !== 'collection' && chanOf(c) === 'Sin indicar'; }],
+  ['bp', 'Sin precio de compra', 'Si te costaron 0 \u20ac est\u00e1 bien. Si no, la ganancia sale inflada.', function(c){ return c.mode !== 'collection' && !num(c.buyPrice); }],
+  ['bd', 'Sin fecha de compra', '', function(c){ return c.mode !== 'collection' && !pd(c.buyDate); }],
+  ['lot', 'En un lote que ya no existe', '', function(c){ return c.lotId && !lotOf(c); }],
+  ['cat', 'Sin deporte', '', function(c){ return !c.category; }]
+];
+/* Ventas múltiples antiguas de CromoVault: el envío entero se guardó en cada carta */
+function shGroups(){ var g = {}; S.cards.forEach(function(c){ if (!isSold(c) || c.shipSplit || num(c.shippingCost) <= 0 || !c.sellDate || !c.soldTo || c.soldTo === 'Cardshow') return; var k = [c.sellDate, c.platform, c.soldTo, num(c.shippingCost)].join('|'); (g[k] = g[k] || []).push(c); }); return Object.keys(g).map(function(k){ return g[k]; }).filter(function(l){ return l.length > 1; }); }
+function shSplit(ix){ var l = shGroups()[ix]; if (!l) return; var sh = shareOut(num(l[0].shippingCost), l.map(function(c){ return num(c.sellPrice) * qty(c); })); saveMany(l.map(function(c, i){ return Object.assign({}, c, { shippingCost: sh[i], shipSplit: 1 }); })); toast('Env\u00edo repartido'); if (shGroups().length) chkForm('shp'); else closeModal(); }
+function chkRun(){ return CHK.map(function(k){ return { k: k, l: S.cards.filter(k[3]) }; }).filter(function(x){ return x.l.length; }); }
+function chkForm(id){
+  var R = chkRun(), nb = noBrand().length;
+  if (id) { var x = R.find(function(y){ return y.k[0] === id; }); if (!x) { chkForm(); return; }
+    if (id === 'shp') { modal('<button class="backb" data-a="chk">\u2190 Volver</button><h2 style="margin-top:8px">' + x.k[1] + '</h2><p class="sub" style="margin:-6px 0 10px">Son ventas del mismo d\u00eda y al mismo comprador. Si fue un solo paquete, toca Repartir: el env\u00edo se resta una vez y no en cada carta. Si cada una fue en su paquete, d\u00e9jalo.</p>' + shGroups().map(function(l, i){ return '<div class="hidop"><b>' + esc(l[0].soldTo) + ' \u00b7 ' + fd(l[0].sellDate) + '</b><p class="sub">' + eu(l[0].shippingCost) + ' de env\u00edo en cada una de estas ' + l.length + ' cartas: ' + l.map(function(c){ return esc(title(c)); }).join(', ') + '</p><button class="btn ink sm" data-a="shsplit" data-ix="' + i + '">Repartir ' + eu(l[0].shippingCost) + '</button></div>'; }).join('') + '<div class="foot"><button class="btn" data-a="mclose">Cerrar</button></div>'); return; }
+    modal('<button class="backb" data-a="chk">\u2190 Volver</button><h2 style="margin-top:8px">' + x.k[1] + '</h2><p class="sub" style="margin:-6px 0 10px">' + [x.k[2], 'Toca una carta para abrirla.'].filter(Boolean).join(' ') + '</p>' + x.l.slice(0, 150).map(function(c){ return hrow(c, [subt(c), c.sellDate && isSold(c) ? 'vendida ' + fd(c.sellDate) : fd(c.buyDate) ? 'comprada ' + fd(c.buyDate) : ''].filter(Boolean).join(' \u00b7 '), ''); }).join('') + (x.l.length > 150 ? '<p class="sub">Y ' + (x.l.length - 150) + ' m\u00e1s.</p>' : '') + '<div class="foot"><button class="btn" data-a="mclose">Cerrar</button>' + (x.k[4] ? '<button class="btn ink" data-a="chkfix" data-v="' + id + '">' + x.k[4] + ' ' + pl(x.l.length, 'carta', 'cartas') + '</button>' : '') + '</div>'); return; }
+  modal('<h2>Revisar tus cartas</h2><p class="sub" style="margin:-6px 0 10px">Busco datos que faltan o que no cuadran. No cambio nada sin que lo toques.</p>' + (nb ? '<button class="chkr" data-a="brands"><b>' + nb + '</b><span>Sin marca</span><i>\u203a</i></button>' : '') + R.map(function(x){ return '<button class="chkr" data-a="chk" data-v="' + x.k[0] + '"><b>' + x.l.length + '</b><span>' + x.k[1] + '</span><i>\u203a</i></button>'; }).join('') + (!nb && !R.length ? '<p class="empty">Todo est\u00e1 bien.</p>' : '') + '<div class="foot"><button class="btn" data-a="mclose">Cerrar</button></div>');
+}
+function chkFix(id){ var x = chkRun().find(function(y){ return y.k[0] === id; }); if (!x) return; var out = x.l.map(function(c){ var u = Object.assign({}, c); if (id === 'dest') setNeg(u, u.negocio); if (id === 'rest') { u.sellPrice = ''; u.sellDate = ''; u.platformFee = ''; u.shippingCost = ''; } return u; }); closeModal(); saveMany(out); toast(pl(out.length, 'carta arreglada', 'cartas arregladas')); }
+
 /* ========= Resumen del mes (PDF) ========= */
 var MESL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 function mesN(m){ return MESL[+m.slice(5, 7) - 1] + ' de ' + m.slice(0, 4); }
 function mesDe(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
 /* El mes que toca: el \u00faltimo d\u00eda ya es el actual; antes, el anterior */
 function mesListo(){ var n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); return t.getMonth() !== n.getMonth() ? mesDe(n) : mesDe(new Date(n.getFullYear(), n.getMonth(), 0)); }
-function mesData(m){
-  var all = inv(), b = all.filter(function(c){ return String(c.buyDate || '').slice(0, 7) === m; }), so = all.filter(function(c){ return isSold(c) && String(c.sellDate || '').slice(0, 7) === m; }), sum = function(l, f){ return l.reduce(function(a, c){ return a + f(c); }, 0); };
-  var base = invE(); function grp(f){ var g = {}; base.forEach(function(c){ var k = f(c); if (k && k.charAt(0) !== '(') (g[k] = g[k] || []).push(c); }); return Object.keys(g).map(function(k){ return { k: k, s: gstats(g[k]) }; }); }
-  var tp = grp(tipoP).sort(function(a, x){ var A = a.s.sold >= 3, X = x.s.sold >= 3; return (X - A) || ((x.s.roi == null ? -1e9 : x.s.roi) - (a.s.roi == null ? -1e9 : a.s.roi)) || x.s.hold - a.s.hold; });
-  var top = function(f){ return grp(function(c){ var v = String(c[f] || '').trim(); return estHid(f, v) ? '' : v; }).filter(function(r){ return r.s.sold >= 2 && r.s.real > 0; }).sort(function(a, x){ return x.s.real - a.s.real; }).slice(0, 5); };
-  var hold = all.filter(function(c){ return !isSold(c); }).map(function(c){ return { c: c, t: tipoP(c), v: hasVal(c) ? unitVal(c) * qty(c) : cost(c), real: hasVal(c) }; }).sort(function(a, x){ return x.v - a.v; });
-  var cs = sum(so, cost), g = sum(so, realized), ok = tp.filter(function(r){ return r.s.sold >= 3; });
-  return { m: m, nb: b.length, buy: sum(b, cost), ns: so.length, rec: sum(so, net), g: g, roi: cs ? g / cs * 100 : null, best: so.slice().sort(function(a, x){ return realized(x) - realized(a); }).slice(0, 5), tp: tp, good: ok[0], bad: ok.length > 1 ? ok[ok.length - 1] : null, stuck: tp.slice().sort(function(a, x){ return x.s.hold - a.s.hold; })[0], pl: top('player'), tm: top('team'), hold: hold.slice(0, 10), nt: base.filter(function(c){ return tipoP(c).charAt(0) === '('; }).length };
+var RCAT = [['', 'Todo'], ['directa', 'Venta directa'], ['geek', 'Subastas'], ['show', 'Card show'], ['psa', 'PSA'], ['raw', 'Guardar'], ['brk', 'Breaks']];
+function perQ(d){ var x = String(d || ''); return /^\d{4}-\d{2}/.test(x) ? x.slice(0, 4) + '-T' + Math.ceil(+x.slice(5, 7) / 3) : ''; }
+function perIn(R, d){ var x = String(d || ''); return R.p === 't' || R.p === 'l' ? true : R.p === 'm' ? x.slice(0, 7) === R.v : R.p === 'q' ? perQ(x) === R.v : x.slice(0, 4) === R.v; }
+function perN(R){ if (R.p === 't') return 'todo'; if (R.p === 'l') { var l = S.lots.find(function(x){ return x.id === R.v; }); return 'lote ' + (l ? l.name : ''); } return R.p === 'm' ? mesN(R.v) : R.p === 'q' ? R.v.slice(6) + '.\u00ba trimestre de ' + R.v.slice(0, 4) : R.v; }
+function resN(R){ return perN(R) + (R.c ? ': ' + RCAT.find(function(x){ return x[0] === R.c; })[1] : ''); }
+/* Opciones de cada tipo de periodo, de lo más nuevo a lo más viejo */
+function perOpt(p){
+  if (p === 't') return []; if (p === 'l') return S.lots.slice().sort(function(a, b){ return String(b.buyDate || '').localeCompare(String(a.buyDate || '')); }).map(function(l){ return [l.id, l.name]; });
+  var f = p === 'm' ? function(d){ return d.slice(0, 7); } : p === 'q' ? perQ : function(d){ return d.slice(0, 4); }, now = mesDe(new Date()), o = {}; o[f(now + '-01')] = 1; o[f(mesListo() + '-01')] = 1;
+  inv().forEach(function(c){ [c.buyDate, isSold(c) ? c.sellDate : ''].forEach(function(d){ d = String(d || ''); if (/^\d{4}-\d{2}-\d{2}/.test(d) && d.slice(0, 7) <= now) o[f(d)] = 1; }); });
+  return Object.keys(o).sort().reverse().slice(0, 40).map(function(v){ return [v, perN({ p: p, v: v })]; });
 }
-function mesSecs(D){
-  var pc = function(x){ return x == null ? '\u2014' : pct(x); }, ty = function(t){ return t.charAt(0) === '(' ? 'Sin etiquetar' : t; };
-  var f = [];
-  if (D.good) f.push('Lo que m\u00e1s te rinde: ' + D.good.k + ' (' + pc(D.good.s.roi) + ' en ' + D.good.s.sold + ' ventas).');
-  if (D.bad) f.push('Lo que menos: ' + D.bad.k + ' (' + pc(D.bad.s.roi) + ' en ' + D.bad.s.sold + ' ventas).');
-  if (D.stuck && D.stuck.s.hold) f.push('Donde tienes m\u00e1s dinero sin vender: ' + D.stuck.k + ' (' + eu(D.stuck.s.hold) + ' en ' + pl(D.stuck.s.left, 'carta', 'cartas') + ').');
-  if (D.nt) f.push(pl(D.nt, 'carta no cuenta', 'cartas no cuentan') + ' por tipo porque ' + (D.nt === 1 ? 'le' : 'les') + ' falta la etiqueta.');
-  var S1 = [];
-  S1.push({ t: 'Qu\u00e9 tipo de carta te renta m\u00e1s', n: 'Cada carta cuenta una sola vez: un auto numerado es auto, no numerada. ' + (etStart() && etMode() === 'nueva' ? 'Desde que empezaste la etapa nueva.' : 'Con todas tus ventas hasta hoy.') + ' * = menos de 3 ventas, a\u00fan no es fiable.', h: ['Tipo', 'Sin vender', 'Vendidas', 'Ganancia', 'Rentab.'], w: [68, 30, 24, 30, 30], r: D.tp.map(function(x){ return [x.k, x.s.left + ' (' + eu(x.s.hold) + ')', String(x.s.sold), x.s.sold ? sg(x.s.real) : '\u2014', x.s.sold ? pc(x.s.roi) + (x.s.sold < 3 ? ' *' : '') : '\u2014']; }) });
-  S1.push({ t: 'Lo mejor que tienes sin vender', n: 'Las 10 de m\u00e1s valor. Si la carta no tiene valor de mercado, uso lo que te cost\u00f3.', h: ['Carta', 'Tipo', 'Valor'], w: [102, 50, 30], r: D.hold.map(function(x){ return [title(x.c), ty(x.t), eu(x.v) + (x.real ? '' : ' (coste)')]; }) });
-  if (D.best.length) S1.push({ t: 'Tus mejores ventas del mes', h: ['Carta', 'Tipo', 'Ganancia'], w: [102, 50, 30], r: D.best.map(function(c){ return [title(c), ty(tipoP(c)), sg(realized(c))]; }) });
-  [['pl', 'Jugadores que m\u00e1s te dan', 'Jugador'], ['tm', 'Equipos que m\u00e1s te dan', 'Equipo']].forEach(function(q){ if (D[q[0]].length) S1.push({ t: q[1], h: [q[2], 'Vendidas', 'Ganancia', 'Rentab.'], w: [98, 24, 30, 30], r: D[q[0]].map(function(x){ return [x.k, String(x.s.sold), sg(x.s.real), pc(x.s.roi)]; }) }); });
-  return { f: f, k: [['Comprado', eu(D.buy), pl(D.nb, 'carta', 'cartas')], ['Cobrado', eu(D.rec), pl(D.ns, 'venta', 'ventas')], ['Ganancia', D.ns ? sg(D.g) : '\u2014', 'de lo vendido'], ['Rentabilidad', pc(D.roi), 'de lo vendido']], s: S1 };
+function brkData(R){
+  var ok = function(d){ return R.p !== 'l' && perIn(R, d); }, mb = S.mbr.filter(function(b){ return ok(b.fecha); }).map(function(b){ return { n: b.nombre || 'Break', f: b.fecha, s: bStats(b) }; }), hv = function(x){ return (x.hits || []).reduce(function(a, h){ return a + num(h.v); }, 0); };
+  return { mine: mb.sort(function(a, b){ return String(b.f).localeCompare(String(a.f)); }), part: S.brs.filter(function(x){ return ok(x.fecha); }).map(function(x){ return { n: x.brk || 'Break', f: x.fecha, c: num(x.coste), v: hv(x) }; }), caj: S.cajas.filter(function(x){ return x.vendida && ok(x.fechaVenta); }).map(function(x){ return { n: x.prod || x.nombre || 'Caja', f: x.fechaVenta, c: cajCost(x), v: num(x.precioVenta) }; }) };
+}
+function resSecs(R){
+  var pc = function(x){ return x == null ? '\u2014' : pct(x); }, ty = function(t){ return t.charAt(0) === '(' ? 'Sin etiquetar' : t; }, sum = function(l, f){ return l.reduce(function(a, c){ return a + f(c); }, 0); }, f = [], O = [], B = brkData(R);
+  var bT = sum(B.mine, function(x){ return x.s.total; }), bC = sum(B.mine, function(x){ return x.s.coste + x.s.com; }), bG = sum(B.mine, function(x){ return x.s.benef; });
+  if (R.c === 'brk') {
+    if (R.p === 'l') f.push('Los breaks no van por lotes. Elige un mes, un trimestre o un a\u00f1o.');
+    var pC = sum(B.part, function(x){ return x.c; }), pV = sum(B.part, function(x){ return x.v; });
+    if (B.part.length) f.push('En breaks de otros has gastado ' + eu(pC) + ' y te salieron cartas por ' + eu(pV) + ' (' + sg(pV - pC) + ').');
+    if (B.caj.length) f.push(pl(B.caj.length, 'caja sellada vendida', 'cajas selladas vendidas') + ': ' + sg(sum(B.caj, function(x){ return x.v - x.c; })) + '.');
+    O.push({ t: 'Tus breaks', h: ['Break', 'Fecha', 'Vendido', 'Gastado', 'Ganancia'], w: [74, 26, 27, 27, 28], r: B.mine.map(function(x){ return [x.n, fd(x.f), eu(x.s.total), eu(x.s.coste + x.s.com), sg(x.s.benef)]; }) });
+    if (B.part.length) O.push({ t: 'Breaks de otros en los que entraste', h: ['Break', 'Fecha', 'Pagado', 'Te sali\u00f3', 'Resultado'], w: [74, 26, 27, 27, 28], r: B.part.map(function(x){ return [x.n, fd(x.f), eu(x.c), eu(x.v), sg(x.v - x.c)]; }) });
+    return { f: f, k: [['Breaks', String(B.mine.length), 'tuyos'], ['Vendido', eu(bT), 'en spots'], ['Ganancia', B.mine.length ? sg(bG) : '\u2014', 'de tus breaks'], ['Rentabilidad', pc(bC ? bG / bC * 100 : null), 'sobre lo gastado']], s: O };
+  }
+  var all = inv().filter(function(c){ return (!R.c || negOf(c) === R.c) && (R.p !== 'l' || c.lotId === R.v); }), lot = R.p === 'l' && S.lots.find(function(l){ return l.id === R.v; });
+  var bo = all.filter(function(c){ return perIn(R, c.buyDate); }), so = all.filter(function(c){ return isSold(c) && perIn(R, c.sellDate); }), ho = all.filter(function(c){ return !isSold(c); }), ex = lot && !R.c ? lotExtra(lot) : 0;
+  var buy = sum(bo, cost) + ex, rec = sum(so, net), cs = sum(so, cost), g = sum(so, realized);
+  function grp(l, k){ var o = {}; l.forEach(function(c){ var x = k(c); if (x && x.charAt(0) !== '(') (o[x] = o[x] || []).push(c); }); return Object.keys(o).map(function(x){ return { k: x, s: gstats(o[x]) }; }); }
+  function types(l){ return grp(l, tipoP).sort(function(a, x){ var A = a.s.sold >= 3, X = x.s.sold >= 3; return (X - A) || ((x.s.roi == null ? -1e9 : x.s.roi) - (a.s.roi == null ? -1e9 : a.s.roi)) || x.s.hold - a.s.hold; }); }
+  function tsec(t, n, tp){ return { t: t, n: n, h: ['Tipo', 'Sin vender', 'Vendidas', 'Ganancia', 'Rentab.'], w: [66, 32, 24, 30, 30], r: tp.map(function(x){ return [x.k, x.s.left + ' (' + eu(x.s.hold) + ')', String(x.s.sold), x.s.sold ? sg(x.s.real) : '\u2014', x.s.sold ? pc(x.s.roi) + (x.s.sold < 3 ? ' *' : '') : '\u2014']; }) }; }
+  var tp = types(ho.concat(so)), ok = tp.filter(function(r){ return r.s.sold >= 3; }), st = tp.slice().sort(function(a, x){ return x.s.hold - a.s.hold; })[0], nt = all.filter(function(c){ return tipoP(c).charAt(0) === '('; }).length;
+  if (lot) f.push('Has recuperado el ' + Math.round(buy ? rec / buy * 100 : 0) + ' % de lo que te cost\u00f3' + (rec < buy ? '. Te faltan ' + eu(buy - rec) + '.' : ': ya est\u00e1 pagado.'));
+  if (ok[0]) f.push('Lo que m\u00e1s te ha rendido: ' + ok[0].k + ' (' + pc(ok[0].s.roi) + ' en ' + ok[0].s.sold + ' ventas).');
+  if (ok.length > 1) { var w = ok[ok.length - 1]; f.push('Lo que menos: ' + w.k + ' (' + pc(w.s.roi) + ' en ' + w.s.sold + ' ventas).'); }
+  if (st && st.s.hold) f.push('Donde tienes m\u00e1s dinero sin vender: ' + st.k + ' (' + eu(st.s.hold) + ' en ' + pl(st.s.left, 'carta', 'cartas') + ').');
+  if (!R.c && B.mine.length) f.push('Tus breaks: ' + B.mine.length + ', con ' + sg(bG) + '. Van aparte, no est\u00e1n sumados arriba.');
+  if (nt) f.push(pl(nt, 'carta no cuenta', 'cartas no cuentan') + ' por tipo porque ' + (nt === 1 ? 'le' : 'les') + ' falta la etiqueta.');
+  if (!R.c && so.length) O.push({ t: 'Por d\u00f3nde ganas', h: ['Para qu\u00e9 es', 'Vendidas', 'Cobrado', 'Ganancia', 'Rentab.'], w: [66, 24, 32, 30, 30], r: NEG.map(function(n){ return { n: n.id === 'none' ? 'Sin decir' : n.n, s: gstats(so.filter(function(c){ return negOf(c) === n.id; })) }; }).filter(function(x){ return x.s.sold; }).sort(function(a, b){ return b.s.real - a.s.real; }).map(function(x){ return [x.n, String(x.s.sold), eu(x.s.rec), sg(x.s.real), pc(x.s.roi)]; }) });
+  O.push(tsec('Qu\u00e9 tipo de carta te renta m\u00e1s', 'Cada carta cuenta una sola vez: un auto numerado es auto, no numerada. * = menos de 3 ventas, a\u00fan no es fiable.', tp));
+  if (R.p === 'm' || R.p === 'q') O.push(tsec('Lo mismo, con todas tus ventas hasta hoy', '', types(all)));
+  if (so.length) O.push({ t: 'Tus mejores ventas', h: ['Carta', 'Tipo', 'Ganancia'], w: [102, 50, 30], r: so.slice().sort(function(a, x){ return realized(x) - realized(a); }).slice(0, 5).map(function(c){ return [title(c), ty(tipoP(c)), sg(realized(c))]; }) });
+  O.push({ t: 'Lo mejor que tienes sin vender', n: 'Las 10 de m\u00e1s valor. Si la carta no tiene valor de mercado ni precio, uso lo que te cost\u00f3.', h: ['Carta', 'Tipo', 'Valor'], w: [102, 50, 30], r: ho.map(function(c){ return { c: c, v: hasVal(c) ? val(c) : cost(c), real: hasVal(c) }; }).sort(function(a, x){ return x.v - a.v; }).slice(0, 10).map(function(x){ return [title(x.c), ty(tipoP(x.c)), eu(x.v) + (x.real ? '' : ' (coste)')]; }) });
+  [['player', 'Jugadores que m\u00e1s te dan', 'Jugador'], ['team', 'Equipos que m\u00e1s te dan', 'Equipo']].forEach(function(q){ var t = grp(so, function(c){ var v = String(c[q[0]] || '').trim(); return estHid(q[0], v) ? '' : v; }).filter(function(x){ return x.s.real > 0; }).sort(function(a, x){ return x.s.real - a.s.real; }).slice(0, 5); if (t.length) O.push({ t: q[1], h: [q[2], 'Vendidas', 'Ganancia', 'Rentab.'], w: [98, 24, 30, 30], r: t.map(function(x){ return [x.k, String(x.s.sold), sg(x.s.real), pc(x.s.roi)]; }) }); });
+  return { f: f, k: [['Comprado', eu(buy), pl(bo.length, 'carta', 'cartas')], ['Cobrado', eu(rec), pl(so.length, 'venta', 'ventas')], ['Ganancia', so.length ? sg(g) : '\u2014', 'de lo vendido'], ['Rentabilidad', pc(cs ? g / cs * 100 : null), 'de lo vendido']], s: O };
 }
 function pdfLib(){ if (window.jspdf) return Promise.resolve(); if (!pdfLib.p) pdfLib.p = new Promise(function(ok, no){ var e = document.createElement('script'); e.src = 'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js'; e.integrity = 'sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3'; e.crossOrigin = 'anonymous'; e.onload = ok; e.onerror = function(){ pdfLib.p = null; no(new Error('lib')); }; document.head.appendChild(e); }); return pdfLib.p; }
-function mesForm(m){
-  m = m || mesListo(); var ms = {}; ms[mesListo()] = 1; ms[mesDe(new Date())] = 1; ms[m] = 1; inv().forEach(function(c){ [c.buyDate, isSold(c) ? c.sellDate : ''].forEach(function(d){ var x = String(d || '').slice(0, 7); if (/^\d{4}-\d{2}$/.test(x) && x <= mesDe(new Date())) ms[x] = 1; }); });
-  var X = mesSecs(mesData(m));
-  modal('<div class="mesf"><h2>Resumen del mes</h2><div class="fld"><label for="ms-m">Mes</label><select id="ms-m" class="inp" data-c="mesm">' + Object.keys(ms).sort().reverse().slice(0, 24).map(function(x){ return '<option value="' + x + '"' + sel(x, m) + '>' + mesN(x) + '</option>'; }).join('') + '</select></div>' +
+function mesForm(R){
+  R = R || { p: 'm', v: mesListo(), c: '' }; var op = perOpt(R.p); if (R.p !== 't' && !op.some(function(o){ return o[0] === R.v; })) R.v = op.length ? op[0][0] : '';
+  var X = resSecs(R), so = function(l, v){ return l.map(function(o){ return '<option value="' + esc(o[0]) + '"' + sel(o[0], v) + '>' + esc(o[1]) + '</option>'; }).join(''); }, top = MD && MD.querySelector('.mesf') ? 1 : 0;
+  modal('<div class="mesf"><h2>Resumen</h2><div class="resf">' + '<div class="fld"><label for="ms-p">Ver por</label><select id="ms-p" class="inp" data-c="resp">' + so([['m', 'Mes'], ['q', 'Trimestre'], ['y', 'A\u00f1o'], ['l', 'Lote'], ['t', 'Todo']], R.p) + '</select></div>' + (R.p === 't' ? '' : '<div class="fld"><label for="ms-m">Cu\u00e1l</label><select id="ms-m" class="inp" data-c="resv">' + (op.length ? so(op, R.v) : '<option value="">No hay</option>') + '</select></div>') + '<div class="fld"><label for="ms-c">Qu\u00e9 ventas</label><select id="ms-c" class="inp" data-c="resc">' + so(RCAT, R.c) + '</select></div></div>' +
     '<div class="mesk">' + X.k.map(function(k){ return '<div><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; }).join('') + '</div>' + (X.f.length ? '<ul>' + X.f.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
     X.s.map(function(q){ return '<h3>' + q.t + '</h3>' + (q.n ? '<p class="sub">' + q.n + '</p>' : '') + (q.r.length ? '<table><thead><tr>' + q.h.map(function(t){ return '<th>' + t + '</th>'; }).join('') + '</tr></thead><tbody>' + q.r.map(function(r){ return '<tr>' + r.map(function(t){ return '<td>' + esc(t) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '<p class="sub">Todav\u00eda no hay datos.</p>'); }).join('') +
     '</div><div class="foot mesfoot"><button class="btn" data-a="mclose">Cerrar</button><button class="btn ink" data-a="mespdf">Descargar PDF</button></div>');
-  MD.dataset.m = m; pdfLib().catch(function(){});
+  MD._R = R; pdfLib().catch(function(){});
 }
-function mesPdf(m){
-  var D = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), X = mesSecs(mesData(m)), L = 14, R = 196, y = 20;
+function mesPdf(R0){
+  var D = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), X = resSecs(R0), L = 14, R = 196, y = 20;
   function tx(t){ return String(t).replace(/\u2212/g, '-').replace(/[\u202f\u00a0]/g, ' ').replace(/\u2014/g, '-').replace(/[\u201c\u201d]/g, '"').replace(/[^\u0000-\u00ff\u20ac]/g, ''); }
   function need(h){ if (y + h > 284) { D.addPage(); y = 18; } }
   function fit(t, w){ t = tx(t); if (D.getTextWidth(t) <= w) return t; while (t && D.getTextWidth(t + '...') > w) t = t.slice(0, -1); return t + '...'; }
-  D.setFont('helvetica', 'bold'); D.setFontSize(10); D.setTextColor(165, 0, 68); D.text('THE CARD GIRL STUDIO', L, y); y += 9; D.setFontSize(22); D.setTextColor(20); D.text(tx('Resumen de ' + mesN(m)), L, y); y += 9;
+  D.setFont('helvetica', 'bold'); D.setFontSize(10); D.setTextColor(165, 0, 68); D.text('THE CARD GIRL STUDIO', L, y); y += 9; D.setFontSize(22); D.setTextColor(20); D.splitTextToSize(tx(R0.p === 't' ? 'Resumen de todo' + (R0.c ? ': ' + RCAT.find(function(x){ return x[0] === R0.c; })[1] : '') : 'Resumen: ' + resN(R0)), R - L).forEach(function(t){ D.text(t, L, y); y += 9; });
   X.k.forEach(function(k, i){ var x = L + i * 46; D.setFillColor(244, 244, 246); D.roundedRect(x, y, 43, 22, 2, 2, 'F'); D.setFont('helvetica', 'normal'); D.setFontSize(9); D.setTextColor(100); D.text(tx(k[0]), x + 3, y + 6); D.text(tx(k[2]), x + 3, y + 19); D.setFont('helvetica', 'bold'); D.setFontSize(14); D.setTextColor(20); D.text(tx(k[1]), x + 3, y + 13.5); }); y += 30;
   D.setFont('helvetica', 'normal'); D.setFontSize(10.5); D.setTextColor(30); X.f.forEach(function(t){ D.splitTextToSize(tx(t), R - L - 5).forEach(function(q, i){ need(6); if (!i) D.text('\u2022', L, y); D.text(q, L + 4, y); y += 5.4; }); }); y += 5;
   X.s.forEach(function(q){ need(34); D.setFont('helvetica', 'bold'); D.setFontSize(13); D.setTextColor(20); D.text(tx(q.t), L, y); y += 5;
@@ -1946,8 +2072,8 @@ function mesPdf(m){
   return D;
 }
 function mesDown(){
-  var m = MD.dataset.m, nm = 'Resumen ' + mesN(m) + '.pdf';
-  pdfLib().then(function(){ var D = mesPdf(m), f = null; try { localStorage.setItem('cgs2_mes', m); } catch(e){}
+  var R0 = MD._R, nm = ('Resumen ' + resN(R0)).replace(/[\/\\]/g, '-').replace(/[:?*"<>|\u00ba]/g, '').replace(/\s+/g, ' ').slice(0, 90) + '.pdf';
+  pdfLib().then(function(){ var D = mesPdf(R0), f = null; try { if (R0.p === 'm') localStorage.setItem('cgs2_mes', R0.v); } catch(e){}
     try { f = new File([D.output('blob')], nm, { type: 'application/pdf' }); } catch(e){}
     if (f && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).catch(function(e){ if (e && e.name !== 'AbortError') D.save(nm); });
     D.save(nm); toast('PDF descargado');
@@ -2064,9 +2190,17 @@ function taggerSave(){
   S.ti++; taggerShow();
 }
 
+function ajuView(){
+  function row(a, t, sub, n){ return '<button class="chkr" data-a="' + a + '"><span><b class="ajt">' + t + '</b><small class="sub">' + sub + '</small></span>' + (n ? '<em>' + n + '</em>' : '') + '<i>\u203a</i></button>'; }
+  var nc = chkRun().length, nb = noBrand().length, nh = hidList().length, no = S.cards.filter(hasOldP).length;
+  return '<div class="h1row"><h1>Ajustes</h1></div><section class="acard"><h2 class="sec">Tus cartas</h2>' +
+    row('chk', 'Revisar', 'Datos que faltan o que no cuadran', nc) + row('dup', 'Repetidos', 'El mismo jugador o equipo escrito de dos formas', dupGroups().length) + row('brands', 'Poner marcas', 'Topps, Panini\u2026 a muchas cartas de golpe', nb) +
+    row('fill', 'Rellenar jugadores y etiquetas', 'Lo saco del nombre de la carta', 0) + (no ? row('oldp', 'Elegir patch', 'Cartas que ten\u00edan Parche/Memo', no) : '') + (nh ? row('hidshow', 'Nombres ocultos', 'Los que no quieres ver en Estudio', nh) : '') + '</section>' +
+    '<section class="acard"><h2 class="sec">Tus cifras</h2>' + row('etform', etStart() ? 'Etapa nueva desde el ' + fd(etStart()) : 'Empezar etapa nueva', 'Las cifras empiezan de cero, sin borrar nada', 0) + row('budget', 'Presupuesto de compras', num(S.cfg.budget) ? eu(S.cfg.budget) + ' al mes' : 'Cu\u00e1nto quieres gastar al mes', 0) + '</section>';
+}
 function estView(){
   var unt = tagList().length;
-  var h = '<div class="h1row"><h1>Estudio</h1><div class="tools"><button class="btn sm" data-a="dup">Repetidos' + (function(){ var n = dupGroups().length; return n ? ' (' + n + ')' : ''; })() + '</button><button class="btn sm" data-a="mes">Resumen del mes</button><div class="seg" role="group" aria-label="Qu\u00e9 cartas">' + [[false, 'Inventario'], [true, 'Con colecci\u00f3n']].map(function(o){ return '<button data-a="estcol" data-v="' + (o[0] ? '1' : '') + '" class="' + (!!S.estCol === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>';
+  var h = '<div class="h1row"><h1>Estudio</h1><div class="tools"><button class="btn sm" data-a="mes">Resumen</button><div class="seg" role="group" aria-label="Qu\u00e9 cartas">' + [[false, 'Inventario'], [true, 'Con colecci\u00f3n']].map(function(o){ return '<button data-a="estcol" data-v="' + (o[0] ? '1' : '') + '" class="' + (!!S.estCol === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>';
   h += '<div class="estmodes" role="tablist">' + [['tabla', '\uD83D\uDCCB Tabla', 'Por etiqueta, jugador, equipo\u2026'], ['ana', '\uD83D\uDCCA An\u00e1lisis', 'Qu\u00e9 te funciona y si compensa PSA']].map(function(o){ var on = (S.estMode || 'tabla') === o[0]; return '<button role="tab" aria-selected="' + on + '" data-a="estmode" data-v="' + o[0] + '" class="' + (on ? 'on' : '') + '"><b>' + o[1] + '</b><small>' + o[2] + '</small></button>'; }).join('') + '</div>';
   if (unt) h += '<div class="tagwarn"><span><b>' + unt + '</b> ' + (unt === 1 ? 'carta sin etiquetas' : 'cartas sin etiquetas') + ': no cuentan en el Estudio.</span><span class="tools"><button class="btn ink sm" data-a="tgropen">Etiquetar una a una</button><button class="btn sm" data-a="notag">Marcar varias a la vez</button><button class="btn sm" data-a="fill">Autom\u00e1tico</button></span></div>';
   var nop = S.cards.filter(hasOldP).length; if (nop) h += '<div class="tagwarn"><span><b>' + nop + '</b> ' + (nop === 1 ? 'carta ten\u00eda' : 'cartas ten\u00edan') + ' la etiqueta Parche/Memo.</span><span class="tools"><button class="btn ink sm" data-a="oldp">Elegir qu\u00e9 patch es</button></span></div>';
@@ -2081,6 +2215,7 @@ function estView(){
   rows.sort(function(a, b){ var pa = a.k.charAt(0) === '(' ? 1 : 0, pb = b.k.charAt(0) === '(' ? 1 : 0; if (pa !== pb) return pa - pb; var va = f(a), vb = f(b), r = typeof va === 'string' ? va.localeCompare(vb, 'es') : va - vb; return (r * dir) || a.k.localeCompare(b.k); });
   h += '<section class="acard"><div class="tabs" role="tablist" style="margin-bottom:10px">' + EST_DIM.map(function(d){ return '<button role="tab" data-a="estdim" data-v="' + d[0] + '" class="' + (S.estDim === d[0] ? 'on' : '') + '" aria-selected="' + (S.estDim === d[0]) + '">' + d[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="sub" style="font-size:12px;margin-bottom:6px">Solo cartas que tengan' + (S.estF.length ? '' : ' (elige una o varias para combinarlas)') + ':</div><div class="tgs">' + allTags().map(function(t){ return '<button type="button" class="tg' + (S.estF.indexOf(t) >= 0 ? ' on' : '') + '" data-a="estf" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + (S.estF.length ? '<button class="linkbtn" data-a="estfclear">Quitar filtro</button>' : '') + '</div>';
+  if (S.estDim === 'brand' && noBrand().length) h += '<div class="tagwarn" style="margin:10px 0 0"><span><b>' + noBrand().length + '</b> cartas sin marca.</span><span class="tools"><button class="btn ink sm" data-a="brands">Poner marcas de golpe</button></span></div>';
   if (S.estDim === 'tipo') h += '<p class="sub" style="font-size:12px;margin:8px 0 0">Cada carta cuenta una sola vez, por lo que m\u00e1s pesa: 1/1, auto con parche, auto, parche, case hit, numerada, rookie, paralela, insert y base. Un auto numerado es auto, no numerada.</p>';
   if (S.estF.length) { var bs = gstats(base); h += '<p style="margin:10px 0 0"><b>' + esc(S.estF.join(' + ')) + '</b>: ' + pl(bs.k, 'carta', 'cartas') + ', quedan ' + bs.left + ', vendidas ' + bs.sold + ' (' + Math.round(bs.pct) + ' %), ganancia <b class="' + cls(bs.real) + '">' + sg(bs.real) + '</b>' + (bs.roi != null ? ', rentabilidad ' + pct(bs.roi) : '') + '.</p>'; }
   h += '</section>';
@@ -2252,7 +2387,7 @@ function sidePanel(){
 function render(){
   if (!S.user) { app.innerHTML = loginView(); return; }
   if (!S.ready) { app.innerHTML = loadingView(); return; }
-  var main = (S.view === 'dash' || S.view === 'hoy') ? dashView() : S.view === 'est' ? estView() : (S.view === 'cyb' || S.view === 'caj' || S.view === 'brk' || S.view === 'per') ? cybView() : S.view === 'lot' ? (S.lotSel ? lotDetail() : '<div class="h1row" style="border-bottom:none;padding-bottom:0"><h1>Lotes</h1></div>' + lotList()) : S.view === 'psa' ? psaView() : S.view === 'col' ? colView() : S.view === 'ana' ? '<div class="ana">' + anaView() + '</div>' : (S.view === 'caj' || S.view === 'per') ? cajView() : S.view === 'brk' ? brkView() : invView();
+  var main = (S.view === 'dash' || S.view === 'hoy') ? dashView() : S.view === 'est' ? estView() : S.view === 'aju' ? ajuView() : (S.view === 'cyb' || S.view === 'caj' || S.view === 'brk' || S.view === 'per') ? cybView() : S.view === 'lot' ? (S.lotSel ? lotDetail() : '<div class="h1row" style="border-bottom:none;padding-bottom:0"><h1>Lotes</h1></div>' + lotList()) : S.view === 'psa' ? psaView() : S.view === 'col' ? colView() : S.view === 'ana' ? '<div class="ana">' + anaView() + '</div>' : (S.view === 'caj' || S.view === 'per') ? cajView() : S.view === 'brk' ? brkView() : invView();
   main = '<div class="mainc">' + main + '</div>';
   app.innerHTML = '<div class="shell">' + sidebar() + '<div class="content">' + mtop() + '<main class="wrap">' + main + '</main></div></div>' + bulkBar();
 }
@@ -2428,7 +2563,7 @@ function asgShow(){
   h += '<div class="foot"><button class="btn" data-a="asgskip">Saltar esta</button></div></div>';
   modal(h, true);
 }
-function asgSave(neg, pz){ var c = byId(ASG.q[ASG.i]); if (!c) return; var o = Object.assign({}, c, { negocio: neg }); if (pz !== undefined) o.plazo = pz; saveCard(o, true); ASG.n++; ASG.i++; ASG.neg = ''; asgShow(); }
+function asgSave(neg, pz){ var c = byId(ASG.q[ASG.i]); if (!c) return; var o = setNeg(Object.assign({}, c), neg); if (pz !== undefined) o.plazo = pz; saveCard(o, true); ASG.n++; ASG.i++; ASG.neg = ''; asgShow(); }
 function asgEnd(){ var n = ASG ? ASG.n : 0, left = asgQueue(ASG ? ASG.mode : '').length; ASG = null; closeModal(); render(); toast(n ? pl(n, 'carta asignada', 'cartas asignadas') + (left ? '. Quedan ' + left : '. \u00a1Todas hechas!') : 'Sin cambios'); }
 function menu(){
   modal('<h2>M\u00e1s opciones</h2><p class="sub" style="margin:-6px 0 14px">Has entrado como ' + esc(S.user && S.user.email) + '</p><div style="display:flex;flex-direction:column;gap:8px">' +
@@ -2506,8 +2641,8 @@ function act(a, d){
     case 'budget': budgetForm(); break;
     case 'savebudget': S.cfg = Object.assign({}, S.cfg, { budget: num(fv('bg-v')) }); saveSt({ cfg: S.cfg }); closeModal(); render(); break;
     case 'drawer': S.drawer = !S.drawer; render(); break;
-    case 'sneg': S.view = 'inv'; S.invTab = 'cartas'; S.notag = false; S.neg = d.v; S.plazo = 'todo'; S.drawer = false; S.limit = 80; render(); window.scrollTo(0, 0); break;
-    case 'spz': S.view = 'inv'; S.invTab = 'cartas'; S.notag = false; S.plazo = d.v; S.neg = ''; S.drawer = false; S.limit = 80; render(); window.scrollTo(0, 0); break;
+    case 'sneg': S.view = 'inv'; S.invTab = 'cartas'; S.notag = false; S.estado = 'quedan'; S.neg = d.v; S.plazo = 'todo'; S.drawer = false; S.limit = 80; render(); window.scrollTo(0, 0); break;
+    case 'spz': S.view = 'inv'; S.invTab = 'cartas'; S.notag = false; S.estado = 'quedan'; S.plazo = d.v; S.neg = ''; S.drawer = false; S.limit = 80; render(); window.scrollTo(0, 0); break;
     case 'clearf': S.oldF = false; S.neg = ''; S.plazo = 'todo'; S.notag = false; S.lotF = ''; S.favF = false; S.psaF = false; S.locF = ''; S.yF = ''; S.mF = ''; render(); break;
     case 'estado': S.estado = d.v; S.limit = 80; render(); break;
     case 'new': S._preLot = ''; ficha(null); break;
@@ -2528,7 +2663,7 @@ function act(a, d){
     case 'savelot': saveLot(); break;
     case 'splitcost': splitForm(); break;
     case 'savesplit': saveSplit(); break;
-    case 'setneg': c = byId(d.id); if (c) saveCard(Object.assign({}, c, { negocio: d.v })); break;
+    case 'setneg': c = byId(d.id); if (c) saveCard(setNeg(Object.assign({}, c), d.v)); break;
     case 'setpz': c = byId(d.id); if (c) saveCard(Object.assign({}, c, { plazo: c.plazo === d.v ? '' : d.v })); break;
     case 'coltab': S.colTab = d.v; S.colCat = ''; render(); break;
     case 'colcat': S.colCat = d.v; render(); break;
@@ -2541,11 +2676,10 @@ function act(a, d){
     case 'savesell': saveSell(); break;
     case 'slplat': (function(){ var h2 = document.getElementById('sl-pl'); if (h2) h2.value = d.v; MD.querySelectorAll('[data-a="slplat"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === d.v); }); var bw = document.getElementById('sl-bw'), cs = document.getElementById('sl-cs'); if (bw) bw.hidden = d.v === 'Card show'; if (cs) cs.hidden = d.v !== 'Card show'; })(); break;
     case 'vplat': (function(){ var h2 = document.getElementById('v-ch'); if (h2) h2.value = d.v; MD.querySelectorAll('[data-a="vplat"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === d.v); }); })(); break;
-    case 'segset': (function(){ var h2 = document.getElementById(d.t); if (!h2) return; h2.value = d.v; MD.querySelectorAll('[data-a="segset"][data-t="' + d.t + '"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === d.v); }); if (d.t === 'f-neg') { var pw = document.getElementById('f-pzw'); if (pw) pw.hidden = !pzForm(d.v); } if (d.t === 'f-st') { var fs = document.getElementById('f-sale'); if (fs) fs.hidden = d.v !== 'sold'; if (d.v === 'sold') { var vp = document.getElementById('v-p'); if (vp) vp.focus(); } } if (d.t === 'f-mode' && d.v === 'collection' && MD.dataset.id && !confirm('\u00bfPasar esta carta a tu colecci\u00f3n? Se guarda al tocar Guardar cambios.')) { h2.value = 'inventory'; MD.querySelectorAll('[data-a="segset"][data-t="f-mode"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === 'inventory'); }); } })(); break;
+    case 'segset': (function(){ var h2 = document.getElementById(d.t); if (!h2) return; if (d.t === 'f-neg' && h2.value === d.v) d = { t: d.t, v: '' }; h2.value = d.v; MD.querySelectorAll('[data-a="segset"][data-t="' + d.t + '"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === d.v); }); if (d.t === 'f-neg') { var pw = document.getElementById('f-pzw'); if (pw) pw.hidden = !pzForm(d.v); } if (d.t === 'f-st') { var fs = document.getElementById('f-sale'); if (fs) fs.hidden = d.v !== 'sold'; if (d.v === 'sold') { var vp = document.getElementById('v-p'); if (vp) vp.focus(); } } if (d.t === 'f-mode' && d.v === 'collection' && MD.dataset.id && !confirm('\u00bfPasar esta carta a tu colecci\u00f3n? Se guarda al tocar Guardar cambios.')) { h2.value = 'inventory'; MD.querySelectorAll('[data-a="segset"][data-t="f-mode"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === 'inventory'); }); } })(); break;
     case 'gadd': (function(){ var v = num(fv('g-c')); if (!v) { toast('Pon el importe del gasto.'); return; } var t = fv('g-t'), f = fv('g-f') || today(), TL = { envio: 'Env\u00edo', aduanas: 'Aduanas', otro: 'Otro gasto' }; MD._cam.push(t === 'psa' ? { k: 'psa', f: f, t: 'Enviada a PSA', d: 'Gradeo y env\u00edo', coste: v } : { k: 'gasto', f: f, t: TL[t], d: 'Gasto a\u00f1adido', coste: v }); var g = document.getElementById('f-gastos'); if (g) g.innerHTML = gastosHTML(); var gt = document.getElementById('g-tot'); if (gt) gt.textContent = eu(MD._cam.reduce(function(a, e){ return a + num(e.coste); }, 0)); })(); break;
     case 'gdel': MD._cam.splice(+d.ix, 1); (function(){ var g = document.getElementById('f-gastos'); if (g) g.innerHTML = gastosHTML(); var t = MD._cam.reduce(function(a, e){ return a + num(e.coste); }, 0), gt = document.getElementById('g-tot'); if (gt) gt.textContent = t ? eu(t) : 'A\u00f1adir \u203a'; })(); break;
     case 'favtog': MD._fav = !MD._fav; (function(){ var b = MD.querySelector('.favb'); if (b) { b.classList.toggle('on', MD._fav); b.setAttribute('aria-pressed', MD._fav); } })(); break;
-    case 'webtog': c = byId(d.id); if (c) { saveCard(Object.assign({}, c, { web: !c.web, webAt: Date.now() })); toast(c.web ? 'Quitada de tu cat\u00e1logo web' : 'A\u00f1adida a tu cat\u00e1logo web'); } break;
     case 'rowphoto': c = byId(d.id); if (c) photoFor(c); break;
     case 'dupcard': c = byId(d.id); if (c && confirm('\u00bfDuplicar \u201c' + title(c) + '\u201d?')) dupCard(c); break;
     case 'delcardrow': c = byId(d.id); if (c && confirm('\u00bfBorrar \u201c' + title(c) + '\u201d? Se borra tambi\u00e9n de CromoVault. No se puede deshacer.')) { delCard(c.id); toast('Carta borrada'); } break;
@@ -2559,6 +2693,15 @@ function act(a, d){
     case 'savebulkpsa': saveBulkPsa(); break;
     case 'fill': fillForm(); break;
     case 'dup': dupForm(); break;
+    case 'msell': msellForm(); break;
+    case 'msellon': S.selMode = true; if (S.estado === 'vendidas' || S.estado === 'todas') S.estado = 'quedan'; render(); if (nChk()) msellForm(); else toast('Marca las cartas que has vendido y toca Vender.'); break;
+    case 'msplat': document.getElementById('ms-pl').value = d.v; MD.querySelectorAll('[data-a="msplat"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === d.v); }); break;
+    case 'msave': msellSave(); break;
+    case 'shsplit': shSplit(+d.ix); break;
+    case 'brands': brandForm(); break;
+    case 'brsave': brSave(); break;
+    case 'chk': chkForm(d.v); break;
+    case 'chkfix': chkFix(d.v); break;
     case 'chan': chanForm(d.v); break;
     case 'hid': hidForm(); break;
     case 'hidadd': hidAdd(); break;
@@ -2580,7 +2723,7 @@ function act(a, d){
     case 'tgadd': tgAdd(); break;
     case 'tgrm': (function(){ var t = MD.querySelector('#f-tags [data-v="' + CSS.escape(d.v) + '"]'); if (t) t.remove(); cfSync(true); })(); break;
     case 'tgpick': cfTagAdd(d.v); break;
-    case 'pztog': (function(){ var h3 = document.getElementById('f-pz'); h3.value = h3.value === d.v ? '' : d.v; MD.querySelectorAll('[data-a="pztog"]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === h3.value); }); })(); break;
+    case 'pztog': (function(){ var h3 = document.getElementById('f-pz'); h3.value = h3.value === d.v ? '' : d.v; MD.querySelectorAll('[data-a="pztog"]').forEach(function(b){ var on = b.getAttribute('data-v') === h3.value; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); }); })(); break;
     case 'tgsug': tgSug(d.v); cfSync(true); break;
     case 'estdim': S.estDim = d.v; S.estSel = null; S.estLimit = 10; S.estQ = ''; render(); break;
     case 'estqclear': S.estQ = ''; render(); var q2 = document.getElementById('eq'); if (q2) q2.focus(); break;
@@ -2594,7 +2737,7 @@ function act(a, d){
     case 'etsave': (function(){ var d0 = fv('et-d') || today(); S.cfg = Object.assign({}, S.cfg, { etapaStart: d0 }); S.etapa = 'nueva'; saveSt({ cfg: S.cfg }); closeModal(); render(); toast('Etapa nueva desde el ' + fd(d0)); })(); break;
     case 'etdel': if (confirm('\u00bfQuitar la etapa? Las cifras vuelven a contar todo. No se borra ninguna carta.')) { S.cfg = Object.assign({}, S.cfg); S.cfg.etapaStart = ''; S.etapa = 'todo'; saveSt({ cfg: S.cfg }); closeModal(); render(); } break;
     case 'etset': S.etapa = d.v; render(); break;
-    case 'oldinv': S.view = 'inv'; S.oldF = true; S.neg = ''; S.plazo = 'todo'; S.estado = 'cartera'; S.chk = {}; render(); window.scrollTo(0, 0); break;
+    case 'oldinv': S.view = 'inv'; S.oldF = true; S.neg = ''; S.plazo = 'todo'; S.estado = 'quedan'; S.chk = {}; render(); window.scrollTo(0, 0); break;
     case 'tgropen': closeModal(); taggerOpen(); break;
     case 'tgrsave': taggerSave(); break;
     case 'tgrskip': S.ti++; taggerShow(); break;
@@ -2670,7 +2813,7 @@ document.addEventListener('change', function(e){
   if (k === 'yf') { S.yF = t.value; S.limit = 80; render(); return; }
   if (k === 'mf') { S.mF = t.value; S.limit = 80; render(); return; }
   if (k === 'opall') { MD.querySelectorAll('[data-op]').forEach(function(x){ x.value = t.value; }); return; }
-  if (k === 'mesm') { mesForm(t.value); return; }
+  if (k === 'resp' || k === 'resv' || k === 'resc') { var R1 = Object.assign({}, MD._R); if (k === 'resp') { R1.p = t.value; R1.v = R1.p === 'm' ? mesListo() : R1.p === 'q' ? perQ(mesListo() + '-01') : R1.p === 'y' ? mesListo().slice(0, 4) : ''; } else if (k === 'resv') R1.v = t.value; else R1.c = t.value; mesForm(R1); var fo = document.getElementById(t.id); if (fo) fo.focus(); return; }
   if (k === 'lotpick') { var ln = document.getElementById(t.id + '-n'); if (ln) { ln.hidden = t.value !== '__new'; if (!ln.hidden) ln.focus(); } return; }
   if (k === 'lotf') { S.lotF = t.value; S.limit = 80; render(); return; }
   if (k === 'sortf') { S.sortF = t.value; S.sortDir = t.value === 'name' || t.value === 'status' ? 1 : -1; render(); return; }
@@ -2680,7 +2823,7 @@ document.addEventListener('change', function(e){
   if (k === 'estado') { S.estado = t.value; S.limit = 80; renderList(); return; }
   if (k === 'cat') { S.cat = t.value; S.limit = 80; renderList(); return; }
   if (k === 'chk') { if (t.checked) S.chk[t.dataset.id] = true; else delete S.chk[t.dataset.id]; var tr = t.closest('tr'); if (tr) tr.classList.toggle('chk', t.checked); var b = document.querySelector('.bulk'); if (b) b.remove(); var nb = bulkBar(); if (nb) app.insertAdjacentHTML('beforeend', nb); return; }
-  if (k === 'rowneg' || k === 'rowpz') { var cc = byId(t.dataset.id); if (cc) { var up = Object.assign({}, cc); if (k === 'rowneg') { up.negocio = t.value === 'none' ? '' : t.value; if (t.value === 'geek') up.destino = 'subasta'; else if (up.destino === 'subasta') up.destino = 'directa'; } else up.plazo = t.value; saveCard(up, true); toast('Guardado'); } return; }
+  if (k === 'rowneg' || k === 'rowpz') { var cc = byId(t.dataset.id); if (cc) { var up = Object.assign({}, cc); if (k === 'rowneg') setNeg(up, t.value); else up.plazo = t.value; saveCard(up, true); toast('Guardado'); } return; }
   if (k === 'chkallLot') { var all = lotCards(S.lotSel), q2 = S.lotQ.trim().toLowerCase(); all.filter(function(c){ return lotStOk(c) && (!S.lotNeg || negOf(c) === S.lotNeg) && (!q2 || (title(c) + ' ' + (c.series || '')).toLowerCase().indexOf(q2) >= 0); }).forEach(function(c){ if (t.checked) S.chk[c.id] = true; else delete S.chk[c.id]; }); renderLot(); return; }
   if (k === 'chkall') { var l = filtered(); l.forEach(function(c){ if (t.checked) S.chk[c.id] = true; else delete S.chk[c.id]; }); renderList(); if (t.checked) toast(pl(l.length, 'carta seleccionada', 'cartas seleccionadas')); return; }
 });
@@ -2694,7 +2837,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && MD) closeModal(); });
 
 /* ========= Actualización automática (icono del iPhone) ========= */
-var APP_VERSION = '7.2';
+var APP_VERSION = '7.3';
 function checkUpdate(){
   try { fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     var m = t && t.match(/APP_VERSION = '([^']+)'/);
